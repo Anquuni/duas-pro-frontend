@@ -20,6 +20,7 @@ export const POST: RequestHandler = async ({ request, url, locals }) => {
         // footer_note: "email.magic_link.footer_note",
         description: "Click and confirm that you want to sign in to duas.pro. This link will expire in 60 minutes.",
         button: "Log In",
+        code_label: "Or enter this code directly on the website:",
         footer_note: "If you did not request this link, you can safely ignore this email.",
       }
     }

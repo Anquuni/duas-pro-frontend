@@ -11,6 +11,8 @@
   let email = $state("");
   let success = $state(null);
   let errorMessage = $state("");
+  let code = $state("");
+  let codeError = $state("");
 
   async function login() {
     const res = await fetch("/en/auth/login?redirectTo=" + page.url, {
@@ -37,10 +39,28 @@
     }
   }
 
+  async function verifyCode() {
+    codeError = "";
+    const res = await fetch("/en/auth/verify-otp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, token: code }),
+    });
+
+    const data = await res.json();
+    if (data.success) {
+      location.reload();
+    } else {
+      codeError = data.error;
+    }
+  }
+
   function onClose() {
     email = "";
     success = null;
     errorMessage = "";
+    code = "";
+    codeError = "";
   }
 </script>
 
@@ -66,11 +86,27 @@
     {:else if success === true}
       <div class="flex flex-col items-center text-center space-y-3">
         <MailCheck class="h-8 w-8 text-green-600" />
-        <h2 class="text-lg font-semibold">An email is on its way!</h2>
+        <h2 class="text-lg font-semibold">E-Mail gesendet!</h2>
         <p class="">
-          We sent a login link to your email <strong>{email}</strong>.<br />
-          The link expires in 1 hour, so be sure to use it soon.
+          Wir haben einen Login-Link an <strong>{email}</strong> gesendet.<br />
+          Du kannst auch den Code aus der E-Mail direkt eingeben.
         </p>
+        <div class="w-full space-y-2 text-left">
+          <Label for="code">Code aus der E-Mail</Label>
+          <Input
+            id="code"
+            name="code"
+            type="text"
+            inputmode="numeric"
+            bind:value={code}
+            placeholder="123456"
+            maxlength={6}
+          />
+          {#if codeError}
+            <p class="text-red-500 text-sm">{codeError}</p>
+          {/if}
+        </div>
+        <Button class="w-full" onclick={verifyCode}>Code bestätigen</Button>
       </div>
 
     {:else}
