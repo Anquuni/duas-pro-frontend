@@ -17,6 +17,11 @@
   let { duaSlug, line, index, currentVerseIndex, user } = $props();
 
   let isInstruction = line.type === "INSTRUCTION";
+
+  const rtlLangs = new Set(["ar", "fa", "ur"]);
+  function dir(lang: string | undefined): "rtl" | undefined {
+    return lang && rtlLangs.has(lang) ? "rtl" : undefined;
+  }
 </script>
 
 <div class="verse-span flex justify-center" id="verse-{index}">
@@ -55,21 +60,21 @@
         <div class="space-y-2 {isInstruction ? 'text-tertiary-800 dark:text-tertiary-200' : ''}">
           {#if isInstruction}
             {#if $settingsStore.systemLanguage === "ar"}
-              <p class="primary-dua-font-size arabic-font italic">
+              <p class="primary-dua-font-size arabic-font italic" dir="rtl">
                 {line["ar"]}
               </p>
             {:else}
-              <p class="tertiary-dua-font-size italic">
+              <p class="tertiary-dua-font-size italic" dir={dir($settingsStore.systemLanguage)}>
                 {line[$settingsStore.systemLanguage]}
               </p>
               {#if $settingsStore.secondTranslationLanguage}
-                <p class="second-translation-dua-font-size italic">
+                <p class="second-translation-dua-font-size italic" dir={dir($settingsStore.secondTranslationLanguage)}>
                   {line[$settingsStore.secondTranslationLanguage]}
                 </p>
               {/if}
             {/if}
           {:else}
-            <p class="primary-dua-font-size arabic-font">
+            <p class="primary-dua-font-size arabic-font" dir="rtl">
               {line["ar"]}
             </p>
             {#if $settingsStore.showTranslit}
@@ -78,12 +83,12 @@
               </p>
             {/if}
             {#if $settingsStore.systemLanguage !== "ar"}
-              <p class="tertiary-dua-font-size">
+              <p class="tertiary-dua-font-size" dir={dir($settingsStore.systemLanguage)}>
                 {line[$settingsStore.systemLanguage]}
               </p>
             {/if}
             {#if $settingsStore.secondTranslationLanguage}
-              <p class="second-translation-dua-font-size">
+              <p class="second-translation-dua-font-size" dir={dir($settingsStore.secondTranslationLanguage)}>
                 {line[$settingsStore.secondTranslationLanguage]}
               </p>
             {/if}
