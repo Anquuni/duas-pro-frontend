@@ -5,8 +5,9 @@ import de from "./de";
 import en from "./en";
 import fa from "./fa";
 import tr from "./tr";
+import ur from "./ur";
 
-const translations: Record<string, Record<string, unknown>> = { ar, de, en, fa, tr };
+const translations: Record<string, Record<string, unknown>> = { ar, de, en, fa, tr, ur };
 
 export const locales = Object.keys(translations);
 
