@@ -5,19 +5,22 @@
   import { liveReadingStore } from "$lib/live-reading/live-reading.store";
   import { showNoHostToast } from "$lib/live-reading/live-reading.utils";
   import { supabase } from "$lib/supabase.config";
-  import { ChevronDown, ChevronUp, Ellipsis, Loader2Icon, Pause, Play, SkipBack, SkipForward } from "@lucide/svelte";
+  import { ChevronDown, ChevronUp, Clock, CircleDot, Ellipsis, Loader2Icon, Pause, Play, SkipBack, SkipForward } from "@lucide/svelte";
   import { toast } from "svelte-sonner";
+  import { settingsStore } from "$lib/settings/settings.store";
   import type { DuaRecitation, DuaRecitationDetail } from "$lib/types/dua.model";
   import AudioSettingsPopover from "./AudioSettingsPopover.svelte";
   import { onMount, onDestroy } from "svelte";
   import { requestWakeLock, releaseWakeLock } from "../wakeLock";
 
   // Input from parent component
-  let { dua } = $props();
+  // `authClient` is the authenticated Supabase client (for the sync RPC);
+  // the module-level `supabase` above stays anonymous and is used for reads.
+  let { dua, authClient = undefined, canEditSync = false } = $props();
 
   // Props & Data
   let audio: HTMLAudioElement | null = null;
-  let audioData: DuaRecitationDetail;
+  let audioData = $state<DuaRecitationDetail | undefined>(undefined);
   let currentTime = $state(0);
   let duration = $state(0);
   let playbackRate = $state(1.0);
@@ -29,6 +32,12 @@
   let justClosedSettings = $state(false);
   let isHidden = $state(false);
   let isLoading = $state(false);
+  let isProgressUpdate = false;
+
+  // Sync-Modus (Start-Zeiten bearbeiten) – nur für Voll-Editoren
+  let syncMode = $state(false);
+  let syncSaving = $state(false);
+  let currentVerse = $derived($duaStore.currentVerse);
 
   const totalVerses = dua.lines.length - 1;
   const hasNoRecitations = dua.recitations.length === 0;
@@ -41,7 +50,9 @@
 
   onMount(() => {
     duaStore.subscribe((duaSettings) => {
-      seekToVerse(duaSettings.currentVerse);
+      if (!isProgressUpdate) {
+        seekToVerse(duaSettings.currentVerse);
+      }
     });
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -145,17 +156,20 @@
   }
 
   function updateProgress() {
+    if (syncMode) return; // im Sync-Modus wird der Vers manuell gesteuert
     const currentTime = audio!.currentTime * 1000; // Convert to milliseconds
     for (let i = totalVerses; i >= 0; i--) {
       // Add a small offset (e.g. 250ms) so the transition to the next verse is detected slightly earlier.
       // This prevents the first part of the next verse (e.g. the first syllable) from being heard twice:
       // once as the audio naturally continues, and again when the verse index updates and the UI reacts.
       // Without this offset, the UI update lags slightly behind the actual audio playback.
-      const offset = 250;
+      const offset = 0;
       if (currentTime + offset >= audioData.startTimes[i]) {
         // Avoid updating value if same to be able to scroll to other verses while playing
         if ($duaStore.currentVerse !== i) {
+          isProgressUpdate = true;
           duaStore.update((state) => ({ ...state, currentVerse: i }));
+          isProgressUpdate = false;
         }
         break;
       }
@@ -165,6 +179,50 @@
   function seekToVerse(verseIndex: number) {
     if (audioData) {
       audio!.currentTime = audioData.startTimes[verseIndex] / 1000; // Convert to seconds
+    }
+  }
+
+  async function toggleSyncMode() {
+    if (!canEditSync || hasNoRecitations) return;
+    if (!syncMode && !audioData) {
+      isLoading = true;
+      await fetchAudio();
+      isLoading = false;
+    }
+    syncMode = !syncMode;
+  }
+
+  async function saveStartTime(verseIndex: number, ms: number) {
+    if (!authClient || !audioData) return;
+    const lineId = dua.lines[verseIndex]?.id;
+    if (lineId == null) {
+      toast.error("Zeile nicht gefunden (App neu laden?).");
+      return;
+    }
+    syncSaving = true;
+    const { error } = await authClient.rpc("set_line_start_time", {
+      p_line_id: lineId,
+      p_recitation_uuid: audioData.uuid,
+      p_ms: Math.max(0, Math.round(ms)),
+    });
+    syncSaving = false;
+    if (error) {
+      console.error(error);
+      toast.error("Startzeit konnte nicht gespeichert werden.");
+      return;
+    }
+    audioData.startTimes[verseIndex] = Math.max(0, Math.round(ms));
+    toast.success("Startzeit gespeichert.");
+  }
+
+  async function markCurrentVerse() {
+    const ms = Math.round((audio?.currentTime ?? 0) * 1000);
+    await saveStartTime(currentVerse, ms);
+    // ohne Seek zum nächsten Vers weitergehen (Audio läuft weiter)
+    if (currentVerse < totalVerses) {
+      isProgressUpdate = true;
+      duaStore.update((state) => ({ ...state, currentVerse: state.currentVerse + 1 }));
+      isProgressUpdate = false;
     }
   }
 
@@ -287,6 +345,55 @@
   style:transform={isHidden
     ? `translateY(calc(${getHeight(5)}px + env(safe-area-inset-bottom, 0px)))`
     : "translateY(0)"}>
+  {#if canEditSync && !hasNoRecitations}
+    <button
+      aria-label="Audio-Sync bearbeiten"
+      class="fixed left-4 flex h-8 items-center gap-2 rounded-full px-3 py-1 text-sm text-white shadow-md {syncMode
+        ? 'bg-green-600'
+        : 'bg-primary'}"
+      style={`bottom: calc(${getHeight(10)}px + env(safe-area-inset-bottom, 0px));`}
+      onclick={toggleSyncMode}>
+      <Clock class="h-4 w-4" />
+      {syncMode ? "Sync beenden" : "Sync"}
+    </button>
+  {/if}
+
+  {#if canEditSync && syncMode && audioData}
+    <div class="border-t bg-background px-4 py-3">
+      <div class="mx-auto flex max-w-md flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-medium">Sync · Vers {currentVerse + 1} / {totalVerses + 1}</span>
+          <span class="text-xs text-neutral-500 dark:text-neutral-400">{formatTime(currentTime)}</span>
+        </div>
+        <p class="line-clamp-1 text-sm text-neutral-600 dark:text-neutral-300" dir="auto">
+          {dua.lines[currentVerse]?.[$settingsStore.systemLanguage] ?? dua.lines[currentVerse]?.["ar"] ?? ""}
+        </p>
+        <button
+          onclick={markCurrentVerse}
+          disabled={syncSaving}
+          class="flex items-center justify-center gap-2 rounded-lg bg-primary py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-50">
+          <CircleDot class="h-4 w-4" />
+          Vers markieren (jetzt)
+        </button>
+        <div class="flex items-center gap-2">
+          <input
+            type="number"
+            min="0"
+            step="10"
+            bind:value={audioData.startTimes[currentVerse]}
+            class="w-28 rounded border border-neutral-300 bg-transparent px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 dark:border-neutral-600" />
+          <span class="text-xs text-neutral-500 dark:text-neutral-400">ms</span>
+          <button
+            onclick={() => saveStartTime(currentVerse, audioData.startTimes[currentVerse])}
+            disabled={syncSaving}
+            class="rounded-lg bg-gray-100 px-3 py-1 text-sm font-medium text-gray-700 hover:bg-gray-200 disabled:opacity-50 dark:bg-muted dark:text-muted-foreground">
+            Speichern
+          </button>
+        </div>
+      </div>
+    </div>
+  {/if}
+
   <div
     class="audio-player relative bg-background"
     style="padding-bottom: calc(0px + env(safe-area-inset-bottom, 0px));">
