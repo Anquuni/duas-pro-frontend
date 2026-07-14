@@ -37,7 +37,7 @@
 
 <Dialog bind:open>
   <DialogTrigger>
-    <Button variant="outline" size="sm">
+    <Button variant="outline" size="default">
       <CalendarPlus size={16} class="mr-1.5" />
       Plan Live Reading
     </Button>
