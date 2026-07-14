@@ -6,6 +6,8 @@ import type { DuaLine } from "$lib/types/dua.model";
 function transformLines(rawLines: any[]): DuaLine[] {
   return rawLines.map((raw) => {
     const flat: Record<string, any> = {
+      id: raw.id,
+      line_number: raw.line_number,
       begin_of_section: raw.begin_of_section ?? false,
       type: raw.type ?? "TEXT",
       repetitions_number: raw.repetitions_number ?? null,
@@ -21,7 +23,7 @@ function transformLines(rawLines: any[]): DuaLine[] {
 }
 
 /** @type {import('./$types').PageServerLoad} */
-export async function load({ params, url }) {
+export async function load({ params, url, locals: { supabase } }) {
   const systemLang = params.lang?.toLowerCase();
   const firstTranslation = systemLang && systemLang !== "ar" ? systemLang : "en";
   const languages = ["ar", "translit", firstTranslation];
@@ -41,10 +43,15 @@ export async function load({ params, url }) {
   const dua = response.data;
   dua.lines = transformLines(dua.lines);
 
+  // Languages the current user is allowed to edit (empty for anonymous users).
+  const { data: perms } = await supabase.from("translation_editors").select("language_code");
+  const editableLanguages = perms?.map((p) => p.language_code) ?? [];
+
   return {
     dua,
     duaSlug: params.ziyaratRouteName,
     lang: systemLang,
+    editableLanguages,
   };
 }
 
