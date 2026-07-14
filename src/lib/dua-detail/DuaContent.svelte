@@ -148,37 +148,6 @@
 </script>
 
 <div class="mb-6 text-center">
-  {#if canEditInfo}
-    <div class="mb-2 flex justify-center gap-2">
-      {#if editing}
-        <button
-          aria-label="Speichern"
-          title="Speichern"
-          disabled={saving}
-          class="text-primary hover:opacity-80 disabled:opacity-50"
-          onclick={saveInfos}>
-          <Save class="h-5 w-5" />
-        </button>
-        <button
-          aria-label="Abbrechen"
-          title="Abbrechen"
-          disabled={saving}
-          class="text-red-600 hover:opacity-80 disabled:opacity-50 dark:text-red-400"
-          onclick={cancelEdit}>
-          <X class="h-5 w-5" />
-        </button>
-      {:else}
-        <button
-          aria-label="Titel/Beschreibung bearbeiten"
-          title="Titel/Beschreibung bearbeiten"
-          class="hover:text-primary text-neutral-600 dark:text-neutral-200"
-          onclick={startEdit}>
-          <Pencil class="h-5 w-5" />
-        </button>
-      {/if}
-    </div>
-  {/if}
-
   {#if editing}
     <div class="mx-auto flex max-w-xl flex-col gap-3 text-left">
       {#if canEdit("ar")}
@@ -251,6 +220,20 @@
     <Button variant="outline" size="sm" onclick={share}>
       <Share2 size={20} />
     </Button>
+    {#if canEditInfo}
+      {#if editing}
+        <Button variant="outline" size="icon" disabled={saving} onclick={saveInfos} aria-label="Speichern">
+          <Save size={20} />
+        </Button>
+        <Button variant="outline" size="icon" disabled={saving} onclick={cancelEdit} aria-label="Abbrechen">
+          <X size={20} />
+        </Button>
+      {:else}
+        <Button variant="outline" size="icon" onclick={startEdit} aria-label="Titel/Beschreibung bearbeiten">
+          <Pencil size={20} />
+        </Button>
+      {/if}
+    {/if}
     <Button variant="outline" size="icon" onclick={() => {
       const audioUrls = dua.recitations.flatMap((r: { audio_low_quality_url?: string; audio_high_quality_url?: string }) =>
         [r.audio_low_quality_url, r.audio_high_quality_url].filter((u): u is string => !!u)
