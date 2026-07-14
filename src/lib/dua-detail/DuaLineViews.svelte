@@ -43,7 +43,11 @@
       {editableLanguages} />
   </TabsContent>
   <TabsContent value="reading">
-    <DuaReadingView lines={dua.lines} currentVerseIndex={$duaStore.currentVerse} />
+    <DuaReadingView
+      lines={dua.lines}
+      currentVerseIndex={$duaStore.currentVerse}
+      {supabase}
+      canEditSection={editableLanguages.includes("*")} />
   </TabsContent>
   <TabsContent value="presentation">
     <DuaPresentationView lines={dua.lines} />
