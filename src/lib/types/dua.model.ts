@@ -1,4 +1,5 @@
 export type DuaLine = {
+  id: number;
   line_number: number;
   repetitions_number: number | null;
   begin_of_section: boolean;

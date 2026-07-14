@@ -2,11 +2,13 @@
   import { settingsStore } from "$lib/settings/settings.store";
   import DuaVerse from "./DuaVerse.svelte";
   import { toast } from "svelte-sonner";
-  import { onMount } from "svelte";
+  import { invalidateAll } from "$app/navigation";
+  import { Plus, BookOpen, X } from "@lucide/svelte";
 
   let { duaSlug, lines, currentVerseIndex, user, supabase, editableLanguages = [] } = $props();
 
   let canEditAnything = $derived(editableLanguages.length > 0);
+  let canInsert = $derived(editableLanguages.includes("*"));
 
   function canEdit(lang: string | undefined): boolean {
     if (!lang) return false;
@@ -41,12 +43,83 @@
     textIds = map;
   }
 
-  onMount(() => {
+  // (Re)load the id map whenever the lines change (e.g. after inserting a line),
+  // but only for users who may edit.
+  $effect(() => {
+    // reference `lines` so the effect re-runs when the array is replaced
+    lines;
     if (canEditAnything) loadTextIds();
   });
+
+  // --- Inserting new lines --------------------------------------------------
+  let openGap = $state<number | null>(null); // the "after line number" whose chooser is open
+  let inserting = $state(false);
+
+  async function insertLine(after: number, type: "SUPPLICATION" | "INSTRUCTION") {
+    if (inserting || !supabase) return;
+    inserting = true;
+    const { error } = await supabase.rpc("insert_dua_line", {
+      p_dua_slug: duaSlug,
+      p_after_line_number: after,
+      p_type: type,
+    });
+    inserting = false;
+    openGap = null;
+    if (error) {
+      console.error(error);
+      toast.error("Zeile konnte nicht eingefügt werden.");
+      return;
+    }
+    await invalidateAll();
+    toast.success("Zeile eingefügt.");
+  }
 </script>
 
-{#each lines as line, index}
+{#snippet insertZone(after: number)}
+  {#if canInsert}
+    <div class="my-1 flex items-center justify-center">
+      {#if openGap === after}
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            disabled={inserting}
+            onclick={() => insertLine(after, "SUPPLICATION")}
+            class="inline-flex items-center gap-1 rounded-lg bg-gray-100 px-3 py-1 text-xs font-medium text-gray-700 hover:bg-gray-200 disabled:opacity-50 dark:bg-muted dark:text-muted-foreground">
+            <Plus class="h-3 w-3" /> Vers
+          </button>
+          <button
+            type="button"
+            disabled={inserting}
+            onclick={() => insertLine(after, "INSTRUCTION")}
+            class="inline-flex items-center gap-1 rounded-lg bg-tertiary/10 px-3 py-1 text-xs font-medium text-tertiary hover:bg-tertiary/20 disabled:opacity-50 dark:bg-tertiary/20 dark:text-tertiary-foreground">
+            <BookOpen class="h-3 w-3" /> Anweisung
+          </button>
+          <button
+            type="button"
+            aria-label="Abbrechen"
+            disabled={inserting}
+            onclick={() => (openGap = null)}
+            class="text-neutral-500 hover:text-neutral-700 disabled:opacity-50 dark:hover:text-neutral-200">
+            <X class="h-4 w-4" />
+          </button>
+        </div>
+      {:else}
+        <button
+          type="button"
+          aria-label="Zeile einfügen"
+          title="Zeile einfügen"
+          onclick={() => (openGap = after)}
+          class="inline-flex h-6 w-6 items-center justify-center rounded-full border border-dashed border-neutral-300 text-neutral-400 opacity-60 transition hover:border-primary hover:text-primary hover:opacity-100 dark:border-neutral-600">
+          <Plus class="h-4 w-4" />
+        </button>
+      {/if}
+    </div>
+  {/if}
+{/snippet}
+
+{@render insertZone(0)}
+
+{#each lines as line, index (line.id ?? line.line_number)}
     {#if lines[index]["section_title_" + $settingsStore.systemLanguage] && (index === 0 || lines[index - 1]["section_title_" + $settingsStore.systemLanguage] !== lines[index]["section_title_" + $settingsStore.systemLanguage])}
   <span
     class="rounded-lg px-4 py-2 text-center text-sm font-semibold tracking-wide
@@ -56,5 +129,14 @@
     {lines[index]["section_title_" + $settingsStore.systemLanguage]}
   </span>
 {/if}
-  <DuaVerse {duaSlug} {line} {index} {currentVerseIndex} {user} {supabase} {canEdit} {textIdFor} />
+  <DuaVerse
+    {duaSlug}
+    {line}
+    {index}
+    {currentVerseIndex}
+    {user}
+    {supabase}
+    {canEdit}
+    {textIdFor} />
+  {@render insertZone(line.line_number)}
 {/each}

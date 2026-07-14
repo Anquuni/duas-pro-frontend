@@ -6,6 +6,7 @@ import type { DuaLine } from "$lib/types/dua.model";
 function transformLines(rawLines: any[]): DuaLine[] {
   return rawLines.map((raw) => {
     const flat: Record<string, any> = {
+      id: raw.id,
       line_number: raw.line_number,
       begin_of_section: raw.begin_of_section ?? false,
       type: raw.type ?? "TEXT",
