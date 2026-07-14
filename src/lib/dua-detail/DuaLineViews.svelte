@@ -7,7 +7,7 @@
   import { t } from "$lib/translations/i18n";
   import { Book, Languages, Presentation } from "@lucide/svelte";
 
-  let { dua, user } = $props();
+  let { dua, user, supabase, editableLanguages = [] } = $props();
 
   function setActiveTab(tab: string | undefined) {
     if (tab) {
@@ -34,7 +34,13 @@
     </TabsList>
   {/if}
   <TabsContent value="translation">
-    <DuaTranslationView duaSlug={dua.slug} lines={dua.lines} currentVerseIndex={$duaStore.currentVerse} {user} />
+    <DuaTranslationView
+      duaSlug={dua.slug}
+      lines={dua.lines}
+      currentVerseIndex={$duaStore.currentVerse}
+      {user}
+      {supabase}
+      {editableLanguages} />
   </TabsContent>
   <TabsContent value="reading">
     <DuaReadingView lines={dua.lines} currentVerseIndex={$duaStore.currentVerse} />

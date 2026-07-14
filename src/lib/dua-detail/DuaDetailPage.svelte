@@ -18,7 +18,7 @@
   import { settingsStore } from "$lib/settings/settings.store";
 
   let { data } = $props();
-  let { user } = $derived(data);
+  let { user, supabase, editableLanguages } = $derived(data);
 
   let viewTabsElement: HTMLElement;
   let scrollReference = 0;
@@ -178,7 +178,7 @@
   {/if}
 
   <div class="mb-8 flex justify-center" bind:this={viewTabsElement}>
-    <DuaLineViews dua={data.dua} {user} />
+    <DuaLineViews dua={data.dua} {user} {supabase} {editableLanguages} />
   </div>
 </div>
 

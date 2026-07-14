@@ -1,4 +1,5 @@
 export type DuaLine = {
+  line_number: number;
   repetitions_number: number | null;
   begin_of_section: boolean;
   type: string;
@@ -31,7 +32,7 @@ export const duaTypes = [
   // "tasbihat"
 ] as const;
 
-export type DuaType = typeof duaTypes[number];
+export type DuaType = (typeof duaTypes)[number];
 
 export const narrators = [
   "prophet-muhammad",
@@ -47,10 +48,10 @@ export const narrators = [
   "imam-jawad",
   "imam-hadi",
   "imam-askari",
-  "imam-mahdi"
+  "imam-mahdi",
 ] as const;
 
-export type Narrator = typeof narrators[number];
+export type Narrator = (typeof narrators)[number];
 
 export interface DuaRecitation {
   uuid: string;
