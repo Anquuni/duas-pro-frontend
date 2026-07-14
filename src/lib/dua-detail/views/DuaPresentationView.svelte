@@ -4,7 +4,7 @@
   import { headerStore } from "$lib/header/header.store";
   import { liveReadingStore } from "$lib/live-reading/live-reading.store";
   import { showNoHostToast } from "$lib/live-reading/live-reading.utils";
-  import { settingsStore } from "$lib/settings/settings.store";
+  import { settingsStore, languages } from "$lib/settings/settings.store";
   import { onMount, tick } from "svelte";
   import { fly, fade } from "svelte/transition";
   import SvgQR from "@svelte-put/qr/svg/QR.svelte";
@@ -13,6 +13,10 @@
   import { t } from "$lib/translations/i18n";
 
   let { lines } = $props();
+
+  function dir(lang: string | undefined): "rtl" | undefined {
+    return lang && languages.find((l) => l.value === lang)?.rtl ? "rtl" : undefined;
+  }
 
   const liveReadingLink = $derived(
     $liveReadingStore.liveReadingRoomCode
@@ -138,23 +142,23 @@
 
     <CardContent class="flex h-full items-center justify-center p-6">
       <div class="w-full space-y-4 text-center">
-        <p class="primary-dua-font-size arabic-font">
+        <p class="primary-dua-font-size arabic-font" dir={dir("ar")}>
           {lines[$duaStore.currentVerse]["ar"]}
         </p>
 
         {#if $settingsStore.showTranslit}
-          <p class="secondary-dua-font-size">
+          <p class="secondary-dua-font-size" dir={dir("translit")}>
             {lines[$duaStore.currentVerse]["translit"].toLowerCase()}
           </p>
         {/if}
 
         {#if $settingsStore.systemLanguage !== "ar"}
-          <p class="tertiary-dua-font-size">
+          <p class="tertiary-dua-font-size" dir={dir($settingsStore.systemLanguage)}>
             {lines[$duaStore.currentVerse][$settingsStore.systemLanguage]}
           </p>
         {/if}
         {#if $settingsStore.secondTranslationLanguage}
-          <p class="second-translation-dua-font-size">
+          <p class="second-translation-dua-font-size" dir={dir($settingsStore.secondTranslationLanguage)}>
             {lines[$duaStore.currentVerse][$settingsStore.secondTranslationLanguage]}
           </p>
         {/if}
