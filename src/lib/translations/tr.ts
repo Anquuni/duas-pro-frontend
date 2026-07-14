@@ -126,6 +126,10 @@ export default {
       inviteLinkLabel: "Davet bağlantısı",
       copied: "Kopyalandı",
       leave: "Canlı okumadan ayrıl",
+      followHost: {
+        label: "Sunucuyu takip et",
+        description: "Sunucunun ayetine otomatik olarak geç. Kendin gezinmek için bunu kapat.",
+      },
     },
     create: {
       "profile-hint": "Canlı okuma başlatmak mı istiyorsun? Kaydol ve profilinden bir oturum oluştur.",

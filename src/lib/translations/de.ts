@@ -126,6 +126,10 @@ export default {
       inviteLinkLabel: "Einladungs-Link",
       copied: "Kopiert",
       leave: "Live-Lesung verlassen",
+      followHost: {
+        label: "Dem Host folgen",
+        description: "Automatisch zum Vers des Hosts springen. Deaktiviere dies, um selbst zu navigieren.",
+      },
     },
     create: {
       "profile-hint": "Möchtest du eine Live-Lesung hosten? Registriere dich und erstelle eine Sitzung in deinem Profil.",

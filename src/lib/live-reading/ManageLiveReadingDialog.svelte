@@ -9,6 +9,8 @@
   } from "$lib/components/ui/dialog";
   import { Input } from "$lib/components/ui/input";
   import { Label } from "$lib/components/ui/label";
+  import { Switch } from "$lib/components/ui/switch/index.js";
+  import { settingsStore } from "$lib/settings/settings.store";
   import { liveReadingStore } from "$lib/live-reading/live-reading.store";
   import {
     joinLiveReadingRoom,
@@ -133,6 +135,17 @@
             <span class="ml-2 text-sm text-gray-600">{$t("live-reading.active.copied")}</span>
           {/if}
         </div>
+        {#if !$liveReadingStore.isHost}
+          <div class="flex items-center justify-between rounded-lg border p-4">
+            <div class="pr-4">
+              <Label for="follow-host" class="text-sm font-medium">
+                {$t("live-reading.active.followHost.label")}
+              </Label>
+              <p class="mt-1 text-xs text-gray-500">{$t("live-reading.active.followHost.description")}</p>
+            </div>
+            <Switch id="follow-host" bind:checked={$settingsStore.followHost} />
+          </div>
+        {/if}
         <Button variant="destructive" onclick={endLiveReadingAndCloseDialog}>
           <X class="mr-2 h-4 w-4" />
           {$t("live-reading.active.leave")}

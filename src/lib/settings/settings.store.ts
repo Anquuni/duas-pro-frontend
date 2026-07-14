@@ -19,6 +19,7 @@ interface Settings {
   secondTranslationDuaFontSize: number;
   showTranslit: boolean;
   secondTranslationLanguage: LanguageCode | null;
+  followHost: boolean;
 }
 
 export const languages: LanguageItem[] = [
@@ -109,6 +110,7 @@ function loadSettings(): Settings {
     secondTranslationDuaFontSize: 14,
     showTranslit: true,
     secondTranslationLanguage: null,
+    followHost: true,
   };
 
   if (!browser) return defaultSettings;
@@ -128,6 +130,7 @@ function loadSettings(): Settings {
       secondTranslationDuaFontSize: typeof parsed.secondTranslationDuaFontSize === "number" ? parsed.secondTranslationDuaFontSize : 14,
       showTranslit: typeof parsed.showTranslit === "boolean" ? parsed.showTranslit : true,
       secondTranslationLanguage: typeof parsed.secondTranslationLanguage === "string" ? parsed.secondTranslationLanguage : null,
+      followHost: typeof parsed.followHost === "boolean" ? parsed.followHost : true,
     };
   } catch (e) {
     console.error("Fehler beim Laden der Settings:", e);

@@ -126,6 +126,10 @@ export default {
       inviteLinkLabel: "Invitation link",
       copied: "Copied",
       leave: "Leave Live Reading",
+      followHost: {
+        label: "Follow the host",
+        description: "Automatically jump to the host's verse. Turn this off to navigate on your own.",
+      },
     },
     create: {
       "profile-hint": "Want to host a Live Reading? Sign up and create a session from your profile.",

@@ -4,6 +4,7 @@ import { toast } from "svelte-sonner";
 import { get } from "svelte/store";
 import { howToLiveReadingDialogStore, liveReadingStore } from "./live-reading.store";
 import { releaseWakeLock, requestWakeLock } from "$lib/dua-detail/wakeLock";
+import { settingsStore } from "$lib/settings/settings.store";
 
 const verseChangedEvent = "verse-changed"
 
@@ -29,6 +30,9 @@ export async function joinLiveReadingRoom(inputCode: string) {
       liveReadingStore.update((state) => ({ ...state, participantsNumber: Object.values(newState).length, isHostOnline: hosts.length > 0 }));
     })
     .on('broadcast', { event: verseChangedEvent }, (message) => {
+      if (!get(settingsStore).followHost) {
+        return;
+      }
       duaStore.update((state) => ({ ...state, currentVerse: message.payload.currentVerse }));
     }).subscribe((status) => {
       if (status !== "SUBSCRIBED") {
