@@ -12,7 +12,7 @@
   import { page } from "$app/state";
   import { onMount } from "svelte";
 
-  let { dua, user, supabase, editableLanguages = [] } = $props();
+  let { dua, user, supabase, editableLanguages = [], rooms = [] } = $props();
 
   let bookmarked = $derived($bookmarksStore.some((b) => b.slug === dua.slug));
 
@@ -229,7 +229,7 @@
       <Bookmark size={20} class={bookmarked ? "fill-current" : ""} />
     </Button>
     {#if user}
-      <CreateSessionDialog {dua} />
+      <CreateSessionDialog {dua} {rooms} />
     {/if}
     {#if canEditInfo}
       {#if editing}

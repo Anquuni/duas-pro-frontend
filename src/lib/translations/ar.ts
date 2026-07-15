@@ -10,16 +10,18 @@ export default {
     },
     home: {
       title: "اكتشف الأدعية الإسلامية الموثوقة",
-      description: "استكشف مجموعة متزايدة من الأدعية الإسلامية الموثوقة بالنص العربي، وترجمة سطر بسطر إلى لغات متعددة، مع إمكانية الاستماع، والنقل الصوتي، ووضع القراءة المباشرة للقراءة الجماعية.",
+      description:
+        "استكشف مجموعة متزايدة من الأدعية الإسلامية الموثوقة بالنص العربي، وترجمة سطر بسطر إلى لغات متعددة، مع إمكانية الاستماع، والنقل الصوتي، ووضع القراءة المباشرة للقراءة الجماعية.",
     },
-    "collection": {
-      "title": "مجموعات الأدعية الإسلامية لمناسبات خاصة",
-      "description": "اعثر على مجموعات тематية من الأدعية الإسلامية الأصيلة – لشهر رمضان، والليالي الخاصة، والأدعية اليومية والمزيد. مع النص العربي، والترجمة، والتشغيل الصوتي، ووضع القراءة المباشرة."
+    collection: {
+      title: "مجموعات الأدعية الإسلامية لمناسبات خاصة",
+      description:
+        "اعثر على مجموعات тематية من الأدعية الإسلامية الأصيلة – لشهر رمضان، والليالي الخاصة، والأدعية اليومية والمزيد. مع النص العربي، والترجمة، والتشغيل الصوتي، ووضع القراءة المباشرة.",
     },
-    "blog": {
-      "title": "المدونة",
-      "description": "اكتشف مقالات حول الأدعية، والمعرفة الإسلامية، والرؤى التقنية، وأحدث الأخبار المتعلقة بالمنصة."
-    }
+    blog: {
+      title: "المدونة",
+      description: "اكتشف مقالات حول الأدعية، والمعرفة الإسلامية، والرؤى التقنية، وأحدث الأخبار المتعلقة بالمنصة.",
+    },
   },
   settings: {
     system: {
@@ -73,6 +75,9 @@ export default {
   profile: {
     "signed-in-as": "مسجل الدخول كـ",
     "planned-sessions": "جلسات القراءة المباشرة المخططة",
+    "no-sessions-title": "No rooms yet",
+    "no-sessions-hint": "Open any dua and tap “Live Reading” to create a room.",
+    "browse-duas": "Browse Duas",
   },
   dua: {
     by: "<i>{{narrator}}</i> رُوي عن",
@@ -103,6 +108,8 @@ export default {
       validation: "يرجى إدخال رمز!",
       spelling: "لا يهم استخدام الأحرف الكبيرة أو الصغيرة.",
       button: "انضم",
+      "not-found": "No live reading found for this code.",
+      checking: "Checking…",
     },
     start: {
       title: "ابدأ قراءة مباشرة الآن",
@@ -112,7 +119,8 @@ export default {
     "scan-to-join": "امسح للانضمام",
     plan: {
       title: "جدولة قراءة مباشرة",
-      description: "خطط لجلسة قراءة مباشرة. سيتم إنشاء رابط يمكنك من خلاله بدء الجلسة كمضيف في أي وقت – طالما لم تبدأ بعد.",
+      description:
+        "خطط لجلسة قراءة مباشرة. سيتم إنشاء رابط يمكنك من خلاله بدء الجلسة كمضيف في أي وقت – طالما لم تبدأ بعد.",
       "email-label": "بريدك الإلكتروني:",
       "error-invalid": "يرجى إدخال بريد إلكتروني صالح!",
       button: "جدولة القراءة المباشرة",
@@ -134,8 +142,64 @@ export default {
     create: {
       "profile-hint": "هل تريد استضافة قراءة مباشرة؟ سجّل حسابك وأنشئ جلسة من ملفك الشخصي.",
     },
+    "no-host": {
+      title: "Only the host can do this",
+      description:
+        "As a participant you can't jump to another verse. This is reserved for the host of the live reading.",
+      "learn-more": "Learn more",
+    },
+    faq: {
+      title: "Frequently asked questions",
+      q1: "What is a Live Reading?",
+      a1: "A Live Reading lets a whole group read a dua together, in sync. The host controls which verse everyone is on, so you can follow along on your own phone in real time.",
+      q2: "How do I turn off the automatic jumping?",
+      a2: "While in a reading, open the Live Reading panel and turn off <strong>“Follow the host”</strong>. You can then move through the verses on your own, and turn it back on any time to re-sync with the host.",
+      q3: "Can I still change the language?",
+      a3: "Yes. Only the current verse is synced — every reader chooses their own display language and translation independently in the settings.",
+      q4: "How do I leave the Live Reading?",
+      a4: "Open the Live Reading panel and tap <strong>“Leave Live Reading”</strong>, or simply close the page. You can rejoin any time with the same code.",
+    },
+    landing: {
+      "seo-description": "Join the live reading at {{name}}.",
+      "room-label": "Live Reading Room",
+      "live-now": "Live now",
+      "currently-reading": "The community is currently reading",
+      "at-verse": "Verse {{verse}}",
+      "join-now": "Join now",
+      "not-live": "No live reading right now",
+      "not-live-description":
+        "There is no active reading in this room at the moment. When the mosque starts a reading, you'll be able to join from this page. Feel free to check back later.",
+    },
+    flyer: {
+      back: "Back",
+      print: "Print / Save as PDF",
+      eyebrow: "Read along together",
+      headline: "Scan the code to join our live reading on your phone.",
+      "code-label": "Or enter the code",
+      "step-1": "Scan the QR code with your phone's camera.",
+      "step-2": "Wait until the reading has started — you'll see which dua is being read.",
+      "step-3": "Tap “Join now” and read along, in sync with the community.",
+      "or-visit": "Or visit",
+    },
+    assign: {
+      "dialog-title": "Live Reading",
+      "dialog-description":
+        "Assign <strong>{{dua}}</strong> to one of your rooms, or create a new room. Each room has a fixed code you can print and reuse.",
+      "existing-heading": "Use an existing room",
+      "existing-hint": "Point one of your rooms at this dua — its code stays the same.",
+      or: "or",
+      "new-heading": "Create a new room",
+      "name-placeholder": "e.g. Main Prayer Hall",
+      "assign-button": "Assign this dua",
+      assigning: "Assigning…",
+      "create-button": "Create room",
+      creating: "Creating…",
+      "assign-success": "Dua assigned to your room.",
+      error: "Something went wrong.",
+    },
   },
   "session-card": {
+    flyer: "Flyer / Print",
     "start-session": "بدء الجلسة",
     "qr-code": "رمز QR",
     edit: "تعديل",
@@ -181,6 +245,6 @@ export default {
     "imam-mahdi": "الإمام محمد المهدي",
   },
   topic: {
-    "islam-quests": "أسئلة إسلامية"
+    "islam-quests": "أسئلة إسلامية",
   },
 };

@@ -10,15 +10,18 @@ export default {
     },
     home: {
       title: "Discover authentic Islamic supplications",
-      description: "Explore a growing collection of authentic Islamic duas with Arabic text, line-by-line translations in multiple languages, audio playback, transliteration, and live reading mode for shared recitation.",
+      description:
+        "Explore a growing collection of authentic Islamic duas with Arabic text, line-by-line translations in multiple languages, audio playback, transliteration, and live reading mode for shared recitation.",
     },
-    "collection": {
-      "title": "Islamic Dua Collections for Special Occasions",
-      "description": "Discover thematic collections of authentic Islamic duas – for Ramadan, special nights, daily supplications, and more. With Arabic text, translation, audio playback, and live reading mode."
+    collection: {
+      title: "Islamic Dua Collections for Special Occasions",
+      description:
+        "Discover thematic collections of authentic Islamic duas – for Ramadan, special nights, daily supplications, and more. With Arabic text, translation, audio playback, and live reading mode.",
     },
-    "blog": {
-      "title": "Blog",
-      "description": "Explore articles about supplications, Islamic knowledge, technical insights, and updates about the platform."
+    blog: {
+      title: "Blog",
+      description:
+        "Explore articles about supplications, Islamic knowledge, technical insights, and updates about the platform.",
     },
   },
   settings: {
@@ -73,6 +76,9 @@ export default {
   profile: {
     "signed-in-as": "Signed in as",
     "planned-sessions": "Planned Live Reading Sessions",
+    "no-sessions-title": "No rooms yet",
+    "no-sessions-hint": "Open any dua and tap “Live Reading” to create a room.",
+    "browse-duas": "Browse Duas",
   },
   dua: {
     by: "Narrated by <i>{{narrator}}</i>",
@@ -103,16 +109,20 @@ export default {
       validation: "Please enter a code!",
       spelling: "Case does not matter.",
       button: "Join",
+      "not-found": "No live reading found for this code.",
+      checking: "Checking…",
     },
     start: {
       title: "Start a Live Reading now",
-      description: "Start a Live Reading and invite friends to read together. You control which verse you're currently on.",
+      description:
+        "Start a Live Reading and invite friends to read together. You control which verse you're currently on.",
       button: "Start Live Reading",
     },
     "scan-to-join": "Scan to join",
     plan: {
       title: "Schedule a Live Reading",
-      description: "Plan a live reading session. A link will be created that lets you start the session as host at any time — as long as it hasn't already started.",
+      description:
+        "Plan a live reading session. A link will be created that lets you start the session as host at any time — as long as it hasn't already started.",
       "email-label": "Your email:",
       "error-invalid": "Please enter a valid email!",
       button: "Schedule Live Reading",
@@ -134,8 +144,64 @@ export default {
     create: {
       "profile-hint": "Want to host a Live Reading? Sign up and create a session from your profile.",
     },
+    "no-host": {
+      title: "Only the host can do this",
+      description:
+        "As a participant you can't jump to another verse. This is reserved for the host of the live reading.",
+      "learn-more": "Learn more",
+    },
+    faq: {
+      title: "Frequently asked questions",
+      q1: "What is a Live Reading?",
+      a1: "A Live Reading lets a whole group read a dua together, in sync. The host controls which verse everyone is on, so you can follow along on your own phone in real time.",
+      q2: "How do I turn off the automatic jumping?",
+      a2: "While in a reading, open the Live Reading panel and turn off <strong>“Follow the host”</strong>. You can then move through the verses on your own, and turn it back on any time to re-sync with the host.",
+      q3: "Can I still change the language?",
+      a3: "Yes. Only the current verse is synced — every reader chooses their own display language and translation independently in the settings.",
+      q4: "How do I leave the Live Reading?",
+      a4: "Open the Live Reading panel and tap <strong>“Leave Live Reading”</strong>, or simply close the page. You can rejoin any time with the same code.",
+    },
+    landing: {
+      "seo-description": "Join the live reading at {{name}}.",
+      "room-label": "Live Reading Room",
+      "live-now": "Live now",
+      "currently-reading": "The community is currently reading",
+      "at-verse": "Verse {{verse}}",
+      "join-now": "Join now",
+      "not-live": "No live reading right now",
+      "not-live-description":
+        "There is no active reading in this room at the moment. When the mosque starts a reading, you'll be able to join from this page. Feel free to check back later.",
+    },
+    flyer: {
+      back: "Back",
+      print: "Print / Save as PDF",
+      eyebrow: "Read along together",
+      headline: "Scan the code to join our live reading on your phone.",
+      "code-label": "Or enter the code",
+      "step-1": "Scan the QR code with your phone's camera.",
+      "step-2": "Wait until the reading has started — you'll see which dua is being read.",
+      "step-3": "Tap “Join now” and read along, in sync with the community.",
+      "or-visit": "Or visit",
+    },
+    assign: {
+      "dialog-title": "Live Reading",
+      "dialog-description":
+        "Assign <strong>{{dua}}</strong> to one of your rooms, or create a new room. Each room has a fixed code you can print and reuse.",
+      "existing-heading": "Use an existing room",
+      "existing-hint": "Point one of your rooms at this dua — its code stays the same.",
+      or: "or",
+      "new-heading": "Create a new room",
+      "name-placeholder": "e.g. Main Prayer Hall",
+      "assign-button": "Assign this dua",
+      assigning: "Assigning…",
+      "create-button": "Create room",
+      creating: "Creating…",
+      "assign-success": "Dua assigned to your room.",
+      error: "Something went wrong.",
+    },
   },
   "session-card": {
+    flyer: "Flyer / Print",
     "start-session": "Start session",
     "qr-code": "QR code",
     edit: "Edit",
@@ -181,6 +247,6 @@ export default {
     "imam-mahdi": "Imam Muhammad al-Mahdi",
   },
   topic: {
-    "islam-quests": "Islam Questions"
+    "islam-quests": "Islam Questions",
   },
 };

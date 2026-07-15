@@ -5,7 +5,9 @@ function generateCode(): string {
   const chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
   const bytes = new Uint8Array(5);
   crypto.getRandomValues(bytes);
-  return Array.from(bytes).map((b) => chars[b % chars.length]).join("");
+  return Array.from(bytes)
+    .map((b) => chars[b % chars.length])
+    .join("");
 }
 
 export const load: PageServerLoad = async ({ locals }) => {
@@ -31,7 +33,6 @@ export const actions: Actions = {
     const name = (form.get("name") as string)?.trim();
     const dua_slug = form.get("dua_slug") as string;
     const dua_title = JSON.parse(form.get("dua_title") as string);
-    const schedule = JSON.parse(form.get("schedule") as string);
 
     if (!name || !dua_slug) return fail(400, { error: "Missing required fields" });
 
@@ -41,7 +42,6 @@ export const actions: Actions = {
       name,
       dua_slug,
       dua_title,
-      schedule,
     });
 
     if (error) return fail(500, { error: error.message });
@@ -55,13 +55,34 @@ export const actions: Actions = {
     const form = await request.formData();
     const id = form.get("id") as string;
     const name = (form.get("name") as string)?.trim();
-    const schedule = JSON.parse(form.get("schedule") as string);
 
     if (!id || !name) return fail(400, { error: "Missing required fields" });
 
     const { error } = await locals.supabase
       .from("live_reading_sessions")
-      .update({ name, schedule })
+      .update({ name })
+      .eq("id", id)
+      .eq("user_id", session.user.id);
+
+    if (error) return fail(500, { error: error.message });
+    return { success: true };
+  },
+
+  // Point an existing room at a different dua, keeping its fixed code.
+  assignDua: async ({ request, locals }) => {
+    const { session } = await locals.safeGetSession();
+    if (!session) return fail(401, { error: "Unauthorized" });
+
+    const form = await request.formData();
+    const id = form.get("id") as string;
+    const dua_slug = form.get("dua_slug") as string;
+    const dua_title = JSON.parse(form.get("dua_title") as string);
+
+    if (!id || !dua_slug) return fail(400, { error: "Missing required fields" });
+
+    const { error } = await locals.supabase
+      .from("live_reading_sessions")
+      .update({ dua_slug, dua_title })
       .eq("id", id)
       .eq("user_id", session.user.id);
 

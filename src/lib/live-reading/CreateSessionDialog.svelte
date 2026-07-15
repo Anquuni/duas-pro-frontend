@@ -13,108 +13,131 @@
     DialogTrigger,
   } from "$lib/components/ui/dialog";
   import { settingsStore } from "$lib/settings/settings.store";
-  import { daysOfWeek, type SessionSchedule } from "./session.model";
-  import { CalendarPlus } from "@lucide/svelte";
+  import type { RoomOption } from "./session.model";
+  import { Users } from "@lucide/svelte";
+  import { t } from "$lib/translations/i18n";
+  import { toast } from "svelte-sonner";
 
-  let { dua } = $props();
+  let { dua, rooms = [] }: { dua: any; rooms?: RoomOption[] } = $props();
 
   let open = $state(false);
   let name = $state(dua.title["translit"] ?? "");
-  let scheduleType = $state<"once" | "recurring">("recurring");
-  let date = $state("");
-  let day = $state("thursday");
-  let submitting = $state(false);
+  let selectedRoomId = $state(rooms[0]?.id ?? "");
+  let creating = $state(false);
+  let assigning = $state(false);
   let errorMsg = $state("");
 
   const profileUrl = $derived(`/${$settingsStore.systemLanguage}/profile`);
-  const actionUrl = $derived(`/${$settingsStore.systemLanguage}/profile?/create`);
+  const createUrl = $derived(`/${$settingsStore.systemLanguage}/profile?/create`);
+  const assignUrl = $derived(`/${$settingsStore.systemLanguage}/profile?/assignDua`);
 
-  function buildSchedule(): SessionSchedule {
-    if (scheduleType === "once") return { type: "once", date };
-    return { type: "recurring", day: day as typeof daysOfWeek[number] };
-  }
+  const duaTitleJson = $derived(JSON.stringify(dua.title));
+  const duaLabel = $derived(dua.title["translit"] ?? dua.slug);
 </script>
 
 <Dialog bind:open>
   <DialogTrigger>
     <Button variant="outline" size="default">
-      <CalendarPlus size={16} class="mr-1.5" />
-      Plan Live Reading
+      <Users size={16} class="mr-1.5" />
+      {$t("live-reading.title")}
     </Button>
   </DialogTrigger>
 
-  <DialogContent class="sm:max-w-md">
+  <DialogContent class="max-h-[90vh] overflow-y-auto sm:max-w-md">
     <DialogHeader>
-      <DialogTitle>Plan a Live Reading Session</DialogTitle>
+      <DialogTitle>{$t("live-reading.assign.dialog-title")}</DialogTitle>
       <DialogDescription>
-        Schedule a live reading of <strong>{dua.title["translit"]}</strong>. A unique code will be generated that participants can use to join.
+        {@html $t("live-reading.assign.dialog-description", { dua: duaLabel })}
       </DialogDescription>
     </DialogHeader>
 
-    <form
-      method="POST"
-      action={actionUrl}
-      class="space-y-4"
-      use:enhance={() => {
-        submitting = true;
-        errorMsg = "";
-        return async ({ result }) => {
-          submitting = false;
-          if (result.type === "success") {
-            open = false;
-            await goto(profileUrl);
-          } else if (result.type === "failure") {
-            errorMsg = (result.data as any)?.error ?? "Something went wrong.";
-          }
-        };
-      }}>
-      <input type="hidden" name="dua_slug" value={dua.slug} />
-      <input type="hidden" name="dua_title" value={JSON.stringify(dua.title)} />
-      <input type="hidden" name="schedule" value={JSON.stringify(buildSchedule())} />
+    <div class="space-y-5">
+      {#if rooms.length > 0}
+        <!-- Assign this dua to an existing room (keeps its fixed code) -->
+        <form
+          method="POST"
+          action={assignUrl}
+          class="space-y-3 rounded-lg border p-4"
+          use:enhance={() => {
+            assigning = true;
+            errorMsg = "";
+            return async ({ result, update }) => {
+              assigning = false;
+              if (result.type === "success") {
+                open = false;
+                toast.success($t("live-reading.assign.assign-success"));
+                await update({ reset: false });
+              } else if (result.type === "failure") {
+                errorMsg = (result.data as any)?.error ?? $t("live-reading.assign.error");
+              }
+            };
+          }}>
+          <input type="hidden" name="id" value={selectedRoomId} />
+          <input type="hidden" name="dua_slug" value={dua.slug} />
+          <input type="hidden" name="dua_title" value={duaTitleJson} />
 
-      <div class="space-y-1">
-        <Label for="cs-name">Session Name</Label>
-        <Input
-          id="cs-name"
-          name="name"
-          bind:value={name}
-          placeholder="e.g. Thursday Dua Kumayl"
-          required />
-      </div>
-
-      <div class="space-y-2">
-        <Label>Schedule</Label>
-        <div class="flex gap-4 text-sm">
-          <label class="flex cursor-pointer items-center gap-2">
-            <input type="radio" bind:group={scheduleType} value="recurring" />
-            Recurring
-          </label>
-          <label class="flex cursor-pointer items-center gap-2">
-            <input type="radio" bind:group={scheduleType} value="once" />
-            One-time
-          </label>
-        </div>
-        {#if scheduleType === "recurring"}
-          <select bind:value={day} class="w-full rounded-md border bg-background px-3 py-2 text-sm">
-            {#each daysOfWeek as d}
-              <option value={d}>{d.charAt(0).toUpperCase() + d.slice(1)}</option>
+          <div class="space-y-1">
+            <Label for="cs-room" class="font-semibold">{$t("live-reading.assign.existing-heading")}</Label>
+            <p class="text-xs text-muted-foreground">{$t("live-reading.assign.existing-hint")}</p>
+          </div>
+          <select
+            id="cs-room"
+            bind:value={selectedRoomId}
+            class="w-full rounded-md border bg-background px-3 py-2 text-sm">
+            {#each rooms as room (room.id)}
+              <option value={room.id}>{room.name} · {room.code}</option>
             {/each}
           </select>
-        {:else}
-          <Input type="date" bind:value={date} required />
-        {/if}
-      </div>
+          <Button type="submit" class="w-full" disabled={assigning || !selectedRoomId}>
+            {assigning ? $t("live-reading.assign.assigning") : $t("live-reading.assign.assign-button")}
+          </Button>
+        </form>
+
+        <div class="flex items-center gap-3 text-xs uppercase tracking-wide text-muted-foreground">
+          <div class="h-px flex-1 bg-border"></div>
+          {$t("live-reading.assign.or")}
+          <div class="h-px flex-1 bg-border"></div>
+        </div>
+      {/if}
+
+      <!-- Create a brand new room -->
+      <form
+        method="POST"
+        action={createUrl}
+        class="space-y-3 rounded-lg border p-4"
+        use:enhance={() => {
+          creating = true;
+          errorMsg = "";
+          return async ({ result }) => {
+            creating = false;
+            if (result.type === "success") {
+              open = false;
+              await goto(profileUrl);
+            } else if (result.type === "failure") {
+              errorMsg = (result.data as any)?.error ?? $t("live-reading.assign.error");
+            }
+          };
+        }}>
+        <input type="hidden" name="dua_slug" value={dua.slug} />
+        <input type="hidden" name="dua_title" value={duaTitleJson} />
+
+        <div class="space-y-1">
+          <Label for="cs-name" class="font-semibold">{$t("live-reading.assign.new-heading")}</Label>
+          <Input
+            id="cs-name"
+            name="name"
+            bind:value={name}
+            placeholder={$t("live-reading.assign.name-placeholder")}
+            required />
+        </div>
+        <Button type="submit" class="w-full" disabled={creating}>
+          {creating ? $t("live-reading.assign.creating") : $t("live-reading.assign.create-button")}
+        </Button>
+      </form>
 
       {#if errorMsg}
         <p class="text-sm text-destructive">{errorMsg}</p>
       {/if}
-
-      <div class="flex justify-end gap-2 pt-1">
-        <Button type="button" variant="outline" onclick={() => (open = false)}>Cancel</Button>
-        <Button type="submit" disabled={submitting}>
-          {submitting ? "Creating…" : "Create & Go to Profile"}
-        </Button>
-      </div>
-    </form>
+    </div>
   </DialogContent>
 </Dialog>

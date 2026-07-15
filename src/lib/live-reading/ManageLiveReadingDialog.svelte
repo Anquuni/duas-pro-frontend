@@ -12,10 +12,9 @@
   import { Switch } from "$lib/components/ui/switch/index.js";
   import { settingsStore } from "$lib/settings/settings.store";
   import { liveReadingStore } from "$lib/live-reading/live-reading.store";
-  import {
-    joinLiveReadingRoom,
-    leaveLiveReadingRoom,
-  } from "$lib/live-reading/live-reading.utils";
+  import { leaveLiveReadingRoom } from "$lib/live-reading/live-reading.utils";
+  import { supabase } from "$lib/supabase.config";
+  import { goto } from "$app/navigation";
   import SvgQR from "@svelte-put/qr/svg/QR.svelte";
   import { Copy, Users, X } from "@lucide/svelte";
   import logo from "$lib/assets/duas-pro-logo.png";
@@ -27,14 +26,29 @@
   let dialogOpen = $state(false);
   let inputCode = $state("");
   let isInputError = $state(false);
+  let notFound = $state(false);
+  let checking = $state(false);
 
-  function validateAndJoinLiveReading() {
-    if (!inputCode.trim()) {
+  // Manually entered codes must exist in the DB. If so, always send the participant to
+  // the public live-reading landing page first (never join the realtime channel directly).
+  async function validateAndJoinLiveReading() {
+    const code = inputCode.trim().toUpperCase();
+    isInputError = false;
+    notFound = false;
+    if (!code) {
       isInputError = true;
       return;
     }
-    isInputError = false;
-    joinLiveReadingRoom(inputCode);
+    checking = true;
+    const { data, error } = await supabase.rpc("get_live_reading_room", { p_code: code });
+    checking = false;
+    const room = Array.isArray(data) ? data[0] : data;
+    if (error || !room) {
+      notFound = true;
+      return;
+    }
+    dialogOpen = false;
+    await goto(`/${$settingsStore.systemLanguage}/live/${code}`);
   }
 
   function endLiveReadingAndCloseDialog() {
@@ -50,7 +64,7 @@
 
   const liveReadingLink = $derived(
     $liveReadingStore.liveReadingRoomCode
-      ? `${PUBLIC_BASE_URL}/duas/${$liveReadingStore.duaRouteName}?code=${$liveReadingStore.liveReadingRoomCode}`
+      ? `${PUBLIC_BASE_URL}/${$settingsStore.systemLanguage}/live/${$liveReadingStore.liveReadingRoomCode}`
       : "",
   );
 </script>
@@ -102,8 +116,13 @@
           {#if isInputError}
             <p class="mb-3 text-xs text-red-500">{$t("live-reading.join.validation")}</p>
           {/if}
+          {#if notFound}
+            <p class="mb-3 text-xs text-red-500">{$t("live-reading.join.not-found")}</p>
+          {/if}
           <p class="mb-3 text-xs text-gray-500">{$t("live-reading.join.spelling")}</p>
-          <Button onclick={validateAndJoinLiveReading} class="w-full">{$t("live-reading.join.button")}</Button>
+          <Button onclick={validateAndJoinLiveReading} disabled={checking} class="w-full">
+            {checking ? $t("live-reading.join.checking") : $t("live-reading.join.button")}
+          </Button>
         </div>
         <p class="text-xs text-gray-500">{$t("live-reading.create.profile-hint")}</p>
       {:else}

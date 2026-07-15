@@ -2,7 +2,8 @@ export default {
   seo: {
     "sahifa-sajjadia": {
       title: "Sahifa Sadschadiyya",
-      description: "Die vollständige Sahifa Sadschadiyya – das Buch der Bittgebete, überliefert von Imam Ali ibn al-Husain.",
+      description:
+        "Die vollständige Sahifa Sadschadiyya – das Buch der Bittgebete, überliefert von Imam Ali ibn al-Husain.",
     },
     ziyarat: {
       title: "Ziyarat – Grüße an die Imame",
@@ -10,15 +11,18 @@ export default {
     },
     home: {
       title: "Authentische islamische Bittgebete entdecken",
-      description: "Entdecke eine wachsende Sammlung authentischer islamischer Duas mit arabischem Text, zeilenweiser Übersetzung in vielen Sprachen, Audio-Wiedergabe, Umschrift und einem Live-Lesemodus für gemeinsames Rezitieren.",
+      description:
+        "Entdecke eine wachsende Sammlung authentischer islamischer Duas mit arabischem Text, zeilenweiser Übersetzung in vielen Sprachen, Audio-Wiedergabe, Umschrift und einem Live-Lesemodus für gemeinsames Rezitieren.",
     },
     collection: {
       title: "Islamische Dua-Sammlungen für besondere Anlässe",
-      description: "Finde thematische Sammlungen authentischer islamischer Duas – für Ramadan, besondere Nächte, tägliche Bittgebete und mehr. Mit arabischem Text, Übersetzung, Audio-Wiedergabe und Live-Lesemodus.",
+      description:
+        "Finde thematische Sammlungen authentischer islamischer Duas – für Ramadan, besondere Nächte, tägliche Bittgebete und mehr. Mit arabischem Text, Übersetzung, Audio-Wiedergabe und Live-Lesemodus.",
     },
     blog: {
       title: "Blog",
-      description: "Entdecke Beiträge zu Bittgebeten, islamischem Wissen, technischen Einblicken und Neuigkeiten rund um die Plattform.",
+      description:
+        "Entdecke Beiträge zu Bittgebeten, islamischem Wissen, technischen Einblicken und Neuigkeiten rund um die Plattform.",
     },
   },
   settings: {
@@ -67,12 +71,15 @@ export default {
   footer: {
     "social-media": "Social Media",
     info: "Info",
-    "contact": "Kontakt",
+    contact: "Kontakt",
     "privacy-policy": "Datenschutz",
   },
   profile: {
     "signed-in-as": "Angemeldet als",
     "planned-sessions": "Geplante Live-Lesungen",
+    "no-sessions-title": "Noch keine Räume",
+    "no-sessions-hint": "Öffne ein beliebiges Dua und tippe auf „Live-Lesung“, um einen Raum zu erstellen.",
+    "browse-duas": "Duas durchstöbern",
   },
   dua: {
     by: "Überliefert von <i>{{narrator}}</i>",
@@ -103,16 +110,20 @@ export default {
       validation: "Bitte einen Code eingeben!",
       spelling: "Groß- und Kleinschreibung wird nicht berücksichtigt.",
       button: "Beitreten",
+      "not-found": "Kein Live-Lesungs-Raum mit diesem Code gefunden.",
+      checking: "Prüfe…",
     },
     start: {
       title: "Live-Lesung jetzt starten",
-      description: "Starte eine Live-Lesung und lade Freunde ein, gemeinsam zu lesen. Du bestimmst, bei welchem Vers ihr gerade seid.",
+      description:
+        "Starte eine Live-Lesung und lade Freunde ein, gemeinsam zu lesen. Du bestimmst, bei welchem Vers ihr gerade seid.",
       button: "Live-Lesung starten",
     },
     "scan-to-join": "Scannen zum Beitreten",
     plan: {
       title: "Live-Lesung planen",
-      description: "Plane eine Live-Lesung. Es wird ein Link erstellt, mit dem du die Sitzung jederzeit als Host starten kannst – solange sie noch nicht begonnen hat.",
+      description:
+        "Plane eine Live-Lesung. Es wird ein Link erstellt, mit dem du die Sitzung jederzeit als Host starten kannst – solange sie noch nicht begonnen hat.",
       "email-label": "Deine E-Mail:",
       "error-invalid": "Bitte eine gültige E-Mail eingeben!",
       button: "Live-Lesung planen",
@@ -132,10 +143,67 @@ export default {
       },
     },
     create: {
-      "profile-hint": "Möchtest du eine Live-Lesung hosten? Registriere dich und erstelle eine Sitzung in deinem Profil.",
+      "profile-hint":
+        "Möchtest du eine Live-Lesung hosten? Registriere dich und erstelle eine Sitzung in deinem Profil.",
+    },
+    "no-host": {
+      title: "Nur der Host kann dies tun",
+      description:
+        "Als Teilnehmer kannst du nicht zu einem anderen Vers springen. Diese Funktion ist exklusiv für den Host der Live-Lesung.",
+      "learn-more": "Mehr erfahren",
+    },
+    faq: {
+      title: "Häufige Fragen",
+      q1: "Was ist eine Live-Lesung?",
+      a1: "Bei einer Live-Lesung liest eine ganze Gruppe ein Dua gemeinsam und synchron. Der Host bestimmt, bei welchem Vers alle sind, sodass du auf deinem eigenen Handy in Echtzeit mitlesen kannst.",
+      q2: "Wie deaktiviere ich das automatische Springen?",
+      a2: "Öffne während der Lesung das Live-Lesungs-Fenster und deaktiviere <strong>„Dem Host folgen“</strong>. Dann kannst du dich frei durch die Verse bewegen und es jederzeit wieder aktivieren, um dich erneut mit dem Host zu synchronisieren.",
+      q3: "Kann ich trotzdem die Sprache ändern?",
+      a3: "Ja. Synchronisiert wird nur der aktuelle Vers – jede lesende Person wählt Anzeigesprache und Übersetzung unabhängig in den Einstellungen.",
+      q4: "Wie verlasse ich die Live-Lesung?",
+      a4: "Öffne das Live-Lesungs-Fenster und tippe auf <strong>„Live-Lesung verlassen“</strong> oder schließe einfach die Seite. Mit demselben Code kannst du jederzeit wieder beitreten.",
+    },
+    landing: {
+      "seo-description": "Nimm an der Live-Lesung bei {{name}} teil.",
+      "room-label": "Live-Lesungs-Raum",
+      "live-now": "Jetzt live",
+      "currently-reading": "Die Gemeinde liest gerade",
+      "at-verse": "Vers {{verse}}",
+      "join-now": "Jetzt teilnehmen",
+      "not-live": "Aktuell keine Live-Lesung",
+      "not-live-description":
+        "In diesem Raum läuft gerade keine Lesung. Sobald die Moschee eine Lesung startet, kannst du von dieser Seite aus teilnehmen. Schau einfach später noch einmal vorbei.",
+    },
+    flyer: {
+      back: "Zurück",
+      print: "Drucken / Als PDF speichern",
+      eyebrow: "Gemeinsam mitlesen",
+      headline: "Scanne den Code, um an unserer Live-Lesung auf deinem Handy teilzunehmen.",
+      "code-label": "Oder gib den Code ein",
+      "step-1": "Scanne den QR-Code mit der Kamera deines Handys.",
+      "step-2": "Warte, bis die Lesung gestartet ist – du siehst dann, welches Dua gelesen wird.",
+      "step-3": "Tippe auf „Jetzt teilnehmen“ und lies synchron mit der Gemeinde mit.",
+      "or-visit": "Oder besuche",
+    },
+    assign: {
+      "dialog-title": "Live-Lesung",
+      "dialog-description":
+        "Ordne <strong>{{dua}}</strong> einem deiner Räume zu oder erstelle einen neuen Raum. Jeder Raum hat einen festen Code, den du ausdrucken und wiederverwenden kannst.",
+      "existing-heading": "Bestehenden Raum verwenden",
+      "existing-hint": "Richte einen deiner Räume auf dieses Dua aus – der Code bleibt gleich.",
+      or: "oder",
+      "new-heading": "Neuen Raum erstellen",
+      "name-placeholder": "z. B. Hauptgebetssaal",
+      "assign-button": "Dieses Dua zuordnen",
+      assigning: "Wird zugeordnet…",
+      "create-button": "Raum erstellen",
+      creating: "Wird erstellt…",
+      "assign-success": "Dua deinem Raum zugeordnet.",
+      error: "Etwas ist schiefgelaufen.",
     },
   },
   "session-card": {
+    flyer: "Flyer / Drucken",
     "start-session": "Sitzung starten",
     "qr-code": "QR-Code",
     edit: "Bearbeiten",

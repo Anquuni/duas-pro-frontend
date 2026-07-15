@@ -27,12 +27,12 @@
 
   {#if data.sessions.length === 0}
     <div class="rounded-lg border border-dashed p-10 text-center text-muted-foreground">
-      <p class="mb-1 font-medium">No sessions yet</p>
-      <p class="mb-4 text-sm">Open any dua and tap "Plan Live Reading" to create one.</p>
+      <p class="mb-1 font-medium">{$t("profile.no-sessions-title")}</p>
+      <p class="mb-4 text-sm">{$t("profile.no-sessions-hint")}</p>
       <a
         href="/{$settingsStore.systemLanguage}/duas"
         class="rounded-md bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary/90">
-        Browse Duas
+        {$t("profile.browse-duas")}
       </a>
     </div>
   {:else}

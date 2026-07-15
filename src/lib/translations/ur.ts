@@ -10,11 +10,13 @@ export default {
     },
     home: {
       title: "مستند اسلامی دعائیں دریافت کریں",
-      description: "مستند اسلامی دعاؤں کا بڑھتا ہوا مجموعہ دریافت کریں، عربی متن، متعدد زبانوں میں سطربہ‌سطر ترجمہ، آڈیو پلے بیک، تلفظ اور اجتماعی تلاوت کے لیے لائیو ریڈنگ موڈ کے ساتھ۔",
+      description:
+        "مستند اسلامی دعاؤں کا بڑھتا ہوا مجموعہ دریافت کریں، عربی متن، متعدد زبانوں میں سطربہ‌سطر ترجمہ، آڈیو پلے بیک، تلفظ اور اجتماعی تلاوت کے لیے لائیو ریڈنگ موڈ کے ساتھ۔",
     },
     collection: {
       title: "خصوصی مواقع کے لیے اسلامی دعاؤں کے مجموعے",
-      description: "رمضان، مخصوص راتوں، روزانہ کی دعاؤں اور مزید کے لیے مستند اسلامی دعاؤں کے موضوعاتی مجموعے تلاش کریں۔ عربی متن، ترجمہ، آڈیو پلے بیک اور لائیو ریڈنگ موڈ کے ساتھ۔",
+      description:
+        "رمضان، مخصوص راتوں، روزانہ کی دعاؤں اور مزید کے لیے مستند اسلامی دعاؤں کے موضوعاتی مجموعے تلاش کریں۔ عربی متن، ترجمہ، آڈیو پلے بیک اور لائیو ریڈنگ موڈ کے ساتھ۔",
     },
     blog: {
       title: "بلاگ",
@@ -67,12 +69,15 @@ export default {
   footer: {
     "social-media": "سوشل میڈیا",
     info: "معلومات",
-    "contact": "رابطہ",
+    contact: "رابطہ",
     "privacy-policy": "پرائیویسی پالیسی",
   },
   profile: {
     "signed-in-as": "بطور لاگ ان",
     "planned-sessions": "منصوبہ بند لائیو ریڈنگز",
+    "no-sessions-title": "No rooms yet",
+    "no-sessions-hint": "Open any dua and tap “Live Reading” to create a room.",
+    "browse-duas": "Browse Duas",
   },
   dua: {
     by: "روایت کردہ از <i>{{narrator}}</i>",
@@ -103,16 +108,20 @@ export default {
       validation: "براہ کرم کوڈ درج کریں!",
       spelling: "بڑے اور چھوٹے حروف میں فرق نہیں کیا جائے گا۔",
       button: "شامل ہوں",
+      "not-found": "No live reading found for this code.",
+      checking: "Checking…",
     },
     start: {
       title: "ابھی لائیو ریڈنگ شروع کریں",
-      description: "ایک لائیو ریڈنگ شروع کریں اور دوستوں کو مل کر پڑھنے کی دعوت دیں۔ آپ طے کرتے ہیں کہ اس وقت کون سی آیت پڑھی جا رہی ہے۔",
+      description:
+        "ایک لائیو ریڈنگ شروع کریں اور دوستوں کو مل کر پڑھنے کی دعوت دیں۔ آپ طے کرتے ہیں کہ اس وقت کون سی آیت پڑھی جا رہی ہے۔",
       button: "لائیو ریڈنگ شروع کریں",
     },
     "scan-to-join": "شامل ہونے کے لیے اسکین کریں",
     plan: {
       title: "لائیو ریڈنگ کی منصوبہ بندی کریں",
-      description: "ایک لائیو ریڈنگ کی منصوبہ بندی کریں۔ ایک لنک تیار کیا جائے گا جس کے ذریعے آپ کسی بھی وقت ہوسٹ کے طور پر سیشن شروع کر سکیں گے — جب تک کہ یہ شروع نہ ہوا ہو۔",
+      description:
+        "ایک لائیو ریڈنگ کی منصوبہ بندی کریں۔ ایک لنک تیار کیا جائے گا جس کے ذریعے آپ کسی بھی وقت ہوسٹ کے طور پر سیشن شروع کر سکیں گے — جب تک کہ یہ شروع نہ ہوا ہو۔",
       "email-label": "آپ کا ای میل:",
       "error-invalid": "براہ کرم درست ای میل درج کریں!",
       button: "لائیو ریڈنگ کی منصوبہ بندی کریں",
@@ -134,8 +143,64 @@ export default {
     create: {
       "profile-hint": "کیا آپ لائیو ریڈنگ ہوسٹ کرنا چاہتے ہیں؟ رجسٹر کریں اور اپنے پروفائل میں ایک سیشن بنائیں۔",
     },
+    "no-host": {
+      title: "Only the host can do this",
+      description:
+        "As a participant you can't jump to another verse. This is reserved for the host of the live reading.",
+      "learn-more": "Learn more",
+    },
+    faq: {
+      title: "Frequently asked questions",
+      q1: "What is a Live Reading?",
+      a1: "A Live Reading lets a whole group read a dua together, in sync. The host controls which verse everyone is on, so you can follow along on your own phone in real time.",
+      q2: "How do I turn off the automatic jumping?",
+      a2: "While in a reading, open the Live Reading panel and turn off <strong>“Follow the host”</strong>. You can then move through the verses on your own, and turn it back on any time to re-sync with the host.",
+      q3: "Can I still change the language?",
+      a3: "Yes. Only the current verse is synced — every reader chooses their own display language and translation independently in the settings.",
+      q4: "How do I leave the Live Reading?",
+      a4: "Open the Live Reading panel and tap <strong>“Leave Live Reading”</strong>, or simply close the page. You can rejoin any time with the same code.",
+    },
+    landing: {
+      "seo-description": "Join the live reading at {{name}}.",
+      "room-label": "Live Reading Room",
+      "live-now": "Live now",
+      "currently-reading": "The community is currently reading",
+      "at-verse": "Verse {{verse}}",
+      "join-now": "Join now",
+      "not-live": "No live reading right now",
+      "not-live-description":
+        "There is no active reading in this room at the moment. When the mosque starts a reading, you'll be able to join from this page. Feel free to check back later.",
+    },
+    flyer: {
+      back: "Back",
+      print: "Print / Save as PDF",
+      eyebrow: "Read along together",
+      headline: "Scan the code to join our live reading on your phone.",
+      "code-label": "Or enter the code",
+      "step-1": "Scan the QR code with your phone's camera.",
+      "step-2": "Wait until the reading has started — you'll see which dua is being read.",
+      "step-3": "Tap “Join now” and read along, in sync with the community.",
+      "or-visit": "Or visit",
+    },
+    assign: {
+      "dialog-title": "Live Reading",
+      "dialog-description":
+        "Assign <strong>{{dua}}</strong> to one of your rooms, or create a new room. Each room has a fixed code you can print and reuse.",
+      "existing-heading": "Use an existing room",
+      "existing-hint": "Point one of your rooms at this dua — its code stays the same.",
+      or: "or",
+      "new-heading": "Create a new room",
+      "name-placeholder": "e.g. Main Prayer Hall",
+      "assign-button": "Assign this dua",
+      assigning: "Assigning…",
+      "create-button": "Create room",
+      creating: "Creating…",
+      "assign-success": "Dua assigned to your room.",
+      error: "Something went wrong.",
+    },
   },
   "session-card": {
+    flyer: "Flyer / Print",
     "start-session": "سیشن شروع کریں",
     "qr-code": "کیو آر کوڈ",
     edit: "ترمیم",

@@ -23,7 +23,7 @@ function transformLines(rawLines: any[]): DuaLine[] {
 }
 
 /** @type {import('./$types').PageServerLoad} */
-export async function load({ params, url, locals: { supabase } }) {
+export async function load({ params, url, locals: { supabase, safeGetSession } }) {
   const systemLang = params.lang?.toLowerCase();
   const firstTranslation = systemLang && systemLang !== "ar" ? systemLang : "en";
   const languages = ["ar", "translit", firstTranslation];
@@ -54,11 +54,24 @@ export async function load({ params, url, locals: { supabase } }) {
   const { data: perms } = await supabase.from("translation_editors").select("language_code");
   const editableLanguages = perms?.map((p) => p.language_code) ?? [];
 
+  // The current user's live-reading rooms, so they can assign this dua to one of
+  // them (or create a new room) from the dua page. Empty for anonymous users.
+  const { session } = await safeGetSession();
+  let rooms: { id: string; code: string; name: string; dua_slug: string }[] = [];
+  if (session) {
+    const { data: roomData } = await supabase
+      .from("live_reading_sessions")
+      .select("id, code, name, dua_slug")
+      .order("created_at", { ascending: false });
+    rooms = roomData ?? [];
+  }
+
   return {
     dua,
     duaSlug: params.duaRouteName,
     lang: systemLang,
     editableLanguages,
+    rooms,
   };
 }
 
