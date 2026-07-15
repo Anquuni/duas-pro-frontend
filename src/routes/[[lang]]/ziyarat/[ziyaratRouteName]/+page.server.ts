@@ -29,12 +29,17 @@ export async function load({ params, url, locals: { supabase } }) {
   const languages = ["ar", "translit", firstTranslation];
 
   const secondTranslation = url.searchParams.get("lang2");
-  if (secondTranslation && secondTranslation !== "ar" && secondTranslation !== "translit" && secondTranslation !== firstTranslation) {
+  if (
+    secondTranslation &&
+    secondTranslation !== "ar" &&
+    secondTranslation !== "translit" &&
+    secondTranslation !== firstTranslation
+  ) {
     languages.push(secondTranslation);
   }
 
   const { data: response, error: errorResponse } = await supabase.functions.invoke(
-    `duas/${params.ziyaratRouteName}?languages=${languages}`
+    `duas/${params.ziyaratRouteName}?languages=${languages}`,
   );
   if (errorResponse) {
     error(404);

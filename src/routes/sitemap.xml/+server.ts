@@ -22,50 +22,64 @@ export async function GET() {
   const collections: string[] = response.data.collections;
   const posts: PostTransRow[] = response.data.posts;
   const defaultLang = "en";
-  const languages = nonTranslitLanguages.map(l => l.value); // z.B. ["en", "de", "ar"]
+  const languages = nonTranslitLanguages.map((l) => l.value); // z.B. ["en", "de", "ar"]
 
   function buildHreflangBlock(path: string) {
-    return languages.map(lang =>
-      `<xhtml:link rel="alternate" hreflang="${lang}" href="${PUBLIC_BASE_URL}/${lang}/${path}" />`
-    ).join("") +
-      `<xhtml:link rel="alternate" hreflang="x-default" href="${PUBLIC_BASE_URL}/${defaultLang}/${path}" />`;
+    return (
+      languages
+        .map((lang) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${PUBLIC_BASE_URL}/${lang}/${path}" />`)
+        .join("") +
+      `<xhtml:link rel="alternate" hreflang="x-default" href="${PUBLIC_BASE_URL}/${defaultLang}/${path}" />`
+    );
   }
 
   function buildUrlEntries(path: string, priority: number) {
-    return languages.map(lang => `
+    return languages
+      .map(
+        (lang) => `
       <url>
         <loc>${PUBLIC_BASE_URL}/${lang}/${path}</loc>
         <priority>${priority}</priority>
         <changefreq>monthly</changefreq>
         ${buildHreflangBlock(path)}
       </url>
-    `).join("");
+    `,
+      )
+      .join("");
   }
 
   function buildPageEntries(page: string, slugs: string[]) {
-    return slugs.flatMap(slug =>
-      languages.map(lang => `
+    return slugs
+      .flatMap((slug) =>
+        languages.map(
+          (lang) => `
         <url>
           <loc>${PUBLIC_BASE_URL}/${lang}/${page}/${slug}</loc>
           <priority>0.8</priority>
           <changefreq>monthly</changefreq>
           ${buildHreflangBlock(`${page}/${slug}`)}
         </url>
-      `)
-    ).join("");
+      `,
+        ),
+      )
+      .join("");
   }
 
   function buildBlogEntries(posts: PostTransRow[]) {
-    return posts.flatMap(post =>
-      languages.map(lang => `
+    return posts
+      .flatMap((post) =>
+        languages.map(
+          (lang) => `
         <url>
           <loc>${PUBLIC_BASE_URL}/${lang}/blog/${post[lang]}</loc>
           <priority>0.8</priority>
           <changefreq>monthly</changefreq>
           ${buildHreflangBlock(`blog/${post[lang]}`)}
         </url>
-      `)
-    ).join("");
+      `,
+        ),
+      )
+      .join("");
   }
 
   return new Response(
@@ -74,15 +88,15 @@ export async function GET() {
         xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml"
       >
-        ${pages.map(p => buildUrlEntries(p.path, p.priority)).join("")}
+        ${pages.map((p) => buildUrlEntries(p.path, p.priority)).join("")}
         ${buildPageEntries("duas", duas)}
         ${buildPageEntries("collection", collections)}
         ${buildBlogEntries(posts)}
       </urlset>`.trim(),
     {
       headers: {
-        'Content-Type': 'application/xml'
-      }
-    }
+        "Content-Type": "application/xml",
+      },
+    },
   );
 }

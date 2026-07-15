@@ -2,21 +2,20 @@ let wakeLock: WakeLockSentinel | null = null;
 
 export async function requestWakeLock() {
   try {
-    if ('wakeLock' in navigator) {
-      wakeLock = await navigator.wakeLock.request('screen');
+    if ("wakeLock" in navigator) {
+      wakeLock = await navigator.wakeLock.request("screen");
 
-      wakeLock.addEventListener('release', () => {
-      });
+      wakeLock.addEventListener("release", () => {});
 
       // Re-request bei Sichtbarkeitswechsel
-      document.addEventListener('visibilitychange', async () => {
-        if (document.visibilityState === 'visible' && wakeLock == null) {
+      document.addEventListener("visibilitychange", async () => {
+        if (document.visibilityState === "visible" && wakeLock == null) {
           await requestWakeLock();
         }
       });
     }
   } catch (err) {
-    console.error('Wake Lock Error:', err);
+    console.error("Wake Lock Error:", err);
   }
 }
 
@@ -27,6 +26,6 @@ export async function releaseWakeLock() {
       wakeLock = null;
     }
   } catch (err) {
-    console.error('Wake Lock Release Error:', err);
+    console.error("Wake Lock Release Error:", err);
   }
 }

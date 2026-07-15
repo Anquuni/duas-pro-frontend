@@ -10,10 +10,8 @@ export function GET() {
       target: {
         namespace: "android_app",
         package_name: "com.duaspro.app",
-        sha256_cert_fingerprints: [
-          "TODO: Replace with your app's SHA-256 certificate fingerprint"
-        ]
-      }
-    }
+        sha256_cert_fingerprints: ["TODO: Replace with your app's SHA-256 certificate fingerprint"],
+      },
+    },
   ]);
 }

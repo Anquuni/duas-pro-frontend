@@ -34,12 +34,12 @@ The server hook chain uses `sequence()`: language redirect → HTML `lang`/`dir`
 
 Feature-scoped Svelte stores follow the `{feature}.store.ts` naming convention:
 
-| Store | Location | Purpose |
-|---|---|---|
-| `settingsStore` | `src/lib/settings/settings.store.ts` | Theme, language, font sizes, transliteration toggle — persisted to `localStorage` |
-| `duaStore` | `src/lib/dua-detail/dua.store.ts` | Current view mode (line-by-line, full, presentation) and verse position |
-| `headerStore` | `src/lib/header/header.store.ts` | Header visibility and dua page metadata |
-| `liveReadingStore` | `src/lib/live-reading/live-reading.store.ts` | Realtime group reading session state |
+| Store              | Location                                     | Purpose                                                                           |
+| ------------------ | -------------------------------------------- | --------------------------------------------------------------------------------- |
+| `settingsStore`    | `src/lib/settings/settings.store.ts`         | Theme, language, font sizes, transliteration toggle — persisted to `localStorage` |
+| `duaStore`         | `src/lib/dua-detail/dua.store.ts`            | Current view mode (line-by-line, full, presentation) and verse position           |
+| `headerStore`      | `src/lib/header/header.store.ts`             | Header visibility and dua page metadata                                           |
+| `liveReadingStore` | `src/lib/live-reading/live-reading.store.ts` | Realtime group reading session state                                              |
 
 ### Feature Modules
 

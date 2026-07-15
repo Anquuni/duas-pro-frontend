@@ -1,5 +1,5 @@
 import { supabase } from "$lib/supabase.config";
-import { error } from '@sveltejs/kit';
+import { error } from "@sveltejs/kit";
 
 /** @type {import('./$types').PageServerLoad} */
 export async function load({ params, url }) {
@@ -9,7 +9,7 @@ export async function load({ params, url }) {
   let requestUrl = `collections?languages=${languages}`;
   const { data: response, error: errorResponse } = await supabase.functions.invoke(requestUrl);
   if (errorResponse) {
-    console.error(`Error while fetching all collections from ${requestUrl}: ${errorResponse}`)
+    console.error(`Error while fetching all collections from ${requestUrl}: ${errorResponse}`);
     error(404);
   }
 

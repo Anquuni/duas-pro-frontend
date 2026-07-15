@@ -127,9 +127,11 @@ function loadSettings(): Settings {
       primaryDuaFontSize: typeof parsed.primaryDuaFontSize === "number" ? parsed.primaryDuaFontSize : 24,
       secondaryDuaFontSize: typeof parsed.secondaryDuaFontSize === "number" ? parsed.secondaryDuaFontSize : 14,
       tertiaryDuaFontSize: typeof parsed.tertiaryDuaFontSize === "number" ? parsed.tertiaryDuaFontSize : 20,
-      secondTranslationDuaFontSize: typeof parsed.secondTranslationDuaFontSize === "number" ? parsed.secondTranslationDuaFontSize : 14,
+      secondTranslationDuaFontSize:
+        typeof parsed.secondTranslationDuaFontSize === "number" ? parsed.secondTranslationDuaFontSize : 14,
       showTranslit: typeof parsed.showTranslit === "boolean" ? parsed.showTranslit : true,
-      secondTranslationLanguage: typeof parsed.secondTranslationLanguage === "string" ? parsed.secondTranslationLanguage : null,
+      secondTranslationLanguage:
+        typeof parsed.secondTranslationLanguage === "string" ? parsed.secondTranslationLanguage : null,
       followHost: typeof parsed.followHost === "boolean" ? parsed.followHost : true,
     };
   } catch (e) {
@@ -148,7 +150,10 @@ if (browser) {
     document.documentElement.style.setProperty("--primary-dua-font-size", settings.primaryDuaFontSize + "px");
     document.documentElement.style.setProperty("--secondary-dua-font-size", settings.secondaryDuaFontSize + "px");
     document.documentElement.style.setProperty("--tertiary-dua-font-size", settings.tertiaryDuaFontSize + "px");
-    document.documentElement.style.setProperty("--second-translation-dua-font-size", settings.secondTranslationDuaFontSize + "px");
+    document.documentElement.style.setProperty(
+      "--second-translation-dua-font-size",
+      settings.secondTranslationDuaFontSize + "px",
+    );
   });
 }
 

@@ -3,15 +3,15 @@
 @tailwind utilities;
 
 @font-face {
-  font-family: 'Uthman';
-  src: url('/fonts/UthmanTN_v2-0.ttf') format('truetype');
+  font-family: "Uthman";
+  src: url("/fonts/UthmanTN_v2-0.ttf") format("truetype");
   font-weight: 400; /* Normal */
   font-style: normal;
 }
 
 @font-face {
-  font-family: 'Uthman';
-  src: url('/fonts/UthmanTNB_v2-0.ttf') format('truetype');
+  font-family: "Uthman";
+  src: url("/fonts/UthmanTNB_v2-0.ttf") format("truetype");
   font-weight: 700; /* Bold */
   font-style: normal;
 }
@@ -34,7 +34,7 @@
     --input: 214.3 31.8% 91.4%;
 
     --primary: 180 85% 40%;
-      --primary-foreground: 0 0% 100%;
+    --primary-foreground: 0 0% 100%;
 
     --secondary: 147 97% 90%;
     --secondary-foreground: 222.2 47.4% 11.2%;
@@ -70,7 +70,7 @@
     --input: 217.2 32.6% 17.5%;
 
     --primary: 180 85% 40%;
-      --primary-foreground: 0 0% 100%;
+    --primary-foreground: 0 0% 100%;
 
     --secondary: 174 40% 25%;
     --secondary-foreground: 210 40% 98%;
@@ -85,7 +85,7 @@
   }
 
   .arabic-font {
-    font-family: 'Uthman', serif;
+    font-family: "Uthman", serif;
   }
 
   .primary-dua-font-size {
@@ -111,15 +111,15 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: 'GT Walsheim Pro', sans-serif;
+    font-family: "GT Walsheim Pro", sans-serif;
     touch-action: manipulation;
   }
 
-    .rtl {
+  .rtl {
     text-align: right;
   }
-  
-    .ltr {
+
+  .ltr {
     text-align: left;
   }
 }

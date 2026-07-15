@@ -40,10 +40,7 @@ export async function uncacheBookmarkContent(slug: string) {
     const manifest = await cache.match(MANIFEST_PREFIX + slug);
     if (manifest) {
       const urls: string[] = await manifest.json();
-      await Promise.all([
-        ...urls.map((url) => cache.delete(url)),
-        cache.delete(MANIFEST_PREFIX + slug),
-      ]);
+      await Promise.all([...urls.map((url) => cache.delete(url)), cache.delete(MANIFEST_PREFIX + slug)]);
     }
   } catch (e) {
     console.warn("Failed to uncache bookmark content:", e);

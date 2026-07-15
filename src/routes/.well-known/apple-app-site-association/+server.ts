@@ -12,13 +12,13 @@ export function GET() {
           components: [
             { "/": "/*/duas/*", comment: "Dua detail pages" },
             { "/": "/*/collections/*", comment: "Collection pages" },
-            { "/": "/*", comment: "All other pages" }
-          ]
-        }
-      ]
+            { "/": "/*", comment: "All other pages" },
+          ],
+        },
+      ],
     },
     webcredentials: {
-      apps: ["TEAMID.com.duaspro.app"]
-    }
+      apps: ["TEAMID.com.duaspro.app"],
+    },
   });
 }
