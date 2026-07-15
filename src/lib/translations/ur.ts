@@ -109,6 +109,7 @@ export default {
       spelling: "بڑے اور چھوٹے حروف میں فرق نہیں کیا جائے گا۔",
       button: "شامل ہوں",
       "not-found": "No live reading found for this code.",
+      "too-long": "کوڈ زیادہ سے زیادہ 5 حروف کا ہو سکتا ہے۔",
       checking: "Checking…",
     },
     start: {

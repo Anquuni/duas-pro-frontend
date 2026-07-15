@@ -109,6 +109,7 @@ export default {
       spelling: "لا يهم استخدام الأحرف الكبيرة أو الصغيرة.",
       button: "انضم",
       "not-found": "No live reading found for this code.",
+      "too-long": "يجب ألا يزيد طول الرمز عن 5 أحرف.",
       checking: "Checking…",
     },
     start: {

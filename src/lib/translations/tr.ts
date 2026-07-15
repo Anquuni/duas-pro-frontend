@@ -110,6 +110,7 @@ export default {
       spelling: "Büyük/küçük harf duyarlı değildir.",
       button: "Katıl",
       "not-found": "No live reading found for this code.",
+      "too-long": "Kod en fazla 5 karakter uzunluğunda olabilir.",
       checking: "Checking…",
     },
     start: {

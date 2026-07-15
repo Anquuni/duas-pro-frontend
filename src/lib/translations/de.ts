@@ -111,6 +111,7 @@ export default {
       spelling: "Groß- und Kleinschreibung wird nicht berücksichtigt.",
       button: "Beitreten",
       "not-found": "Kein Live-Lesungs-Raum mit diesem Code gefunden.",
+      "too-long": "Der Code darf höchstens 5 Zeichen lang sein.",
       checking: "Prüfe…",
     },
     start: {

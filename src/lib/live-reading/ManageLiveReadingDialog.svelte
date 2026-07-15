@@ -29,6 +29,9 @@
   let notFound = $state(false);
   let checking = $state(false);
 
+  const CODE_LENGTH = 5;
+  const tooLong = $derived(inputCode.trim().length > CODE_LENGTH);
+
   // Manually entered codes must exist in the DB. If so, always send the participant to
   // the public live-reading landing page first (never join the realtime channel directly).
   async function validateAndJoinLiveReading() {
@@ -37,6 +40,9 @@
     notFound = false;
     if (!code) {
       isInputError = true;
+      return;
+    }
+    if (tooLong) {
       return;
     }
     checking = true;
@@ -111,16 +117,19 @@
             id="inputc"
             bind:value={inputCode}
             placeholder={$t('live-reading.placeholder')}
-            class="mb-3 mt-1 w-full {isInputError ? 'border-red-500' : 'border-gray-300'}"
+            class="mb-3 mt-1 w-full {isInputError || tooLong ? 'border-red-500' : 'border-gray-300'}"
             onkeydown={(event) => event.key === "Enter" && validateAndJoinLiveReading()} />
           {#if isInputError}
             <p class="mb-3 text-xs text-red-500">{$t("live-reading.join.validation")}</p>
+          {/if}
+          {#if tooLong}
+            <p class="mb-3 text-xs text-red-500">{$t("live-reading.join.too-long")}</p>
           {/if}
           {#if notFound}
             <p class="mb-3 text-xs text-red-500">{$t("live-reading.join.not-found")}</p>
           {/if}
           <p class="mb-3 text-xs text-gray-500">{$t("live-reading.join.spelling")}</p>
-          <Button onclick={validateAndJoinLiveReading} disabled={checking} class="w-full">
+          <Button onclick={validateAndJoinLiveReading} disabled={checking || tooLong} class="w-full">
             {checking ? $t("live-reading.join.checking") : $t("live-reading.join.button")}
           </Button>
         </div>

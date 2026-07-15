@@ -110,6 +110,7 @@ export default {
       spelling: "Case does not matter.",
       button: "Join",
       "not-found": "No live reading found for this code.",
+      "too-long": "The code can be at most 5 characters long.",
       checking: "Checking…",
     },
     start: {

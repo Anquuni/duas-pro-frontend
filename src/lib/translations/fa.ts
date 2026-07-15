@@ -109,6 +109,7 @@ export default {
       spelling: "حروف کوچک و بزرگ مهم نیستند.",
       button: "پیوستن",
       "not-found": "No live reading found for this code.",
+      "too-long": "کد باید حداکثر ۵ کاراکتر باشد.",
       checking: "Checking…",
     },
     start: {
