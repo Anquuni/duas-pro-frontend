@@ -2,16 +2,33 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Wo wir weitermachen
+
+Offene Aufgaben, Entscheidungen und Messwerte stehen in **`docs/BACKLOG.md`**. Zu Beginn einer Sitzung dort anfangen, neue Wünsche dort eintragen und Erledigtes abhaken (mit Datum).
+
+Kommunikation und Doku auf Deutsch, Code und Commits auf Englisch.
+
 ## Commands
 
 ```bash
 npm run dev       # Start dev server (Vite, listens on 0.0.0.0)
-npm run build     # Production build
-npm run preview   # Preview production build locally
+npm run build     # Production build (needs Node 20/22/24, use Node 24 via fnm)
+npm run check     # svelte-check (must stay at 0 errors, 0 warnings)
+npm run lint      # prettier --check + eslint (0 errors; warnings are tolerated)
 npm run format    # Run Prettier formatter
 ```
 
-No test runner is configured. No lint script is configured (Prettier only via `format`).
+No test runner is configured. Before committing: `npm run check` and `npm run lint` green.
+
+For local testing against production data (read-only): `npx vite dev --mode production` uses `.env.production`. `.env.local` points to a local Supabase stack (`supabase start` in `../shia-duas-api`).
+
+## Git & Deploy
+
+- Commit directly on `main`, small topical commits (`feat(dua): …`, `fix: …`, `perf: …`). Push only when the user asks.
+- Push to `main` = production deploy on Vercel (project `duas-pro/duas-pro-frontend`).
+- If a change needs new DB migrations or RPCs, push `../shia-duas-api` first and wait for its GitHub Action, then the frontend.
+- Vercel: functions run in `fra1` next to Supabase (eu-central-1), runtime Node 24 (`svelte.config.js`, `engines` in `package.json`). Env vars via `npx vercel env …` (the CLI is linked; `vercel link` appends a token to `.env.local`, remove it).
+- `PUBLIC_BASE_URL` in production is `https://www.duas.pro` (apex redirects to www).
 
 ## Stack
 
@@ -64,3 +81,10 @@ The settings store exposes an `isRtl` flag. Arabic and Persian content uses RTL 
 
 - `src/lib/utils.ts` — `cn()` (Tailwind class merge) and `flyAndScale` Svelte transition
 - `src/lib/SEOHead.svelte` — Reusable SEO `<meta>` tag component used on all content pages
+
+### Performance notes
+
+- Dua/ziyarat pages fetch content via `$lib/server/dua-cache.ts`: 5-minute in-memory cache for guests, bypassed when an `sb-…` auth cookie is present. Never mutate the returned object (it is shared).
+- Do not add CDN caching (`s-maxage`) to SSR pages: Vercel's cache key ignores cookies, and the root layout serializes the request cookies into the page.
+- `DuaLineViews` renders only the active tab; verse elements use `id="verse-N"` and must stay unique.
+- In `{@html}` with translations use `$tHtml` (escapes interpolated values), not `$t`.
