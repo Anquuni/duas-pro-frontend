@@ -16,16 +16,18 @@ Gesammelt am 28.12.2026. Noch nicht priorisiert. Gilt für alle drei Repos (Fron
 - Werte in HTML-Übersetzungen werden escaped (`$tHtml`)
 - Der Audio-Player hat beim Wechsel zu einer anderen Dua die alten Vortragenden und Verszahlen behalten
 - Prettier lief wegen inkompatibler Plugins gar nicht mehr
+- `PUBLIC_BASE_URL` in Vercel auf `https://www.duas.pro` umgestellt: Canonical, Sitemap und hreflang zeigten auf eine Weiterleitung
+- Vercel-Build auf Node 24 umgestellt (Node 20 wird nicht mehr unterstützt), Supabase CLI im API-Deploy auf 2.109.1 festgelegt
 
 ## Performance
 
-- [ ] **Eine Dua lädt zu langsam.** Gemessen am 28.12.: Die Seite braucht live ca. 1,0–1,2 s bis zum ersten Byte, die Edge Function allein nur ca. 0,25 s.
+- [x] **Eine Dua lädt zu langsam.** Gemessen am 28.12.: Die Seite braucht live ca. 1,0–1,2 s bis zum ersten Byte, die Edge Function allein nur ca. 0,25 s.
   - [x] Ursache 1: Gerendert wurde in Washington (iad1), die Datenbank liegt in Frankfurt. Jetzt fra1 (deployt am 28.12.)
   - [x] Ursache 2: Die Abfragen liefen nacheinander. Jetzt parallel, Gäste sparen sich die Editor-Abfragen
   - [x] Nach dem Deploy gemessen: Die Zeit bis zum ersten Byte ist von ca. 1,0–1,2 s auf ca. 0,47 s gesunken (bei einem Kaltstart einmalig ca. 1,8 s)
-  - [ ] Das HTML ist ca. 520 KB groß (Dua Kumayl), weil die Daten zusätzlich zum gerenderten Text eingebettet werden. Prüfen, ob die Edge Function weniger mitschicken kann
-  - [ ] Caching für Gäste (`s-maxage`), da Dua-Inhalte sich selten ändern
-- [ ] Bilder als WebP ausliefern: Das Skript `duaspro/migration/migrate_images_to_webp.py` existiert, wurde aber nie ausgeführt (live sind alle Bilder JPG). Zuerst mit `dry_run=True` laufen lassen
+  - [x] HTML-Größe: Die inaktiven Ansichten wurden mitgerendert, jetzt nicht mehr (548 → 506 KB). Komprimiert werden nur ca. 47 KB übertragen, weiteres Verkleinern lohnt sich nicht
+  - [x] Caching für Gäste: Die Dua-Daten werden 5 Minuten im Server-Speicher gehalten, eingeloggte Nutzer umgehen den Cache. Ergebnis: ca. 0,15 s bis zum ersten Byte (vorher 1,0–1,2 s). CDN-Caching des HTML ist nicht möglich, ohne das Login umzubauen: Der Vercel-Cache unterscheidet nicht nach Cookies, und das Root-Layout bettet Cookies in die Seite ein
+- [x] Bilder als WebP ausliefern (28.12.): 162 Dua-Bilder und 14 Vortragenden-Bilder umgewandelt, mit Qualität 75 (bei 85 wurden die großen Bilder größer als die JPGs). Die JPG-Originale liegen weiter im Storage. Neue Bilder erzeugt `generate_images.py`: Prüfen, ob das schon WebP schreibt
 
 ## Architektur
 
