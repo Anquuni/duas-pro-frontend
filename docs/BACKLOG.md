@@ -20,9 +20,9 @@ Gesammelt am 28.12.2026. Noch nicht priorisiert. Gilt für alle drei Repos (Fron
 ## Performance
 
 - [ ] **Eine Dua lädt zu langsam.** Gemessen am 28.12.: Die Seite braucht live ca. 1,0–1,2 s bis zum ersten Byte, die Edge Function allein nur ca. 0,25 s.
-  - [x] Ursache 1: Gerendert wurde in Washington (iad1), die Datenbank liegt in Frankfurt. Jetzt fra1 (Commit `3e96eab`, noch nicht deployt)
+  - [x] Ursache 1: Gerendert wurde in Washington (iad1), die Datenbank liegt in Frankfurt. Jetzt fra1 (deployt am 28.12.)
   - [x] Ursache 2: Die Abfragen liefen nacheinander. Jetzt parallel, Gäste sparen sich die Editor-Abfragen
-  - [ ] Nach dem Deploy erneut messen
+  - [x] Nach dem Deploy gemessen: Die Zeit bis zum ersten Byte ist von ca. 1,0–1,2 s auf ca. 0,47 s gesunken (bei einem Kaltstart einmalig ca. 1,8 s)
   - [ ] Das HTML ist ca. 520 KB groß (Dua Kumayl), weil die Daten zusätzlich zum gerenderten Text eingebettet werden. Prüfen, ob die Edge Function weniger mitschicken kann
   - [ ] Caching für Gäste (`s-maxage`), da Dua-Inhalte sich selten ändern
 - [ ] Bilder als WebP ausliefern: Das Skript `duaspro/migration/migrate_images_to_webp.py` existiert, wurde aber nie ausgeführt (live sind alle Bilder JPG). Zuerst mit `dry_run=True` laufen lassen
