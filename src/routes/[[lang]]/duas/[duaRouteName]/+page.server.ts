@@ -38,9 +38,11 @@ export async function load({ params, url, locals: { supabase, safeGetSession } }
     languages.push(secondTranslation);
   }
 
-  const { data: response, error: errorResponse } = await supabase.functions.invoke(
-    `duas/${params.duaRouteName}?languages=${languages}`,
-  );
+  // Fetch the dua and check the session in parallel: each is a round trip.
+  const [{ data: response, error: errorResponse }, { session }] = await Promise.all([
+    supabase.functions.invoke(`duas/${params.duaRouteName}?languages=${languages}`),
+    safeGetSession(),
+  ]);
   if (errorResponse) {
     error(404);
   }
@@ -48,21 +50,22 @@ export async function load({ params, url, locals: { supabase, safeGetSession } }
   const dua = response.data;
   dua.lines = transformLines(dua.lines);
 
-  // Languages the current user is allowed to edit. RLS on `translation_editors`
-  // only returns the caller's own rows, so this is empty for anonymous users.
-  // A row with language_code === "*" means the user may edit every language.
-  const { data: perms } = await supabase.from("translation_editors").select("language_code");
-  const editableLanguages = perms?.map((p) => p.language_code) ?? [];
-
-  // The current user's live-reading rooms, so they can assign this dua to one of
-  // them (or create a new room) from the dua page. Empty for anonymous users.
-  const { session } = await safeGetSession();
+  // Only signed-in users can have editor rights or live-reading rooms, so
+  // anonymous visitors skip both queries.
+  let editableLanguages: string[] = [];
   let rooms: { id: string; code: string; name: string; dua_slug: string }[] = [];
   if (session) {
-    const { data: roomData } = await supabase
-      .from("live_reading_sessions")
-      .select("id, code, name, dua_slug")
-      .order("created_at", { ascending: false });
+    const [{ data: perms }, { data: roomData }] = await Promise.all([
+      // RLS on `translation_editors` only returns the caller's own rows.
+      // A row with language_code === "*" means the user may edit every language.
+      supabase.from("translation_editors").select("language_code"),
+      // The user's rooms, so they can assign this dua to one of them.
+      supabase
+        .from("live_reading_sessions")
+        .select("id, code, name, dua_slug")
+        .order("created_at", { ascending: false }),
+    ]);
+    editableLanguages = perms?.map((p) => p.language_code) ?? [];
     rooms = roomData ?? [];
   }
 

@@ -1,4 +1,3 @@
-import { supabase } from "$lib/supabase.config";
 import { error, fail } from "@sveltejs/kit";
 import type { Actions } from "./$types";
 import type { DuaLine } from "$lib/types/dua.model";
@@ -38,18 +37,18 @@ export async function load({ params, url, locals: { supabase } }) {
     languages.push(secondTranslation);
   }
 
-  const { data: response, error: errorResponse } = await supabase.functions.invoke(
-    `duas/${params.ziyaratRouteName}?languages=${languages}`,
-  );
+  // Both are round trips: run them in parallel.
+  // `translation_editors` is RLS-filtered to the caller (empty for anonymous users).
+  const [{ data: response, error: errorResponse }, { data: perms }] = await Promise.all([
+    supabase.functions.invoke(`duas/${params.ziyaratRouteName}?languages=${languages}`),
+    supabase.from("translation_editors").select("language_code"),
+  ]);
   if (errorResponse) {
     error(404);
   }
 
   const dua = response.data;
   dua.lines = transformLines(dua.lines);
-
-  // Languages the current user is allowed to edit (empty for anonymous users).
-  const { data: perms } = await supabase.from("translation_editors").select("language_code");
   const editableLanguages = perms?.map((p) => p.language_code) ?? [];
 
   return {
