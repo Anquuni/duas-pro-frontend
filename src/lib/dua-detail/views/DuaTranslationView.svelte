@@ -120,23 +120,14 @@
 {@render insertZone(0)}
 
 {#each lines as line, index (line.id ?? line.line_number)}
-    {#if lines[index]["section_title_" + $settingsStore.systemLanguage] && (index === 0 || lines[index - 1]["section_title_" + $settingsStore.systemLanguage] !== lines[index]["section_title_" + $settingsStore.systemLanguage])}
-  <span
-    class="rounded-lg px-4 py-2 text-center text-sm font-semibold tracking-wide
-           bg-gray-100 text-gray-700
-           dark:bg-muted dark:text-muted-foreground"
-  >
-    {lines[index]["section_title_" + $settingsStore.systemLanguage]}
-  </span>
-{/if}
-  <DuaVerse
-    {duaSlug}
-    {line}
-    {index}
-    {currentVerseIndex}
-    {user}
-    {supabase}
-    {canEdit}
-    {textIdFor} />
+  {#if lines[index]["section_title_" + $settingsStore.systemLanguage] && (index === 0 || lines[index - 1]["section_title_" + $settingsStore.systemLanguage] !== lines[index]["section_title_" + $settingsStore.systemLanguage])}
+    <span
+      class="rounded-lg bg-gray-100 px-4 py-2 text-center text-sm font-semibold
+           tracking-wide text-gray-700
+           dark:bg-muted dark:text-muted-foreground">
+      {lines[index]["section_title_" + $settingsStore.systemLanguage]}
+    </span>
+  {/if}
+  <DuaVerse {duaSlug} {line} {index} {currentVerseIndex} {user} {supabase} {canEdit} {textIdFor} />
   {@render insertZone(line.line_number)}
 {/each}

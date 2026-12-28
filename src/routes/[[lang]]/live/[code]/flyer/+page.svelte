@@ -13,9 +13,7 @@
   const sysLang = $derived($settingsStore.systemLanguage);
   const landingUrl = $derived(`${PUBLIC_BASE_URL}/${sysLang}/live/${data.code}`);
   const landingUrlDisplay = $derived(landingUrl.replace(/^https?:\/\//, ""));
-  const duaTitle = $derived(
-    data.room.dua_title["translit"] ?? data.room.dua_title[sysLang] ?? data.room.dua_slug,
-  );
+  const duaTitle = $derived(data.room.dua_title["translit"] ?? data.room.dua_title[sysLang] ?? data.room.dua_slug);
 
   function print() {
     window.print();
@@ -36,7 +34,8 @@
 
 <!-- The printable flyer -->
 <div class="flyer-print mx-auto my-6 max-w-[210mm] px-4">
-  <div class="flyer-sheet mx-auto flex flex-col items-center rounded-2xl border bg-white p-10 text-center text-neutral-900 shadow-sm">
+  <div
+    class="flyer-sheet mx-auto flex flex-col items-center rounded-2xl border bg-white p-10 text-center text-neutral-900 shadow-sm">
     <p class="text-sm font-medium uppercase tracking-[0.2em] text-neutral-500">
       {$t("live-reading.flyer.eyebrow")}
     </p>

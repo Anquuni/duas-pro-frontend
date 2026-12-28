@@ -67,24 +67,23 @@
 <Popover.Content onInteractOutside={onClose} class="w-[340px] px-6 py-4 text-sm">
   {#if isLoggedIn}
     {#if success === null}
-      <h2 class="text-lg font-semibold text-center">Willkommen!</h2>
+      <h2 class="text-center text-lg font-semibold">Willkommen!</h2>
 
       <div class="mt-4 space-y-4">
         <div class="space-y-2">
           <Label for="email">Email-Adresse</Label>
           <Input id="email" name="email" type="email" bind:value={email} placeholder="you@example.com" required />
           {#if errorMessage}
-            <p class="text-muted-foreground text-sm text-red-500">{errorMessage}</p>
+            <p class="text-sm text-muted-foreground text-red-500">{errorMessage}</p>
           {/if}
         </div>
 
         <Button class="w-full gap-2" onclick={login}>
-          <Mail class="w-4 h-4" /> Login Link senden
+          <Mail class="h-4 w-4" /> Login Link senden
         </Button>
       </div>
-
     {:else if success === true}
-      <div class="flex flex-col items-center text-center space-y-3">
+      <div class="flex flex-col items-center space-y-3 text-center">
         <MailCheck class="h-8 w-8 text-green-600" />
         <h2 class="text-lg font-semibold">E-Mail gesendet!</h2>
         <p class="">
@@ -100,35 +99,34 @@
             inputmode="numeric"
             bind:value={code}
             placeholder="123456"
-            maxlength={6}
-          />
+            maxlength={6} />
           {#if codeError}
-            <p class="text-red-500 text-sm">{codeError}</p>
+            <p class="text-sm text-red-500">{codeError}</p>
           {/if}
         </div>
         <Button class="w-full" onclick={verifyCode}>Code bestätigen</Button>
       </div>
-
     {:else}
-      <div class="flex flex-col items-center text-center space-y-3">
+      <div class="flex flex-col items-center space-y-3 text-center">
         <MailX class="h-8 w-8 text-red-500" />
         <h2 class="text-lg font-semibold">Etwas ist schiefgelaufen</h2>
-        <p class="text-muted-foreground text-sm">{errorMessage}</p>
-        <Button class="mt-2" onclick={() => { 
-          success = null;
-          errorMessage = "";
-         }}>
+        <p class="text-sm text-muted-foreground">{errorMessage}</p>
+        <Button
+          class="mt-2"
+          onclick={() => {
+            success = null;
+            errorMessage = "";
+          }}>
           Erneut versuchen
         </Button>
       </div>
     {/if}
-
   {:else}
-    <div class="text-center space-y-4">
+    <div class="space-y-4 text-center">
       <h2 class="text-lg font-semibold">Willkommen zurück!</h2>
       <p class="text-sm text-muted-foreground">Eingeloggt als<br /><strong>{user?.email}</strong></p>
-      <Button class="w-full gap-2 bg-red-500 hover:bg-red-600 text-white" onclick={logout}>
-        <LogOut class="w-4 h-4" /> Logout
+      <Button class="w-full gap-2 bg-red-500 text-white hover:bg-red-600" onclick={logout}>
+        <LogOut class="h-4 w-4" /> Logout
       </Button>
     </div>
   {/if}

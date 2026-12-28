@@ -62,9 +62,7 @@
   });
 
   // Of the shown languages, those the user may edit and that map to a row id.
-  let editableShownLangs = $derived(
-    shownLangs.filter((l) => canEdit(l) && textIdFor(line.line_number, l) != null)
-  );
+  let editableShownLangs = $derived(shownLangs.filter((l) => canEdit(l) && textIdFor(line.line_number, l) != null));
 
   // Whether the current user may edit at least one shown language of this verse.
   let canEditThisVerse = $derived(shownLangs.some((l) => canEdit(l)));
@@ -89,11 +87,7 @@
       const id = textIdFor(line.line_number, lang);
       const newText = drafts[lang] ?? "";
       if (id == null || newText === display(lang)) continue;
-      const { data, error } = await supabase
-        .from("dua_line_texts")
-        .update({ text: newText })
-        .eq("id", id)
-        .select("id");
+      const { data, error } = await supabase.from("dua_line_texts").update({ text: newText }).eq("id", id).select("id");
       if (error) {
         console.error(error);
         failed++;
@@ -112,7 +106,7 @@
       toast.error(
         changed > 0
           ? "Einige Änderungen konnten nicht gespeichert werden (fehlende Berechtigung)."
-          : "Speichern fehlgeschlagen – keine Berechtigung für diese Sprache."
+          : "Speichern fehlgeschlagen – keine Berechtigung für diese Sprache.",
       );
       if (changed > 0) editing = false;
     } else if (changed > 0) {
@@ -141,10 +135,10 @@
 
 <div class="verse-span flex justify-center" id="verse-{index}">
   <Card
-    class="w-full mb-4 border-0 ring-1 ring-white/5 transition-colors duration-300 ease-in-out {index === currentVerseIndex
+    class="mb-4 w-full border-0 ring-1 ring-white/5 transition-colors duration-300 ease-in-out {index ===
+    currentVerseIndex
       ? 'bg-gradient-to-b from-secondary/80 to-secondary/50 dark:bg-gray-800'
-      : ''} {isInstruction ? 'border-l-4 border-tertiary' : ''}"
-  >
+      : ''} {isInstruction ? 'border-l-4 border-tertiary' : ''}">
     <CardContent class="p-2">
       <div class="text-center">
         <div class="mb-1 flex items-center justify-center space-x-2">
@@ -158,8 +152,9 @@
             {index + 1}
           </span>
 
-          <button aria-label="Jump to {index + 1}. verse"
-            class="hover:text-primary text-neutral-600 dark:text-neutral-200"
+          <button
+            aria-label="Jump to {index + 1}. verse"
+            class="text-neutral-600 hover:text-primary dark:text-neutral-200"
             onclick={() => {
               if ($liveReadingStore.inLiveReadingRoom && !$liveReadingStore.isHost) {
                 showNoHostToast();
@@ -192,7 +187,7 @@
               <button
                 aria-label="Bearbeiten"
                 title="Bearbeiten"
-                class="hover:text-primary text-neutral-600 dark:text-neutral-200"
+                class="text-neutral-600 hover:text-primary dark:text-neutral-200"
                 onclick={startEdit}>
                 <Pencil class="h-4 w-4" />
               </button>
@@ -208,7 +203,11 @@
             {:else}
               {@render textField($settingsStore.systemLanguage, "tertiary-dua-font-size italic", false)}
               {#if $settingsStore.secondTranslationLanguage}
-                {@render textField($settingsStore.secondTranslationLanguage, "second-translation-dua-font-size italic", false)}
+                {@render textField(
+                  $settingsStore.secondTranslationLanguage,
+                  "second-translation-dua-font-size italic",
+                  false,
+                )}
               {/if}
             {/if}
           {:else}

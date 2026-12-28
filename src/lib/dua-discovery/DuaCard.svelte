@@ -129,7 +129,11 @@
         <Button variant="ghost" size="icon" onclick={(e) => handleAction(e, () => shareDua())}>
           <Share2 size={20} />
         </Button>
-        <Button variant="ghost" size="icon" onclick={(e) => handleAction(e, () => toggleBookmark({ slug: dua.slug, title: dua.title, image_url: dua.image_url }))}>
+        <Button
+          variant="ghost"
+          size="icon"
+          onclick={(e) =>
+            handleAction(e, () => toggleBookmark({ slug: dua.slug, title: dua.title, image_url: dua.image_url }))}>
           <Bookmark size={20} class={bookmarked ? "fill-current" : ""} />
         </Button>
       </div>

@@ -35,10 +35,7 @@ export default [
     // green on the existing codebase while flagging new occurrences.
     rules: {
       "@typescript-eslint/no-explicit-any": "warn",
-      "@typescript-eslint/no-unused-vars": [
-        "warn",
-        { argsIgnorePattern: "^_", varsIgnorePattern: "^_" },
-      ],
+      "@typescript-eslint/no-unused-vars": ["warn", { argsIgnorePattern: "^_", varsIgnorePattern: "^_" }],
       // No `paths.base` in this app: links are built from the language prefix,
       // so wrapping every href/goto in resolve() buys nothing.
       "svelte/no-navigation-without-resolve": "off",
@@ -53,13 +50,6 @@ export default [
     rules: { "no-useless-assignment": "off" },
   },
   {
-    ignores: [
-      ".svelte-kit/",
-      "build/",
-      "dist/",
-      ".vercel/",
-      "node_modules/",
-      "static/",
-    ],
+    ignores: [".svelte-kit/", "build/", "dist/", ".vercel/", "node_modules/", "static/"],
   },
 ];

@@ -3,8 +3,4 @@
   let { data } = $props();
 </script>
 
-<BrowsePage
-  {data}
-  titleKey="seo.sahifa-sajjadia.title"
-  descriptionKey="seo.sahifa-sajjadia.description"
-/>
+<BrowsePage {data} titleKey="seo.sahifa-sajjadia.title" descriptionKey="seo.sahifa-sajjadia.description" />

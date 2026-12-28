@@ -1,12 +1,6 @@
 <script lang="ts">
   import { Button } from "$lib/components/ui/button";
-  import {
-    Dialog,
-    DialogContent,
-    DialogHeader,
-    DialogTitle,
-    DialogTrigger,
-  } from "$lib/components/ui/dialog";
+  import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "$lib/components/ui/dialog";
   import { Input } from "$lib/components/ui/input";
   import { Label } from "$lib/components/ui/label";
   import { Switch } from "$lib/components/ui/switch/index.js";
@@ -79,13 +73,19 @@
   <DialogTrigger>
     <Button variant="ghost" size="sm">
       {#if !$liveReadingStore.inLiveReadingRoom}
-        <Users class="px-0 h-4 w-4" />
+        <Users class="h-4 w-4 px-0" />
         <span>{$t("live-reading.title")}</span>
       {:else}
         <div class="flex items-center space-x-2">
           <!-- Roter Punkt als Live-Indikator -->
-          <div class="h-2 w-2 animate-pulse rounded-full {!$liveReadingStore.isHostOnline ? 'bg-yellow-500' : 'bg-red-500'}"></div>
-          <span class="font-semibold {!$liveReadingStore.isHostOnline ? 'text-yellow-500' : 'text-red-500'}">{$t("live-reading.live")}</span>
+          <div
+            class="h-2 w-2 animate-pulse rounded-full {!$liveReadingStore.isHostOnline
+              ? 'bg-yellow-500'
+              : 'bg-red-500'}">
+          </div>
+          <span class="font-semibold {!$liveReadingStore.isHostOnline ? 'text-yellow-500' : 'text-red-500'}">
+            {$t("live-reading.live")}
+          </span>
           <span class="hidden text-sm font-medium md:inline">
             <!-- eslint-disable svelte/no-at-html-tags -- markup comes from our translation strings, values are escaped by $tHtml -->
             • {@html $tHtml("live-reading.code.template", { code: $liveReadingStore.liveReadingRoomCode })}
@@ -118,7 +118,7 @@
           <Input
             id="inputc"
             bind:value={inputCode}
-            placeholder={$t('live-reading.placeholder')}
+            placeholder={$t("live-reading.placeholder")}
             class="mb-3 mt-1 w-full {isInputError || tooLong ? 'border-red-500' : 'border-gray-300'}"
             onkeydown={(event) => event.key === "Enter" && validateAndJoinLiveReading()} />
           {#if isInputError}

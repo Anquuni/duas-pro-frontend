@@ -58,7 +58,10 @@
       <div class="flex flex-wrap gap-2">
         {#each duaTypes as type}
           <label class="flex cursor-pointer items-center gap-2 rounded border px-2 py-1">
-            <Checkbox value={type} checked={isTypeChecked(type)} onCheckedChange={(checked) => toggleType(type, checked)} />
+            <Checkbox
+              value={type}
+              checked={isTypeChecked(type)}
+              onCheckedChange={(checked) => toggleType(type, checked)} />
             <span>{$t("type." + type)}</span>
           </label>
         {/each}

@@ -8,5 +8,4 @@
   titleKey="seo.ziyarat.title"
   descriptionKey="seo.ziyarat.description"
   fixedType="ziyarat"
-  basePath="ziyarat"
-/>
+  basePath="ziyarat" />

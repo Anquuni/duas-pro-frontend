@@ -51,22 +51,13 @@
   onclick={openCollection}
   onkeydown={onKey}
   class="group block transition-transform duration-500 ease-out active:scale-95"
-  aria-label={title ? `Open collection ${title}` : "Open collection"}
->
+  aria-label={title ? `Open collection ${title}` : "Open collection"}>
   <Card class="flex h-full min-h-[50px] overflow-hidden transition-shadow hover:shadow-lg">
     <!-- Layout: Bild links, Content rechts -->
-    <div class={cn(
-      "flex",
-      "flex-row"
-    )}>
+    <div class={cn("flex", "flex-row")}>
       <!-- Bild links -->
       <div class="relative w-36 shrink-0 md:w-48">
-        <img
-          src={img}
-          alt={title}
-          class="absolute inset-0 h-full w-full object-cover"
-          loading="lazy"
-        />
+        <img src={img} alt={title} class="absolute inset-0 h-full w-full object-cover" loading="lazy" />
         <!-- Collections-Badge als visueller Unterschied -->
         <!-- <Badge class="absolute left-2 top-2">{collection.type}</Badge> -->
         <!-- dezenter Farbakzent -->
@@ -89,7 +80,8 @@
           <div class="mt-3 flex items-center gap-2 text-xs text-muted-foreground">
             <LibraryBig size={16} class="opacity-80" />
             <span>
-              {collection.dua_count ?? 0} {collection.dua_count === 1 ? "Dua" : "Duas"}
+              {collection.dua_count ?? 0}
+              {collection.dua_count === 1 ? "Dua" : "Duas"}
             </span>
           </div>
         </div>

@@ -16,9 +16,7 @@
   let currentVerse = $state<number | null>(null);
 
   const sysLang = $derived($settingsStore.systemLanguage);
-  const duaTitle = $derived(
-    data.room.dua_title["translit"] ?? data.room.dua_title[sysLang] ?? data.room.dua_slug,
-  );
+  const duaTitle = $derived(data.room.dua_title["translit"] ?? data.room.dua_title[sysLang] ?? data.room.dua_slug);
   // Pass the current verse (1-based) so the joiner lands where the reading is, not at
   // verse 1. The dua page reads `?verse` on mount. currentVerse is 0-based here.
   const joinUrl = $derived(

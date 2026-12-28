@@ -5,11 +5,7 @@ import type { Action } from "svelte/action";
  * The third type parameter registers `onclickoutside` as a valid attribute
  * on elements using `use:clickOutside`.
  */
-export const clickOutside: Action<
-  HTMLElement,
-  undefined,
-  { onclickoutside: (e: CustomEvent) => void }
-> = (node) => {
+export const clickOutside: Action<HTMLElement, undefined, { onclickoutside: (e: CustomEvent) => void }> = (node) => {
   const handleClick = (event: MouseEvent) => {
     if (node && !node.contains(event.target as Node) && !event.defaultPrevented) {
       node.dispatchEvent(new CustomEvent("clickoutside"));

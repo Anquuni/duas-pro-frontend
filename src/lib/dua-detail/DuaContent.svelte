@@ -125,7 +125,7 @@
       toast.error(
         changed > 0
           ? "Einige Änderungen konnten nicht gespeichert werden (fehlende Berechtigung)."
-          : "Speichern fehlgeschlagen – keine Berechtigung für diese Sprache."
+          : "Speichern fehlgeschlagen – keine Berechtigung für diese Sprache.",
       );
       if (changed > 0) editing = false;
     } else if (changed > 0) {
@@ -213,7 +213,7 @@
   </div>
 
   {#if !editing}
-    <p class="mb-4 mx-2 sm:mx-8 md:mx-32 lg:mx-64 text-neutral-600 dark:text-neutral-100">
+    <p class="mx-2 mb-4 text-neutral-600 dark:text-neutral-100 sm:mx-8 md:mx-32 lg:mx-64">
       {descDisplay(sysLang)}
     </p>
   {/if}
@@ -222,12 +222,16 @@
     <Button variant="outline" size="icon" onclick={share} aria-label="Teilen">
       <Share2 size={20} />
     </Button>
-    <Button variant="outline" size="icon" onclick={() => {
-      const audioUrls = dua.recitations.flatMap((r: { audio_low_quality_url?: string; audio_high_quality_url?: string }) =>
-        [r.audio_low_quality_url, r.audio_high_quality_url].filter((u): u is string => !!u)
-      );
-      toggleBookmark({ slug: dua.slug, title: dua.title, image_url: dua.image_url }, audioUrls);
-    }}>
+    <Button
+      variant="outline"
+      size="icon"
+      onclick={() => {
+        const audioUrls = dua.recitations.flatMap(
+          (r: { audio_low_quality_url?: string; audio_high_quality_url?: string }) =>
+            [r.audio_low_quality_url, r.audio_high_quality_url].filter((u): u is string => !!u),
+        );
+        toggleBookmark({ slug: dua.slug, title: dua.title, image_url: dua.image_url }, audioUrls);
+      }}>
       <Bookmark size={20} class={bookmarked ? "fill-current" : ""} />
     </Button>
     {#if user}

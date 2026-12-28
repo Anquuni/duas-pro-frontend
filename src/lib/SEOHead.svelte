@@ -4,7 +4,7 @@
 
   export const SeoSchemaType = {
     ORGANIZATION: "organization",
-    WEBPAGE: "webpage"
+    WEBPAGE: "webpage",
   };
 
   let {
@@ -34,7 +34,7 @@
   <title>{title} | {domain}</title>
   <meta name="description" content={description} />
   <meta property="og_site_name" content={domain} />
-  <meta property="og:url" content="{currentUrl}" />
+  <meta property="og:url" content={currentUrl} />
   <meta property="og:type" content="website" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
@@ -44,7 +44,7 @@
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta property="twitter:domain" content={domain} />
-  <meta property="twitter:url" content="{currentUrl}" />
+  <meta property="twitter:url" content={currentUrl} />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={image} />

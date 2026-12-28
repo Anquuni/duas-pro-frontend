@@ -12,8 +12,7 @@
   <div class="divide-y rounded-lg border">
     {#each items as n (n)}
       <details class="group">
-        <summary
-          class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-medium">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-medium">
           <span>{$t(`live-reading.faq.q${n}`)}</span>
           <ChevronDown
             size={16}

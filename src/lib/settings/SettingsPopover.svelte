@@ -39,9 +39,8 @@
     if (page.params.lang) segments[0] = languageCode;
     else segments.unshift(languageCode);
 
-    const survivingLang2 = $settingsStore.secondTranslationLanguage !== languageCode
-      ? $settingsStore.secondTranslationLanguage
-      : null;
+    const survivingLang2 =
+      $settingsStore.secondTranslationLanguage !== languageCode ? $settingsStore.secondTranslationLanguage : null;
 
     // eslint-disable-next-line svelte/prefer-svelte-reactivity -- local temporary, not state
     const searchParams = new URLSearchParams();

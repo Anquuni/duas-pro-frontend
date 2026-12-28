@@ -77,7 +77,7 @@
           <span
             id="verse-{index}"
             class="transition-colors duration-300
-            {index === currentVerseIndex ? 'bg-secondary/50 py-2 rounded' : ''}
+            {index === currentVerseIndex ? 'rounded bg-secondary/50 py-2' : ''}
             {line.type === 'INSTRUCTION' ? 'italic' : ''}
             {canEditSection ? 'cursor-pointer select-none' : ''}"
             class:primary-dua-font-size={$settingsStore.systemLanguage === "ar"}

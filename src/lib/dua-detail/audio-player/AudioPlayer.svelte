@@ -5,7 +5,18 @@
   import { liveReadingStore } from "$lib/live-reading/live-reading.store";
   import { showNoHostToast } from "$lib/live-reading/live-reading.utils";
   import { supabase } from "$lib/supabase.config";
-  import { ChevronDown, ChevronUp, Clock, CircleDot, Ellipsis, Loader2Icon, Pause, Play, SkipBack, SkipForward } from "@lucide/svelte";
+  import {
+    ChevronDown,
+    ChevronUp,
+    Clock,
+    CircleDot,
+    Ellipsis,
+    Loader2Icon,
+    Pause,
+    Play,
+    SkipBack,
+    SkipForward,
+  } from "@lucide/svelte";
   import { toast } from "svelte-sonner";
   import { settingsStore } from "$lib/settings/settings.store";
   import type { DuaRecitation, DuaRecitationDetail } from "$lib/types/dua.model";
@@ -419,8 +430,9 @@
         step={1}
         class="w-full" />
       <div class="flex h-full items-center justify-between">
-        <span class="min-w-[2.5rem] text-left text-sm text-neutral-600 dark:text-neutral-100"
-          >{isPlaying || currentTime > 0 ? formatTime(currentTime) : "--:--"}</span>
+        <span class="min-w-[2.5rem] text-left text-sm text-neutral-600 dark:text-neutral-100">
+          {isPlaying || currentTime > 0 ? formatTime(currentTime) : "--:--"}
+        </span>
         <div class="flex h-full flex-grow items-center justify-between space-x-2 sm:justify-center">
           <Button
             aria-label="Previous Verse"
@@ -471,8 +483,9 @@
             {/if}
           </div>
         </div>
-        <span class="min-w-[2.5rem] text-right text-sm text-neutral-600 dark:text-neutral-100"
-          >{duration > 0 ? formatTime(duration) : "--:--"}</span>
+        <span class="min-w-[2.5rem] text-right text-sm text-neutral-600 dark:text-neutral-100">
+          {duration > 0 ? formatTime(duration) : "--:--"}
+        </span>
       </div>
     </div>
   </div>

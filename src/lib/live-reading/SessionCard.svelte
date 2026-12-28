@@ -32,9 +32,7 @@
 
   // Public landing page — this is what the poster/QR points scanners at (NOT the
   // host link). The host starts the reading via the Play button below.
-  const landingLink = $derived(
-    `${PUBLIC_BASE_URL}/${$settingsStore.systemLanguage}/live/${session.code}`,
-  );
+  const landingLink = $derived(`${PUBLIC_BASE_URL}/${$settingsStore.systemLanguage}/live/${session.code}`);
   const hostLink = $derived(
     `/${$settingsStore.systemLanguage}/duas/${session.dua_slug}?code=${session.code}&isHost=true`,
   );
@@ -54,7 +52,7 @@
 </script>
 
 <Card>
-  <CardContent class="pt-4 pb-4">
+  <CardContent class="pb-4 pt-4">
     <!-- Header row -->
     <div class="flex items-start justify-between gap-2">
       <div class="min-w-0 flex-1">
@@ -69,28 +67,55 @@
 
       <div class="flex flex-shrink-0 gap-1">
         <Button
-          variant="ghost" size="icon" class="h-8 w-8" title={$t("session-card.start-session")}
+          variant="ghost"
+          size="icon"
+          class="h-8 w-8"
+          title={$t("session-card.start-session")}
           onclick={() => goto(hostLink)}>
           <Play size={15} />
         </Button>
         <Button
-          variant="ghost" size="icon" class="h-8 w-8" title={$t("session-card.flyer")}
+          variant="ghost"
+          size="icon"
+          class="h-8 w-8"
+          title={$t("session-card.flyer")}
           onclick={() => goto(flyerLink)}>
           <Printer size={15} />
         </Button>
         <Button
-          variant="ghost" size="icon" class="h-8 w-8" title={$t("session-card.qr-code")}
-          onclick={() => { showQR = !showQR; editing = false; confirmDelete = false; }}>
+          variant="ghost"
+          size="icon"
+          class="h-8 w-8"
+          title={$t("session-card.qr-code")}
+          onclick={() => {
+            showQR = !showQR;
+            editing = false;
+            confirmDelete = false;
+          }}>
           <QrCode size={15} />
         </Button>
         <Button
-          variant="ghost" size="icon" class="h-8 w-8" title={$t("session-card.edit")}
-          onclick={() => { editing = !editing; showQR = false; confirmDelete = false; }}>
+          variant="ghost"
+          size="icon"
+          class="h-8 w-8"
+          title={$t("session-card.edit")}
+          onclick={() => {
+            editing = !editing;
+            showQR = false;
+            confirmDelete = false;
+          }}>
           <Pencil size={15} />
         </Button>
         <Button
-          variant="ghost" size="icon" class="h-8 w-8 text-destructive hover:text-destructive" title={$t("session-card.delete")}
-          onclick={() => { confirmDelete = !confirmDelete; editing = false; showQR = false; }}>
+          variant="ghost"
+          size="icon"
+          class="h-8 w-8 text-destructive hover:text-destructive"
+          title={$t("session-card.delete")}
+          onclick={() => {
+            confirmDelete = !confirmDelete;
+            editing = false;
+            showQR = false;
+          }}>
           <Trash2 size={15} />
         </Button>
       </div>
@@ -104,7 +129,8 @@
         </div>
         <p class="break-all text-center text-xs text-muted-foreground">{landingLink}</p>
         <Button size="sm" onclick={downloadQR}>
-          <Download size={14} class="mr-1.5" /> {$t("session-card.download-svg")}
+          <Download size={14} class="mr-1.5" />
+          {$t("session-card.download-svg")}
         </Button>
       </div>
     {/if}
@@ -114,14 +140,22 @@
       <div class="mt-4 rounded-lg border border-destructive/40 bg-destructive/5 p-3">
         <p class="mb-3 text-sm font-medium text-destructive">{$t("session-card.delete-confirm")}</p>
         <div class="flex gap-2">
-          <form method="POST" action="?/delete" use:enhance={() => async ({ update }) => { await update(); }}>
+          <form
+            method="POST"
+            action="?/delete"
+            use:enhance={() =>
+              async ({ update }) => {
+                await update();
+              }}>
             <input type="hidden" name="id" value={session.id} />
             <Button type="submit" variant="destructive" size="sm">
-              <Check size={13} class="mr-1" /> {$t("session-card.confirm")}
+              <Check size={13} class="mr-1" />
+              {$t("session-card.confirm")}
             </Button>
           </form>
           <Button variant="outline" size="sm" onclick={() => (confirmDelete = false)}>
-            <X size={13} class="mr-1" /> {$t("session-card.cancel")}
+            <X size={13} class="mr-1" />
+            {$t("session-card.cancel")}
           </Button>
         </div>
       </div>
@@ -133,10 +167,11 @@
         method="POST"
         action="?/update"
         class="mt-4 space-y-3"
-        use:enhance={() => async ({ update }) => {
-          await update();
-          editing = false;
-        }}>
+        use:enhance={() =>
+          async ({ update }) => {
+            await update();
+            editing = false;
+          }}>
         <input type="hidden" name="id" value={session.id} />
 
         <div class="space-y-1">
@@ -146,10 +181,12 @@
 
         <div class="flex gap-2">
           <Button type="submit" size="sm">
-            <Check size={13} class="mr-1" /> {$t("session-card.save")}
+            <Check size={13} class="mr-1" />
+            {$t("session-card.save")}
           </Button>
           <Button type="button" variant="outline" size="sm" onclick={() => (editing = false)}>
-            <X size={13} class="mr-1" /> {$t("session-card.cancel")}
+            <X size={13} class="mr-1" />
+            {$t("session-card.cancel")}
           </Button>
         </div>
       </form>

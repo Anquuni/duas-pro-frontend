@@ -20,7 +20,11 @@
             </span>
           </div>
           <button
-            onclick={(e) => { e.preventDefault(); e.stopPropagation(); toggleBookmark(dua); }}
+            onclick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              toggleBookmark(dua);
+            }}
             aria-label="Remove bookmark"
             class="absolute right-1 top-1 z-20 rounded-full bg-black/50 p-0.5 text-white hover:bg-black/70">
             <X size={12} />

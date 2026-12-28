@@ -75,11 +75,12 @@
     <input
       type="text"
       placeholder={$t("duas.search-placeholder")}
-      class="w-full flex-1 rounded-lg border border-gray-300 bg-white px-4 py-2 text-gray-900 shadow-sm placeholder-gray-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:placeholder-gray-500 sm:w-64"
+      class="w-full flex-1 rounded-lg border border-gray-300 bg-white px-4 py-2 text-gray-900 placeholder-gray-400 shadow-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:placeholder-gray-500 sm:w-64"
       bind:value={searchTerm}
       oninput={handleSearchInput} />
     <Sheet.Root bind:open={filterPanelOpen}>
-      <Sheet.Trigger class="rounded-lg border border-gray-300 bg-white px-4 py-2 shadow-sm hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:hover:bg-gray-700">
+      <Sheet.Trigger
+        class="rounded-lg border border-gray-300 bg-white px-4 py-2 shadow-sm hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:hover:bg-gray-700">
         {$t("filter.title")}
       </Sheet.Trigger>
       <Sheet.Content side="right" class="p-0">
@@ -91,9 +92,12 @@
   {#if selectedTypes.filter((ty) => ty !== fixedType).length > 0}
     <div class="mb-4 mt-4 flex flex-wrap gap-2">
       {#each selectedTypes.filter((ty) => ty !== fixedType) as type}
-        <div class="flex items-center gap-2 rounded-full border border-primary bg-primary/10 px-3 py-1 text-sm text-primary">
+        <div
+          class="flex items-center gap-2 rounded-full border border-primary bg-primary/10 px-3 py-1 text-sm text-primary">
           <span>Typ: {type}</span>
-          <button class="ml-1 text-primary hover:text-red-600 focus:outline-none" onclick={() => removeTypeFilter(type)}>
+          <button
+            class="ml-1 text-primary hover:text-red-600 focus:outline-none"
+            onclick={() => removeTypeFilter(type)}>
             ✕
           </button>
         </div>

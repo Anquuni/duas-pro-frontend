@@ -23,9 +23,7 @@
   let expandedItem = $state<string | null>(null);
 
   $effect(() => {
-    const active = navItems.find(item =>
-      item.subitems?.some(sub => isActive(hrefOf(sub.slug)))
-    );
+    const active = navItems.find((item) => item.subitems?.some((sub) => isActive(hrefOf(sub.slug))));
     if (active) expandedItem = active.label;
   });
 
@@ -48,15 +46,27 @@
       label: "Kategorien", // $t("nav.duas")
       slug: "duas",
       subitems: [
-        { label: "Dua", description: "Persönliche Bittgebete, mit denen man sich direkt an Allah wendet.", slug: "duas" },
-        { label: "Ziyarat", description: "Gebete und Audienzen beim Besuch heiliger Persönlichkeiten oder ihrer Grabstätten.", slug: "ziyarat" },
+        {
+          label: "Dua",
+          description: "Persönliche Bittgebete, mit denen man sich direkt an Allah wendet.",
+          slug: "duas",
+        },
+        {
+          label: "Ziyarat",
+          description: "Gebete und Audienzen beim Besuch heiliger Persönlichkeiten oder ihrer Grabstätten.",
+          slug: "ziyarat",
+        },
       ],
     },
     {
       label: "Bücher",
       slug: "collections",
       subitems: [
-        { label: "Sahifa Sadschadiyya", description: "Berühmte Sammlung von 54 Bittgebeten von Imam Zayn al-Abidin.", slug: "sahifa-sajjadia" },
+        {
+          label: "Sahifa Sadschadiyya",
+          description: "Berühmte Sammlung von 54 Bittgebeten von Imam Zayn al-Abidin.",
+          slug: "sahifa-sajjadia",
+        },
         // { label: "Mafatihul-Jinan", description: "Umfangreiche Sammlung von Duas und Ziyarat, zusammengestellt von Scheich Abbas Qummi.", slug: "mafatih-ul-jinan" },
       ],
     },
@@ -113,19 +123,23 @@
               {#if item.subitems && item.subitems.length > 0}
                 <button
                   class="flex w-full items-center justify-between rounded px-3 py-2 text-xl hover:bg-muted"
-                  onclick={() => toggleMobileItem(item.label)}
-                >
+                  onclick={() => toggleMobileItem(item.label)}>
                   <span>{item.label}</span>
-                  <ChevronDown class="h-5 w-5 transition-transform duration-200 {expandedItem === item.label ? 'rotate-180' : ''}" />
+                  <ChevronDown
+                    class="h-5 w-5 transition-transform duration-200 {expandedItem === item.label
+                      ? 'rotate-180'
+                      : ''}" />
                 </button>
                 {#if expandedItem === item.label}
                   <div class="ml-4 flex flex-col gap-0.5">
                     {#each item.subitems as sub}
                       <a
                         href={hrefOf(sub.slug)}
-                        onclick={() => { open = false; expandedItem = null; }}
-                        class="rounded px-3 py-2 text-base text-muted-foreground hover:bg-muted hover:text-foreground"
-                      >
+                        onclick={() => {
+                          open = false;
+                          expandedItem = null;
+                        }}
+                        class="rounded px-3 py-2 text-base text-muted-foreground hover:bg-muted hover:text-foreground">
                         {sub.label}
                       </a>
                     {/each}
@@ -137,8 +151,7 @@
                   data-active={isActive(hrefOf(item.slug), item.exact)}
                   aria-current={ariaCurrent(hrefOf(item.slug), item.exact)}
                   onclick={() => (open = false)}
-                  class="rounded px-3 py-2 text-xl hover:bg-muted data-[active=true]:bg-primary/10 data-[active=true]:text-primary"
-                >
+                  class="rounded px-3 py-2 text-xl hover:bg-muted data-[active=true]:bg-primary/10 data-[active=true]:text-primary">
                   {item.label}
                 </a>
               {/if}
@@ -151,8 +164,7 @@
     <!-- Brand -->
     <a
       href={base}
-      class="flex items-center gap-2 text-xl font-bold transition-transform duration-500 ease-out active:scale-95"
-    >
+      class="flex items-center gap-2 text-xl font-bold transition-transform duration-500 ease-out active:scale-95">
       <img src={logo} alt="duas.pro logo" class="h-8 w-auto" />
       <span>duas.pro</span>
     </a>
@@ -185,8 +197,7 @@
             <NavigationMenuLink
               href={hrefOf(item.slug)}
               data-active={isActive(hrefOf(item.slug), item.exact)}
-              class="inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors hover:underline focus:outline-none"
-            >
+              class="inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors hover:underline focus:outline-none">
               {item.label}
             </NavigationMenuLink>
           {/if}

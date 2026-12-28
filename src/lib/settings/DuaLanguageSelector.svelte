@@ -34,12 +34,7 @@
   let secondLangOpen = $state(false);
 
   const secondTranslationOptions = $derived(
-    languages.filter(
-      (l) =>
-        l.value !== "ar" &&
-        l.value !== "translit" &&
-        l.value !== $settingsStore.systemLanguage,
-    ),
+    languages.filter((l) => l.value !== "ar" && l.value !== "translit" && l.value !== $settingsStore.systemLanguage),
   );
 
   function setSecondTranslationLanguage(code: string | null) {
@@ -57,7 +52,7 @@
   }
 </script>
 
-<div class="space-y-4 mr-2">
+<div class="mr-2 space-y-4">
   <div class="flex justify-between">
     <p class="flex-1 px-2 text-base font-medium">
       {$t("settings.dua.arabic")}
@@ -97,7 +92,7 @@
     <Separator />
   {/if}
 
-  <div class="flex justify-between items-center">
+  <div class="flex items-center justify-between">
     <p class="flex-1 px-2 text-base font-medium">
       {$t("settings.dua.second-translation.label")}
     </p>
@@ -111,8 +106,7 @@
     variant="ghost"
     size="sm"
     onclick={() => (secondLangOpen = !secondLangOpen)}
-    class="inline-flex w-full justify-start"
-  >
+    class="inline-flex w-full justify-start">
     <Languages class="mr-1 !h-5 !w-5" />
     {$settingsStore.secondTranslationLanguage
       ? getLanguageLabel($settingsStore.secondTranslationLanguage)

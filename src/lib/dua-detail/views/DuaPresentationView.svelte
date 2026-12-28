@@ -29,19 +29,19 @@
   let presentationContainer: HTMLDivElement;
 
   $effect(() => {
-  if ($duaStore.currentView === "presentation") {
-    window.scrollTo(0, document.body.scrollHeight);
-    headerStore.update((state) => ({...state, isExpandedHeader: false}));
-    document.body.style.overflow = "hidden";
-    tick().then(() => {
-      presentationContainer?.focus();
-      (document.activeElement as HTMLElement | null)?.blur();
-      presentationContainer?.focus();
-    });
-  } else {
-    document.body.style.overflow = "";
-  }
-  })
+    if ($duaStore.currentView === "presentation") {
+      window.scrollTo(0, document.body.scrollHeight);
+      headerStore.update((state) => ({ ...state, isExpandedHeader: false }));
+      document.body.style.overflow = "hidden";
+      tick().then(() => {
+        presentationContainer?.focus();
+        (document.activeElement as HTMLElement | null)?.blur();
+        presentationContainer?.focus();
+      });
+    } else {
+      document.body.style.overflow = "";
+    }
+  });
 
   let touchStartX = 0;
   let touchStartY = 0;
@@ -84,7 +84,7 @@
     // Nur horizontale Swipes berücksichtigen
     if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > MIN_SWIPE_DISTANCE) {
       if (deltaX < 0) {
-        goToNextVerse();     // nach links gewischt
+        goToNextVerse(); // nach links gewischt
       } else {
         goToPreviousVerse(); // nach rechts gewischt
       }
@@ -115,30 +115,28 @@
   ontouchstart={handleTouchStart}
   ontouchend={handleTouchEnd}
   class="flex flex-col"
-  style="height: calc(100vh - 30px - {audioPlayerHeight}px);"
->
+  style="height: calc(100vh - 30px - {audioPlayerHeight}px);">
   <Card class="relative flex-grow overflow-auto border-0 shadow-none">
+    {#if sectionTitle}
+      {#key sectionTitle}
+        <span
+          class="section-badge absolute left-3 top-3 inline-flex items-center rounded-full bg-gray-200 px-2 py-1 text-xs
+        font-semibold text-gray-700 dark:bg-gray-700 dark:text-gray-300">
+          {sectionTitle}
+        </span>
+      {/key}
+    {/if}
 
-  {#if sectionTitle}
-    {#key sectionTitle}
-      <span
-        class="section-badge absolute left-3 top-3 inline-flex items-center rounded-full px-2 py-1 text-xs font-semibold
-        bg-gray-200 text-gray-700 dark:bg-gray-700 dark:text-gray-300"
-      >
-        {sectionTitle}
-      </span>
-    {/key}
-  {/if}
-
-  {#if $liveReadingStore.inLiveReadingRoom && $liveReadingStore.liveReadingRoomCode}
-    <div class="fixed right-4 top-12 z-50 flex flex-col items-center gap-1 rounded-lg border border-gray-200 bg-card px-2 pb-2 pt-1 dark:border-gray-700">
-      <span class="text-xs font-semibold text-gray-600 dark:text-gray-400">{$t("live-reading.scan-to-join")}</span>
-      <SvgQR data={liveReadingLink} {logo} width={80} height={80} class="rounded" />
-      <span class="font-mono text-xs font-bold tracking-widest text-gray-700 dark:text-gray-300">
-        {$liveReadingStore.liveReadingRoomCode}
-      </span>
-    </div>
-  {/if}
+    {#if $liveReadingStore.inLiveReadingRoom && $liveReadingStore.liveReadingRoomCode}
+      <div
+        class="fixed right-4 top-12 z-50 flex flex-col items-center gap-1 rounded-lg border border-gray-200 bg-card px-2 pb-2 pt-1 dark:border-gray-700">
+        <span class="text-xs font-semibold text-gray-600 dark:text-gray-400">{$t("live-reading.scan-to-join")}</span>
+        <SvgQR data={liveReadingLink} {logo} width={80} height={80} class="rounded" />
+        <span class="font-mono text-xs font-bold tracking-widest text-gray-700 dark:text-gray-300">
+          {$liveReadingStore.liveReadingRoomCode}
+        </span>
+      </div>
+    {/if}
 
     <CardContent class="flex h-full items-center justify-center p-6">
       <div class="w-full space-y-4 text-center">
@@ -168,33 +166,33 @@
 </div>
 
 <style>
-.section-badge {
-  animation: sectionFlash 550ms ease-out;
-}
-
-@keyframes sectionFlash {
-  0% {
-    opacity: 0.85;
-    transform: scale(0.98);
-    box-shadow:
-      0 0 0 0 rgba(255, 255, 255, 0),
-      0 0 0 0 rgba(255, 255, 255, 0);
+  .section-badge {
+    animation: sectionFlash 550ms ease-out;
   }
 
-  35% {
-    opacity: 1;
-    transform: scale(1.03);
-    box-shadow:
-      0 0 0 6px rgba(255, 255, 255, 0.18),
-      0 0 18px 6px rgba(255, 255, 255, 0.28);
-  }
+  @keyframes sectionFlash {
+    0% {
+      opacity: 0.85;
+      transform: scale(0.98);
+      box-shadow:
+        0 0 0 0 rgba(255, 255, 255, 0),
+        0 0 0 0 rgba(255, 255, 255, 0);
+    }
 
-  100% {
-    opacity: 1;
-    transform: scale(1);
-    box-shadow:
-      0 0 0 0 rgba(255, 255, 255, 0),
-      0 0 0 0 rgba(255, 255, 255, 0);
+    35% {
+      opacity: 1;
+      transform: scale(1.03);
+      box-shadow:
+        0 0 0 6px rgba(255, 255, 255, 0.18),
+        0 0 18px 6px rgba(255, 255, 255, 0.28);
+    }
+
+    100% {
+      opacity: 1;
+      transform: scale(1);
+      box-shadow:
+        0 0 0 0 rgba(255, 255, 255, 0),
+        0 0 0 0 rgba(255, 255, 255, 0);
+    }
   }
-}
 </style>
