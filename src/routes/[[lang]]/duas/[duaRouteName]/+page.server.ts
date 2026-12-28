@@ -2,6 +2,7 @@ import { supabase } from "$lib/supabase.config";
 import { error, fail } from "@sveltejs/kit";
 import type { Actions } from "./$types";
 import type { DuaLine } from "$lib/types/dua.model";
+import { fetchDua, hasAuthCookie } from "$lib/server/dua-cache";
 
 function transformLines(rawLines: any[]): DuaLine[] {
   return rawLines.map((raw) => {
@@ -23,7 +24,7 @@ function transformLines(rawLines: any[]): DuaLine[] {
 }
 
 /** @type {import('./$types').PageServerLoad} */
-export async function load({ params, url, locals: { supabase, safeGetSession } }) {
+export async function load({ params, url, cookies, locals: { supabase, safeGetSession } }) {
   const systemLang = params.lang?.toLowerCase();
   const firstTranslation = systemLang && systemLang !== "ar" ? systemLang : "en";
   const languages = ["ar", "translit", firstTranslation];
@@ -39,15 +40,16 @@ export async function load({ params, url, locals: { supabase, safeGetSession } }
   }
 
   // Fetch the dua and check the session in parallel: each is a round trip.
-  const [{ data: response, error: errorResponse }, { session }] = await Promise.all([
-    supabase.functions.invoke(`duas/${params.duaRouteName}?languages=${languages}`),
+  const [raw, { session }] = await Promise.all([
+    fetchDua(supabase, params.duaRouteName, languages, !hasAuthCookie(cookies)),
     safeGetSession(),
   ]);
-  if (errorResponse) {
+  if (!raw) {
     error(404);
   }
 
-  const dua = response.data;
+  // `raw` may be shared via the cache: copy instead of mutating it.
+  const dua = { ...(raw as Record<string, any>) };
   dua.lines = transformLines(dua.lines);
 
   // Only signed-in users can have editor rights or live-reading rooms, so

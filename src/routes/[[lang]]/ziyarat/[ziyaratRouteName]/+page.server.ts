@@ -1,6 +1,7 @@
 import { error, fail } from "@sveltejs/kit";
 import type { Actions } from "./$types";
 import type { DuaLine } from "$lib/types/dua.model";
+import { fetchDua, hasAuthCookie } from "$lib/server/dua-cache";
 
 function transformLines(rawLines: any[]): DuaLine[] {
   return rawLines.map((raw) => {
@@ -22,7 +23,7 @@ function transformLines(rawLines: any[]): DuaLine[] {
 }
 
 /** @type {import('./$types').PageServerLoad} */
-export async function load({ params, url, locals: { supabase } }) {
+export async function load({ params, url, cookies, locals: { supabase } }) {
   const systemLang = params.lang?.toLowerCase();
   const firstTranslation = systemLang && systemLang !== "ar" ? systemLang : "en";
   const languages = ["ar", "translit", firstTranslation];
@@ -39,15 +40,17 @@ export async function load({ params, url, locals: { supabase } }) {
 
   // Both are round trips: run them in parallel.
   // `translation_editors` is RLS-filtered to the caller (empty for anonymous users).
-  const [{ data: response, error: errorResponse }, { data: perms }] = await Promise.all([
-    supabase.functions.invoke(`duas/${params.ziyaratRouteName}?languages=${languages}`),
-    supabase.from("translation_editors").select("language_code"),
+  const signedIn = hasAuthCookie(cookies);
+  const [raw, { data: perms }] = await Promise.all([
+    fetchDua(supabase, params.ziyaratRouteName, languages, !signedIn),
+    signedIn ? supabase.from("translation_editors").select("language_code") : Promise.resolve({ data: [] }),
   ]);
-  if (errorResponse) {
+  if (!raw) {
     error(404);
   }
 
-  const dua = response.data;
+  // `raw` may be shared via the cache: copy instead of mutating it.
+  const dua = { ...(raw as Record<string, any>) };
   dua.lines = transformLines(dua.lines);
   const editableLanguages = perms?.map((p) => p.language_code) ?? [];
 
