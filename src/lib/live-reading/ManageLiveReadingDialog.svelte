@@ -19,7 +19,7 @@
   import { Copy, Users, X } from "@lucide/svelte";
   import logo from "$lib/assets/duas-pro-logo.png";
   import { PUBLIC_BASE_URL } from "$env/static/public";
-  import { t } from "$lib/translations/i18n";
+  import { t, tHtml } from "$lib/translations/i18n";
 
   let copied = $state(false);
   let qrSize = 150;
@@ -87,8 +87,10 @@
           <div class="h-2 w-2 animate-pulse rounded-full {!$liveReadingStore.isHostOnline ? 'bg-yellow-500' : 'bg-red-500'}"></div>
           <span class="font-semibold {!$liveReadingStore.isHostOnline ? 'text-yellow-500' : 'text-red-500'}">{$t("live-reading.live")}</span>
           <span class="hidden text-sm font-medium md:inline">
-            • {@html $t("live-reading.code.template", { code: $liveReadingStore.liveReadingRoomCode })}
-            • {@html $t("live-reading.participants", { count: $liveReadingStore.participantsNumber })}
+            <!-- eslint-disable svelte/no-at-html-tags -- markup comes from our translation strings, values are escaped by $tHtml -->
+            • {@html $tHtml("live-reading.code.template", { code: $liveReadingStore.liveReadingRoomCode })}
+            • {@html $tHtml("live-reading.participants", { count: $liveReadingStore.participantsNumber })}
+            <!-- eslint-enable svelte/no-at-html-tags -->
             • {$t("live-reading.host.status", {
               status: $liveReadingStore.isHostOnline ? $t("live-reading.host.online") : $t("live-reading.host.offline"),
             })}
@@ -138,12 +140,14 @@
         <div class="text-center">
           <p class="text-sm text-gray-600">{$t("live-reading.code.label")}</p>
           <p class="text-2xl font-semibold">{$liveReadingStore.liveReadingRoomCode}</p>
-          <p>{@html $t("live-reading.participants", { count: $liveReadingStore.participantsNumber })}</p>
+          <!-- eslint-disable-next-line svelte/no-at-html-tags -- markup comes from our translation strings, values are escaped by $tHtml -->
+          <p>{@html $tHtml("live-reading.participants", { count: $liveReadingStore.participantsNumber })}</p>
           {#if $liveReadingStore.isHost}
             <p>{$t("live-reading.active.participation.host")}</p>
           {/if}
           <p>
-            {@html $t("live-reading.active.hostStatus", {
+            <!-- eslint-disable-next-line svelte/no-at-html-tags -- markup comes from our translation strings, values are escaped by $tHtml -->
+            {@html $tHtml("live-reading.active.hostStatus", {
               status: $liveReadingStore.isHostOnline ? $t("live-reading.host.online") : $t("live-reading.host.offline"),
             })}
           </p>

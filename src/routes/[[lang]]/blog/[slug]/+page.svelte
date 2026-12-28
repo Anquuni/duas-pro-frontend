@@ -107,6 +107,7 @@
     </header>
 
     <div class="prose prose-neutral max-w-none dark:prose-invert">
+      <!-- eslint-disable-next-line svelte/no-at-html-tags -- blog posts are written by us in the CMS -->
       {@html contentHtml}
     </div>
   </article>

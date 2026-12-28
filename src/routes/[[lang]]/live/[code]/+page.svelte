@@ -3,7 +3,7 @@
   import { goto } from "$app/navigation";
   import { Button } from "$lib/components/ui/button";
   import { settingsStore } from "$lib/settings/settings.store";
-  import { t } from "$lib/translations/i18n";
+  import { t, tHtml } from "$lib/translations/i18n";
   import { observeLiveReadingRoom } from "$lib/live-reading/live-reading.utils";
   import LiveReadingFaq from "$lib/live-reading/LiveReadingFaq.svelte";
   import SeoHead from "$lib/SEOHead.svelte";
@@ -75,7 +75,8 @@
         {/if}
         <span class="flex items-center gap-1.5">
           <Users size={14} />
-          {@html $t("live-reading.participants", { count: participantsNumber })}
+          <!-- eslint-disable-next-line svelte/no-at-html-tags -- markup comes from our translation strings, values are escaped by $tHtml -->
+          {@html $tHtml("live-reading.participants", { count: participantsNumber })}
         </span>
       </div>
 

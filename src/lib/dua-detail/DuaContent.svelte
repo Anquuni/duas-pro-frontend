@@ -1,7 +1,7 @@
 <script lang="ts">
   import { Button } from "$lib/components/ui/button";
   import { settingsStore } from "$lib/settings/settings.store";
-  import { t } from "$lib/translations/i18n";
+  import { t, tHtml } from "$lib/translations/i18n";
   import { bookmarksStore, toggleBookmark } from "$lib/bookmarks/bookmarks.store";
   import CreateSessionDialog from "$lib/live-reading/CreateSessionDialog.svelte";
   import { Bookmark, Share2, Pencil, Save, X } from "@lucide/svelte";
@@ -90,6 +90,7 @@
     let changed = 0;
     let failed = 0;
 
+    // eslint-disable-next-line svelte/prefer-svelte-reactivity -- local temporary, not state
     const langs = new Set<string>();
     for (const key of Object.keys(drafts)) langs.add(key.split("__")[0]);
 
@@ -205,7 +206,8 @@
   <div class="mb-4">
     {#if dua.narrator}
       <p class="text-sm text-neutral-600 dark:text-neutral-100">
-        {@html $t("dua.by", { narrator: $t("narrator." + dua.narrator) })}
+        <!-- eslint-disable-next-line svelte/no-at-html-tags -- markup comes from our translation strings, values are escaped by $tHtml -->
+        {@html $tHtml("dua.by", { narrator: $t("narrator." + dua.narrator) })}
       </p>
     {/if}
   </div>

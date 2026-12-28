@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from "svelte";
   import { enhance } from "$app/forms";
   import { goto } from "$app/navigation";
   import { Button } from "$lib/components/ui/button";
@@ -15,14 +16,15 @@
   import { settingsStore } from "$lib/settings/settings.store";
   import type { RoomOption } from "./session.model";
   import { Users } from "@lucide/svelte";
-  import { t } from "$lib/translations/i18n";
+  import { t, tHtml } from "$lib/translations/i18n";
   import { toast } from "svelte-sonner";
 
   let { dua, rooms = [] }: { dua: any; rooms?: RoomOption[] } = $props();
 
   let open = $state(false);
-  let name = $state(dua.title["translit"] ?? "");
-  let selectedRoomId = $state(rooms[0]?.id ?? "");
+  // Defaults only: the user edits these afterwards.
+  let name = $state(untrack(() => dua.title["translit"] ?? ""));
+  let selectedRoomId = $state(untrack(() => rooms[0]?.id ?? ""));
   let creating = $state(false);
   let assigning = $state(false);
   let errorMsg = $state("");
@@ -47,7 +49,8 @@
     <DialogHeader>
       <DialogTitle>{$t("live-reading.assign.dialog-title")}</DialogTitle>
       <DialogDescription>
-        {@html $t("live-reading.assign.dialog-description", { dua: duaLabel })}
+        <!-- eslint-disable-next-line svelte/no-at-html-tags -- markup comes from our translation strings, values are escaped by $tHtml -->
+        {@html $tHtml("live-reading.assign.dialog-description", { dua: duaLabel })}
       </DialogDescription>
     </DialogHeader>
 

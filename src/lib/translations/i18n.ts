@@ -30,6 +30,24 @@ function translate(locale: string, key: string, vars: Record<string, string | nu
   return value as string;
 }
 
+const escapeHtml = (v: string | number | null | undefined) =>
+  String(v ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+/**
+ * Like `$t`, but HTML-escapes the interpolated values, so the result can go
+ * into `{@html}` when the translation string itself contains markup.
+ */
+export const tHtml = derived(
+  settingsStore,
+  ($settingsStore) =>
+    (key: string, vars: Record<string, string | number | null | undefined> = {}) =>
+      translate(
+        $settingsStore.systemLanguage,
+        key,
+        Object.fromEntries(Object.entries(vars).map(([k, v]) => [k, escapeHtml(v)])),
+      ),
+);
+
 export const t = derived(
   settingsStore,
   ($settingsStore) =>

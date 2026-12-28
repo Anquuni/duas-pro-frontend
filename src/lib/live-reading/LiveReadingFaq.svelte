@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t } from "$lib/translations/i18n";
+  import { t, tHtml } from "$lib/translations/i18n";
   import { ChevronDown } from "@lucide/svelte";
 
   // Explicit key pairs — our i18n throws on missing keys, so every locale must
@@ -20,7 +20,8 @@
             class="flex-shrink-0 text-muted-foreground transition-transform group-open:rotate-180" />
         </summary>
         <p class="px-4 pb-4 text-sm leading-relaxed text-muted-foreground">
-          {@html $t(`live-reading.faq.a${n}`)}
+          <!-- eslint-disable-next-line svelte/no-at-html-tags -- markup comes from our translation strings, values are escaped by $tHtml -->
+          {@html $tHtml(`live-reading.faq.a${n}`)}
         </p>
       </details>
     {/each}
