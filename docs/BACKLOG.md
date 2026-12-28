@@ -12,8 +12,8 @@ Gesammelt am 28.12.2026. Noch nicht priorisiert. Gilt für alle drei Repos (Fron
 ## Als Nächstes
 
 - [x] **Dependabot-Warnungen abgearbeitet (28.12., deployt):** Kit 2.70.4, Vite 6.4.6, adapter-vercel 6.3.5, Svelte 5.55.10, PostCSS 8.5.35, dazu `npm update`/`audit fix` und `overrides` für `cookie` (in Kit), `tar` (in `@mapbox/node-pre-gyp`, nur beim Build) und `postcss-selector-parser` (in `@tailwindcss/typography`). `npm audit` meldet danach nur noch die 3 Kit-Warnungen, die SvelteKit 3 verlangen. API und Skripte: Dependabot aktiv, keine offenen Warnungen. GitHub zeigt danach noch 4 offene Kit-Warnungen (#115, #117, #125, #164)
-- [ ] **Migration auf SvelteKit 3:** Behebt die letzten 4 Dependabot-Warnungen (hoch: DoS in Remote-Function-Formularen; mittel: `query.batch`-Kollision, beides Remote Functions, die wir nicht nutzen; 2× niedrig). Braucht Vite 7+, vite-plugin-svelte 6+, adapter-vercel 7. Dabei Svelte über 5.55 hinaus anheben: Ab 5.6x meldet `check` ca. 20 Deprecation-Warnungen (`use:enhance`, `class:`, `on:`, `<slot>`, Legacy-Props in 13 Dateien). Deshalb ist Svelte vorerst auf `~5.55.10` festgelegt
-- [ ] Das Frontend-Repo ist nach `Anquuni/duas-pro-frontend` umgezogen, der Push läuft über die Weiterleitung. Mit dem User klären, ob es zurück in die Organisation `duas-pro` soll; sonst `git remote set-url` auf die neue Adresse
+- [ ] **Migration auf SvelteKit 3 (später, kein akuter Bedarf):** Behebt die letzten 4 Dependabot-Warnungen (hoch: DoS in Remote-Function-Formularen; mittel: `query.batch`-Kollision, beides Remote Functions, die wir nicht nutzen; 2× niedrig). Braucht Vite 7+, vite-plugin-svelte 6+, adapter-vercel 7. Dabei Svelte über 5.55 hinaus anheben: Ab 5.6x meldet `check` ca. 20 Deprecation-Warnungen (`use:enhance`, `class:`, `on:`, `<slot>`, Legacy-Props in 13 Dateien). Deshalb ist Svelte vorerst auf `~5.55.10` festgelegt
+- [x] Das Frontend-Repo bleibt vorerst unter `Anquuni/duas-pro-frontend` (entschieden 28.12.), `origin` zeigt jetzt direkt dorthin
 
 ## Erledigt außerhalb der Liste (28.12.)
 
