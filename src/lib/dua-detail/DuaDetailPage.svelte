@@ -182,4 +182,6 @@
   </div>
 </div>
 
-<AudioPlayer dua={data.dua} authClient={supabase} canEditSync={editableLanguages.includes("*")} />
+{#key data.dua.slug}
+  <AudioPlayer dua={data.dua} authClient={supabase} canEditSync={editableLanguages.includes("*")} />
+{/key}

@@ -10,7 +10,7 @@
   import { settingsStore } from "$lib/settings/settings.store";
   import type { DuaRecitation, DuaRecitationDetail } from "$lib/types/dua.model";
   import AudioSettingsPopover from "./AudioSettingsPopover.svelte";
-  import { onMount, onDestroy } from "svelte";
+  import { onMount, onDestroy, untrack } from "svelte";
   import { requestWakeLock, releaseWakeLock } from "../wakeLock";
 
   // Input from parent component
@@ -39,14 +39,13 @@
   let syncSaving = $state(false);
   let currentVerse = $derived($duaStore.currentVerse);
 
-  const totalVerses = dua.lines.length - 1;
-  const hasNoRecitations = dua.recitations.length === 0;
+  const totalVerses = $derived(dua.lines.length - 1);
+  const hasNoRecitations = $derived(dua.recitations.length === 0);
   const speeds = [0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0];
 
-  const reciters = dua.recitations.map((rec: DuaRecitation) => rec.reciters);
-  if (reciters.length > 0) {
-    currentReciter = reciters[0].full_name_tl;
-  }
+  const reciters = $derived(dua.recitations.map((rec: DuaRecitation) => rec.reciters));
+  // DuaDetailPage remounts this component per dua ({#key}), so the initial value is enough.
+  currentReciter = untrack(() => reciters[0]?.full_name_tl ?? null);
 
   onMount(() => {
     duaStore.subscribe((duaSettings) => {
@@ -156,7 +155,7 @@
   }
 
   function updateProgress() {
-    if (syncMode) return; // im Sync-Modus wird der Vers manuell gesteuert
+    if (syncMode || !audioData) return; // im Sync-Modus wird der Vers manuell gesteuert
     const currentTime = audio!.currentTime * 1000; // Convert to milliseconds
     for (let i = totalVerses; i >= 0; i--) {
       // Add a small offset (e.g. 250ms) so the transition to the next verse is detected slightly earlier.
@@ -384,7 +383,7 @@
             class="w-28 rounded border border-neutral-300 bg-transparent px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 dark:border-neutral-600" />
           <span class="text-xs text-neutral-500 dark:text-neutral-400">ms</span>
           <button
-            onclick={() => saveStartTime(currentVerse, audioData.startTimes[currentVerse])}
+            onclick={() => audioData && saveStartTime(currentVerse, audioData.startTimes[currentVerse])}
             disabled={syncSaving}
             class="rounded-lg bg-gray-100 px-3 py-1 text-sm font-medium text-gray-700 hover:bg-gray-200 disabled:opacity-50 dark:bg-muted dark:text-muted-foreground">
             Speichern
