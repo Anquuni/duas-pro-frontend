@@ -9,6 +9,11 @@ Gesammelt am 28.12.2026. Noch nicht priorisiert. Gilt für alle drei Repos (Fron
 - [ ] Offener Punkt aus `duas.pro-notes.md`: die Spalten `type` und `book` (eventuell auch `narrator`) aus der Dua-Tabelle entfernen
 - [ ] Zugangsdaten aus `duas.pro-notes.md` in einen Passwort-Manager verschieben
 
+## Als Nächstes
+
+- [ ] **Dependabot-Warnungen abarbeiten:** GitHub meldet 70 Schwachstellen im Frontend (2 kritisch, 32 hoch, 30 mittel, 6 niedrig), Stand 28.12.: https://github.com/Anquuni/duas-pro-frontend/security/dependabot. Vorgehen: Liste per `gh api` holen, nach Laufzeit- und Dev-Abhängigkeit trennen, Updates einspielen (`npm audit`, gezielte Upgrades), danach `check`, `lint` und `build` grün, testen, deployen. Auch die anderen beiden Repos prüfen
+- [ ] Das Frontend-Repo ist nach `Anquuni/duas-pro-frontend` umgezogen, der Push läuft über die Weiterleitung. Mit dem User klären, ob es zurück in die Organisation `duas-pro` soll; sonst `git remote set-url` auf die neue Adresse
+
 ## Erledigt außerhalb der Liste (28.12.)
 
 - Vorschaubild für geteilte Links: Bisher war es ein eingebettetes SVG, das WhatsApp und Facebook nicht anzeigen. Jetzt `static/og.png` (1200×630)
