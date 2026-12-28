@@ -25,18 +25,15 @@
 
   let selectedTypes = $derived(page.url.searchParams.getAll("types"));
   let filterPanelOpen = $state(false);
-  let searchTerm = $state(page.url.searchParams.get("search-word") ?? "");
-  let urlSearchWord = $derived(page.url.searchParams.get("search-word") ?? "");
-
-  $effect(() => {
-    searchTerm = urlSearchWord;
-  });
+  // follows the URL, but the input may overwrite it while typing
+  let searchTerm = $derived(page.url.searchParams.get("search-word") ?? "");
 
   let debounceTimer: ReturnType<typeof setTimeout>;
 
   function handleSearchInput() {
     clearTimeout(debounceTimer);
     debounceTimer = setTimeout(() => {
+      // eslint-disable-next-line svelte/prefer-svelte-reactivity -- local temporary, not state
       const params = new URLSearchParams(page.url.searchParams);
       if (searchTerm.trim()) {
         params.set("search-word", searchTerm.trim());
@@ -49,6 +46,7 @@
   }
 
   function removeTypeFilter(typeToRemove: string) {
+    // eslint-disable-next-line svelte/prefer-svelte-reactivity -- local temporary, not state
     const params = new URLSearchParams(page.url.searchParams);
     const remaining = params.getAll("types").filter((ty) => ty !== typeToRemove);
     params.delete("types");

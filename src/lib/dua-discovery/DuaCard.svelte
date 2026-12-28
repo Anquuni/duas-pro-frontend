@@ -11,8 +11,8 @@
   import { Bookmark, Clock, MicVocal, Share2, User } from "@lucide/svelte";
 
   let { dua, basePath = "duas" }: { dua: any; basePath?: string } = $props();
-  const isPopular = dua.tags.includes("popular");
-  const isRecommendedToday = dua.tags.includes("daily");
+  const isPopular = $derived(dua.tags.includes("popular"));
+  const isRecommendedToday = $derived(dua.tags.includes("daily"));
 
   let bookmarked = $derived($bookmarksStore.some((b) => b.slug === dua.slug));
 

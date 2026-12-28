@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from "svelte";
   import { enhance } from "$app/forms";
   import { goto } from "$app/navigation";
   import { Button } from "$lib/components/ui/button";
@@ -19,7 +20,7 @@
   let showQR = $state(false);
   let confirmDelete = $state(false);
 
-  let editName = $state(session.name);
+  let editName = $state(untrack(() => session.name)); // synced by the $effect below
 
   $effect(() => {
     if (!editing) {

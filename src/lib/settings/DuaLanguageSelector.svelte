@@ -10,10 +10,10 @@
   import { goto } from "$app/navigation";
   import { page } from "$app/state";
 
-  let primaryFontSize: number;
-  let secondaryFontSize: number;
-  let tertiaryFontSize: number;
-  let secondTranslationFontSize: number;
+  let primaryFontSize = $state(0);
+  let secondaryFontSize = $state(0);
+  let tertiaryFontSize = $state(0);
+  let secondTranslationFontSize = $state(0);
 
   settingsStore.subscribe((settings) => {
     primaryFontSize = settings.primaryDuaFontSize;

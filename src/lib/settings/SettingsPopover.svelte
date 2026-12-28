@@ -43,6 +43,7 @@
       ? $settingsStore.secondTranslationLanguage
       : null;
 
+    // eslint-disable-next-line svelte/prefer-svelte-reactivity -- local temporary, not state
     const searchParams = new URLSearchParams();
     if ($liveReadingStore.liveReadingRoomCode != null) searchParams.set("code", $liveReadingStore.liveReadingRoomCode);
     if ($liveReadingStore.isHost === true) searchParams.set("isHost", "true");
@@ -63,6 +64,7 @@
 
     // 1. Post anhand suffix finden
     const { data: post } = await supabase.from("posts").select("id").eq("slug_suffix", suffix).single();
+    if (!post) return;
 
     // 2. Übersetzung für neue Sprache holen
     const { data: translation } = await supabase
@@ -71,11 +73,13 @@
       .eq("post_id", post.id)
       .eq("language_code", languageCode)
       .single();
+    if (!translation) return;
 
     // 3. NEUE URL bauen
     const newUrl = `/${languageCode}/blog/${translation.slug}--${suffix}`;
 
     // Query-Params übernehmen
+    // eslint-disable-next-line svelte/prefer-svelte-reactivity -- local temporary, not state
     const searchParams = new URLSearchParams();
     if ($liveReadingStore.liveReadingRoomCode != null) searchParams.set("code", $liveReadingStore.liveReadingRoomCode);
     if ($liveReadingStore.isHost === true) searchParams.set("isHost", "true");

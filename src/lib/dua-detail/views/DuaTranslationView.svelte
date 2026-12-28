@@ -47,7 +47,7 @@
   // but only for users who may edit.
   $effect(() => {
     // reference `lines` so the effect re-runs when the array is replaced
-    lines;
+    void lines;
     if (canEditAnything) loadTextIds();
   });
 

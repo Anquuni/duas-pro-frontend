@@ -4,7 +4,7 @@ import { redirect } from "@sveltejs/kit";
 
 /** @type {import('./$types').PageServerLoad} */
 export async function load({ params, url }) {
-  let requestUrl = `posts?language=${params.lang?.toLowerCase()}&slug=${params.slug}`;
+  const requestUrl = `posts?language=${params.lang?.toLowerCase()}&slug=${params.slug}`;
 
   const { data: response, error: errorResponse } = await supabase.functions.invoke(requestUrl);
   if (errorResponse) {

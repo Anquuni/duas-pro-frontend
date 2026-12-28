@@ -24,7 +24,9 @@ export async function cacheBookmarkContent(slug: string, imageUrl: string, audio
         try {
           const response = await fetch(url);
           if (response.ok) await cache.put(url, response.clone());
-        } catch {}
+        } catch {
+          // offline or blocked: skip this URL, the rest still gets cached
+        }
       }),
     );
   } catch (e) {

@@ -6,7 +6,7 @@ export async function load({ params, url }) {
   const systemLang = params.lang?.toLowerCase();
   const languages = ["ar", "translit", systemLang && systemLang !== "ar" ? systemLang : "en"];
 
-  let requestUrl = `duas?languages=${languages}&collections=${params.slug}`;
+  const requestUrl = `duas?languages=${languages}&collections=${params.slug}`;
 
   const { data: response, error: errorResponse } = await supabase.functions.invoke(requestUrl);
   if (errorResponse) {

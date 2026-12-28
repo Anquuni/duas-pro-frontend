@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from "svelte";
   import { languages, settingsStore } from "$lib/settings/settings.store";
   import { AlertOctagon } from "@lucide/svelte";
   import { enhance } from "$app/forms";
@@ -11,7 +12,7 @@
 
   let { duaSlug, line, lineNumber, user } = $props();
   let open = $state(false);
-  let email = $state(user?.email ?? "");
+  let email = $state(untrack(() => user?.email ?? "")); // default only, user may edit
   let errorDescription = $state("");
   let formState: { success: boolean; missing: boolean; error: string } | undefined = $state(undefined);
 
@@ -39,8 +40,8 @@
             open = false;
             formState = undefined;
             errorDescription = "";
-          } else {
-            formState = result.data;
+          } else if (result.type === "failure") {
+            formState = result.data as typeof formState;
           }
         };
       }}

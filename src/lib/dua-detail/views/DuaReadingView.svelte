@@ -72,6 +72,8 @@
           {#if beginOfSection(line) && index !== 0}
             <div class="my-4"></div>
           {/if}
+          <!-- Long-press to mark a section start is an editor-only shortcut, not a reader control. -->
+          <!-- svelte-ignore a11y_no_static_element_interactions -->
           <span
             id="verse-{index}"
             class="transition-colors duration-300

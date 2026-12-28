@@ -26,7 +26,7 @@
     textIdFor = () => undefined,
   } = $props();
 
-  let isInstruction = line.type === "INSTRUCTION";
+  let isInstruction = $derived(line.type === "INSTRUCTION");
 
   const rtlLangs = new Set(["ar", "fa", "ur"]);
   function dir(lang: string | undefined): "rtl" | undefined {

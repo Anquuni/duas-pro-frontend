@@ -7,7 +7,7 @@
   let { children } = $props();
 
   onMount(() => {
-    settingsStore.update((state) => ({ ...state, systemLanguage: page.params.lang }));
+    settingsStore.update((state) => ({ ...state, systemLanguage: page.params.lang ?? "en" }));
   });
 </script>
 

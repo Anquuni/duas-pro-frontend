@@ -94,7 +94,7 @@
   onMount(() => {
     const updateHeights = () => {
       const header = document.querySelector("header");
-      const audioPlayer = document.querySelector(".audio-player"); // Annahme: Ihr Audioplayer hat diese Klasse
+      const audioPlayer = document.querySelector<HTMLElement>(".audio-player"); // Annahme: Ihr Audioplayer hat diese Klasse
       headerHeight = header ? header.offsetHeight : 0;
       audioPlayerHeight = audioPlayer ? audioPlayer.offsetHeight : 0;
     };
