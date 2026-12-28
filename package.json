@@ -43,6 +43,9 @@
     "vite": "^6.1.0"
   },
   "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
   "dependencies": {
     "@supabase/ssr": "^0.6.1",
     "@supabase/supabase-js": "^2.103.0",

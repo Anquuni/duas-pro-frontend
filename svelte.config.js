@@ -10,7 +10,7 @@ const config = {
   kit: {
     // Render next to the Supabase database (eu-central-1, Frankfurt): the default
     // region (iad1, US) adds a transatlantic round trip to every query.
-    adapter: adapter({ regions: ["fra1"], runtime: "nodejs22.x" }),
+    adapter: adapter({ regions: ["fra1"], runtime: "nodejs24.x" }),
   },
 };
 
