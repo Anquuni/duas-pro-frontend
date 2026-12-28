@@ -33,23 +33,31 @@
       </TabsTrigger>
     </TabsList>
   {/if}
+  <!-- Render only the active view: inactive TabsContent still renders its children,
+       which doubled the page size and the verse-N ids. -->
   <TabsContent value="translation">
-    <DuaTranslationView
-      duaSlug={dua.slug}
-      lines={dua.lines}
-      currentVerseIndex={$duaStore.currentVerse}
-      {user}
-      {supabase}
-      {editableLanguages} />
+    {#if $duaStore.currentView === "translation"}
+      <DuaTranslationView
+        duaSlug={dua.slug}
+        lines={dua.lines}
+        currentVerseIndex={$duaStore.currentVerse}
+        {user}
+        {supabase}
+        {editableLanguages} />
+    {/if}
   </TabsContent>
   <TabsContent value="reading">
-    <DuaReadingView
-      lines={dua.lines}
-      currentVerseIndex={$duaStore.currentVerse}
-      {supabase}
-      canEditSection={editableLanguages.includes("*")} />
+    {#if $duaStore.currentView === "reading"}
+      <DuaReadingView
+        lines={dua.lines}
+        currentVerseIndex={$duaStore.currentVerse}
+        {supabase}
+        canEditSection={editableLanguages.includes("*")} />
+    {/if}
   </TabsContent>
   <TabsContent value="presentation">
-    <DuaPresentationView lines={dua.lines} />
+    {#if $duaStore.currentView === "presentation"}
+      <DuaPresentationView lines={dua.lines} />
+    {/if}
   </TabsContent>
 </Tabs>
