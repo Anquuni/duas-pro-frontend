@@ -4,15 +4,28 @@ Gesammelt am 28.12.2026. Noch nicht priorisiert. Gilt für alle drei Repos (Fron
 
 ## Aufräumen
 
-- [ ] ESLint fertig einrichten (Konfiguration und Pakete liegen uncommittet im Frontend) und die 3 Fehler und 17 Warnungen aus `npm run check` beheben
-- [ ] Liegengebliebene Skripte im Skript-Repo committen (`generate_images.py`, `upload_dua_from_json.py`, `indexnow.py`, `fix-titles.mjs` …)
+- [x] ESLint eingerichtet, `npm run check` und `npm run lint` laufen ohne Fehler (28.12.). ESLint meldet noch ca. 60 Warnungen (`any`, ungenutzte Variablen, fehlende Keys in `{#each}`)
+- [x] Liegengebliebene Skripte committet (28.12.). Nicht committet sind die Daten-Ordner `duaspro/addition/input-*` und `output-*` sowie `analyze_customer_success.py`, `dates.txt` und `registrations_*`: Klären, ob die ins Repo gehören
 - [ ] Offener Punkt aus `duas.pro-notes.md`: die Spalten `type` und `book` (eventuell auch `narrator`) aus der Dua-Tabelle entfernen
 - [ ] Zugangsdaten aus `duas.pro-notes.md` in einen Passwort-Manager verschieben
 
+## Erledigt außerhalb der Liste (28.12.)
+
+- Vorschaubild für geteilte Links: Bisher war es ein eingebettetes SVG, das WhatsApp und Facebook nicht anzeigen. Jetzt `static/og.png` (1200×630)
+- JSON-LD war bei Titeln mit Anführungszeichen ungültig
+- Werte in HTML-Übersetzungen werden escaped (`$tHtml`)
+- Der Audio-Player hat beim Wechsel zu einer anderen Dua die alten Vortragenden und Verszahlen behalten
+- Prettier lief wegen inkompatibler Plugins gar nicht mehr
+
 ## Performance
 
-- [ ] **Eine Dua lädt zu langsam.** Zuerst messen, wohin die Zeit geht: Kaltstart der Edge Function, Abfrage, Größe der Antwort (alle Sprachen und Audio-Timings?) oder SSR
-- [ ] Bilder als WebP ausliefern
+- [ ] **Eine Dua lädt zu langsam.** Gemessen am 28.12.: Die Seite braucht live ca. 1,0–1,2 s bis zum ersten Byte, die Edge Function allein nur ca. 0,25 s.
+  - [x] Ursache 1: Gerendert wurde in Washington (iad1), die Datenbank liegt in Frankfurt. Jetzt fra1 (Commit `3e96eab`, noch nicht deployt)
+  - [x] Ursache 2: Die Abfragen liefen nacheinander. Jetzt parallel, Gäste sparen sich die Editor-Abfragen
+  - [ ] Nach dem Deploy erneut messen
+  - [ ] Das HTML ist ca. 520 KB groß (Dua Kumayl), weil die Daten zusätzlich zum gerenderten Text eingebettet werden. Prüfen, ob die Edge Function weniger mitschicken kann
+  - [ ] Caching für Gäste (`s-maxage`), da Dua-Inhalte sich selten ändern
+- [ ] Bilder als WebP ausliefern: Das Skript `duaspro/migration/migrate_images_to_webp.py` existiert, wurde aber nie ausgeführt (live sind alle Bilder JPG). Zuerst mit `dry_run=True` laufen lassen
 
 ## Architektur
 
@@ -25,12 +38,12 @@ Gesammelt am 28.12.2026. Noch nicht priorisiert. Gilt für alle drei Repos (Fron
 - [ ] Eigenes Menü für Mobilgeräte
 - [ ] Startseite, die erklärt, was duas.pro ist (bisher leitet `/` direkt auf `/en/duas` weiter)
 - [ ] Login und Registrierung auf einer eigenen Seite wie bei GoMosque
-- [ ] „So funktioniert's“ für Live-Lesungen
-- [ ] Seite „Gespeichert“ mit dem Hinweis, dass alles Gespeicherte offline verfügbar ist (dafür Service Worker und Cache)
+- [ ] „So funktioniert's“ für Live-Lesungen: Es gibt schon einen Dialog (`HowToLiveReadingDialog`, zeigt die FAQ) auf der Dua-Seite. Fehlt eine eigene Seite, die man verlinken kann?
+- [ ] Seite „Gespeichert“ mit dem Hinweis, dass alles Gespeicherte offline verfügbar ist. Die Technik gibt es schon: `src/service-worker.ts` und `bookmarks/offlineCache.ts` speichern gemerkte Duas samt Bild und Audio. Es fehlen nur die Seite und der Hinweis
 
 ## Inhalt
 
-- [ ] Fehlende Duas ergänzen, Ziel: **Mafatih al-Jinan vollständig**. Zuerst eine Liste machen, was im Vergleich zum Inhaltsverzeichnis fehlt
+- [ ] Fehlende Duas ergänzen, Ziel: **Mafatih al-Jinan vollständig**. Zuerst eine Liste machen, was im Vergleich zum Inhaltsverzeichnis fehlt. In den Skripten liegen schon vorbereitete Dateien: `input-todo/` (3 Stück) und `input-2026-11-14/ziyarat-fatima-zahra.json`
 - [ ] Übersetzungen durchgehen und korrigieren
 - [ ] Viele weitere Sprachen anbieten
 - [ ] Menüstruktur aus `duas.pro-notes.md` (Bittgebete, Ziyarat, Munajat, Heilige Monate …) mit der Navigation abgleichen
