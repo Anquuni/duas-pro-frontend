@@ -13,14 +13,13 @@ Gemeinsame Arbeitsliste für alle Sitzungen. Stand 02.01.2027. Was hier nicht st
 
 ## Fehlt
 
-| Paket                | Inhalt                                                                           | Quelle auf duas.org                                        | Umfang           | In Arbeit                                           |
-| -------------------- | -------------------------------------------------------------------------------- | ---------------------------------------------------------- | ---------------- | --------------------------------------------------- |
-| **C** zurückgestellt | Lange Tagesduas, Salawat, Tasbih                                                 | `ramadan-dua-daytime-daily`                                | ca. 1.200 Zeilen |                                                     |
-| **C**                | Erster Ramadan-Tag: nach Fadschr, Dua von Imam al-Kazim                          | `ramadan-amaal-dua-first-day`                              | 119 Zeilen       |                                                     |
-| **D**                | Sahifa-Anhang 56–61, siehe „Zu korrigieren“                                      | Dateien liegen vor                                         | ca. 195 Zeilen   | „Fehlende Duas für Schaban und Ramadan“, 02.01.2027 |
-| **E**                | 15 Munajat von Imam Zain al-Abidin: nur die erste ist da (`dua-munajat-taibeen`) | noch suchen                                                | offen            |                                                     |
-| **E**                | Taqibat (nach den Pflichtgebeten)                                                | `regular-after-salaat-taqibat` (Inhalt noch nicht geprüft) | offen            |                                                     |
-| **F**                | Mafatih al-Jinan: zuerst eine Liste der Lücken                                   |                                                            | offen            |                                                     |
+| Paket                | Inhalt                                                                           | Quelle auf duas.org                                        | Umfang           | In Arbeit |
+| -------------------- | -------------------------------------------------------------------------------- | ---------------------------------------------------------- | ---------------- | --------- |
+| **C** zurückgestellt | Lange Tagesduas, Salawat, Tasbih                                                 | `ramadan-dua-daytime-daily`                                | ca. 1.200 Zeilen |           |
+| **C**                | Erster Ramadan-Tag: nach Fadschr, Dua von Imam al-Kazim                          | `ramadan-amaal-dua-first-day`                              | 119 Zeilen       |           |
+| **E**                | 15 Munajat von Imam Zain al-Abidin: nur die erste ist da (`dua-munajat-taibeen`) | noch suchen                                                | offen            |           |
+| **E**                | Taqibat (nach den Pflichtgebeten)                                                | `regular-after-salaat-taqibat` (Inhalt noch nicht geprüft) | offen            |           |
+| **F**                | Mafatih al-Jinan: zuerst eine Liste der Lücken                                   |                                                            | offen            |           |
 
 Achtung bei duas.org: Auf den Seiten `ramadan-day-27` und `-29` stehen teils falsche Texte unter „Night Dua“.
 
@@ -28,13 +27,12 @@ Zum Abgleichen: Mafatih al-Jinan als Text, Seite für Seite: `https://books.rafe
 
 ## Zu korrigieren
 
-| Was                                                | Details                                                                                                                                                                                                                                                            | In Arbeit |
-| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------- |
-| Sahifa 31 (id 121)                                 | Ein Satz fehlt, er steht in `dua-tawba` (id 72): „لأنك الرب الكريم الذي لا يتعاظمه غفران الذنب العظيم …“. Dazu abweichende Wörter                                                                                                                                  |           |
-| Sahifa 20 (id 109) und `dua-makaramakhlaq` (id 21) | Dieselbe Dua, eine Stelle gegen Ende weicht ab, mehrere Tippfehler in beiden. Nach Quelle angleichen                                                                                                                                                               |           |
-| Sahifa-Anhang 56–61                                | `duas-pro-scripts/duaspro/addition/output-2026-04-27/` (56–59) und `input-todo/` (60, 61): In der Umschrift steht ganz oder teilweise Englisch, Englisch fehlt oder ist verrutscht (58), 60 und 61 ohne Slug                                                       |           |
-| Lücken in Übersetzungen                            | Zeilen ohne Text: `dua-abu-hamza-thumali` (tr 4, fa 2), `dua-iftitah` (fa 5, ur 1), `dua-ya-uddati` (fa 2, tr 1), `ziyarat-imam-hussayn-eid` (fa 3), Sahifa 44 (fa 2, ur 1), `dua-mujeer` (fa 1), `dua-jawshan-kabir` (fa 1). Geprüft wurden nur die Ramadan-Texte |           |
-| Übrige Sahifa                                      | Die vorbereiteten Dateien zu 37 und 45 hatten fehlende Stellen. Die anderen stammen aus demselben Import und sind nicht auf Vollständigkeit geprüft                                                                                                                |           |
+| Was                                                | Details                                                                                                                                                                                                                                                            | In Arbeit                                           |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------- |
+| Sahifa 31 (id 121)                                 | Ein Satz fehlt, er steht in `dua-tawba` (id 72): „لأنك الرب الكريم الذي لا يتعاظمه غفران الذنب العظيم …“. Dazu abweichende Wörter                                                                                                                                  | „Fehlende Duas für Schaban und Ramadan“, 02.01.2027 |
+| Sahifa 20 (id 109) und `dua-makaramakhlaq` (id 21) | Dieselbe Dua, eine Stelle gegen Ende weicht ab, mehrere Tippfehler in beiden. Nach Quelle angleichen                                                                                                                                                               | „Fehlende Duas für Schaban und Ramadan“, 02.01.2027 |
+| Lücken in Übersetzungen                            | Zeilen ohne Text: `dua-abu-hamza-thumali` (tr 4, fa 2), `dua-iftitah` (fa 5, ur 1), `dua-ya-uddati` (fa 2, tr 1), `ziyarat-imam-hussayn-eid` (fa 3), Sahifa 44 (fa 2, ur 1), `dua-mujeer` (fa 1), `dua-jawshan-kabir` (fa 1). Geprüft wurden nur die Ramadan-Texte |                                                     |
+| Übrige Sahifa                                      | Die vorbereiteten Dateien zu 37 und 45 hatten fehlende Stellen. Die anderen stammen aus demselben Import und sind nicht auf Vollständigkeit geprüft                                                                                                                |                                                     |
 
 Entschieden: Doppelte Duas (`dua-tawba`/Sahifa 31, `dua-makaramakhlaq`/Sahifa 20) bleiben beide als eigene Seite.
 
@@ -44,7 +42,7 @@ Nicht importieren: `input-todo/20-alternative.json`, enthält offenbar fremde Te
 
 - Zeilen der Duas 152–163 auf Türkisch, Persisch und Urdu (vom User am 02.01.2027 zurückgestellt)
 - Ebenso die Duas 164–166 (Adeela, Sabaasab, Yastasheer): Titel und Beschreibung sind da, die Zeilen fehlen
-- Ebenso die Duas 167–190 (Pakete A und B)
+- Ebenso alle danach angelegten Duas (Pakete A, B, D)
 
 ## Erledigt (02.01.2027)
 
@@ -53,3 +51,5 @@ Schaban: Salawat, Munadschat, 3. Schaban, letztes Bittgebet von Imam Husain, Nac
 Paket A (Duas 167–180): vier Duas zur Mondsichtung, fünf für jede Nacht bzw. die letzten zehn Nächte, drei weitere für die letzten zehn Nächte, „Waqsim li Hilman“ (21. Nacht), letzter Freitag.
 
 Paket B (Duas 181–190): je eine Dua für die Nächte 21–30.
+
+Paket D: Sahifa-Anhang 56–61, damit 1–61 vollständig in der Sammlung. Arabisch abgeglichen mit `https://www.bayynat.org.lb/article/x/26228/x/ar` (Nr. 56, weitere bis 26235).
