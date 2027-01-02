@@ -27,12 +27,11 @@ Zum Abgleichen: Mafatih al-Jinan als Text, Seite für Seite: `https://books.rafe
 
 ## Zu korrigieren
 
-| Was                                                | Details                                                                                                                                                                                                                                                            | In Arbeit                                           |
-| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------- |
-| Sahifa 31 (id 121)                                 | Ein Satz fehlt, er steht in `dua-tawba` (id 72): „لأنك الرب الكريم الذي لا يتعاظمه غفران الذنب العظيم …“. Dazu abweichende Wörter                                                                                                                                  | „Fehlende Duas für Schaban und Ramadan“, 02.01.2027 |
-| Sahifa 20 (id 109) und `dua-makaramakhlaq` (id 21) | Dieselbe Dua, eine Stelle gegen Ende weicht ab, mehrere Tippfehler in beiden. Nach Quelle angleichen                                                                                                                                                               | „Fehlende Duas für Schaban und Ramadan“, 02.01.2027 |
-| Lücken in Übersetzungen                            | Zeilen ohne Text: `dua-abu-hamza-thumali` (tr 4, fa 2), `dua-iftitah` (fa 5, ur 1), `dua-ya-uddati` (fa 2, tr 1), `ziyarat-imam-hussayn-eid` (fa 3), Sahifa 44 (fa 2, ur 1), `dua-mujeer` (fa 1), `dua-jawshan-kabir` (fa 1). Geprüft wurden nur die Ramadan-Texte |                                                     |
-| Übrige Sahifa                                      | Die vorbereiteten Dateien zu 37 und 45 hatten fehlende Stellen. Die anderen stammen aus demselben Import und sind nicht auf Vollständigkeit geprüft                                                                                                                |                                                     |
+| Was                         | Details                                                                                                                                                                                                                                                            | In Arbeit |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------- |
+| Lücken in Übersetzungen     | Zeilen ohne Text: `dua-abu-hamza-thumali` (tr 4, fa 2), `dua-iftitah` (fa 5, ur 1), `dua-ya-uddati` (fa 2, tr 1), `ziyarat-imam-hussayn-eid` (fa 3), Sahifa 44 (fa 2, ur 1), `dua-mujeer` (fa 1), `dua-jawshan-kabir` (fa 1). Geprüft wurden nur die Ramadan-Texte |           |
+| Sahifa 43 (Neumond)         | Weicht an vielen Stellen von bayynat und Abtahi ab, vermutlich eine andere Überlieferung. Bewusst nicht geändert; vor einer Korrektur die Herkunft des Textes klären                                                                                               |           |
+| Übrige Sahifa: Quelle fehlt | 1–36, 38–44 und 46–55 haben keinen Eintrag in `dua_references`, außer den am 02.01.2027 korrigierten (3, 5, 6, 7, 12, 17, 19, 20, 23, 29, 31, 34, 35, 47, 49, 51). Seiten auf bayynat.org.lb: Artikel 26157 (Nr. 5) bis 26220 (Nr. 54), Nummern nicht lückenlos    |           |
 
 Entschieden: Doppelte Duas (`dua-tawba`/Sahifa 31, `dua-makaramakhlaq`/Sahifa 20) bleiben beide als eigene Seite.
 
@@ -53,3 +52,5 @@ Paket A (Duas 167–180): vier Duas zur Mondsichtung, fünf für jede Nacht bzw.
 Paket B (Duas 181–190): je eine Dua für die Nächte 21–30.
 
 Paket D: Sahifa-Anhang 56–61, damit 1–61 vollständig in der Sammlung. Arabisch abgeglichen mit `https://www.bayynat.org.lb/article/x/26228/x/ar` (Nr. 56, weitere bis 26235).
+
+Abgleich Sahifa 1–55 mit bis zu drei Ausgaben (bayynat.org.lb, Abtahi, eine weitere): fehlende Sätze in 3, 12, 23, 31, 34 und 35 ergänzt, Wörter und Tippfehler in 5, 6, 7, 17, 19, 20, 29, 45, 47, 49, 51, `dua-tawba` und `dua-makaramakhlaq` korrigiert, Quelle bei allen 19 eingetragen.
