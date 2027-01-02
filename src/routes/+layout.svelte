@@ -4,7 +4,7 @@
   import { languages, nonTranslitLanguages, settingsStore } from "$lib/settings/settings.store";
   import "../app.css";
   import Footer from "./Footer.svelte";
-  import { PUBLIC_BASE_URL, PUBLIC_ENVIRONMENT } from "$env/static/public";
+  import { PUBLIC_BASE_URL } from "$env/static/public";
   import { page } from "$app/state";
   import { invalidate } from "$app/navigation";
   import { onMount, untrack } from "svelte";
@@ -47,18 +47,6 @@
 
 <svelte:head>
   <link rel="canonical" href={canonicalUrl} />
-  {#if PUBLIC_ENVIRONMENT === "prod"}
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RD59M3PRTP"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-      gtag("config", "G-RD59M3PRTP");
-    </script>
-  {/if}
 </svelte:head>
 
 <Toaster />

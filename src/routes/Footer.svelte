@@ -83,10 +83,13 @@
             </a>
           </li>
           <li>
+            <!-- German legal term, the same in every language -->
+            <a href="/{$settingsStore.systemLanguage}/imprint" class="hover:text-white">Impressum</a>
+          </li>
+          <li>
             <a href="/{$settingsStore.systemLanguage}/blog" class="hover:text-white">{$t("nav.blog")}</a>
           </li>
-          <!-- <li><a href="/about" class="hover:text-white">Impressum</a></li>
-          <li><a href="/about" class="hover:text-white">FAQ</a></li>
+          <!-- <li><a href="/about" class="hover:text-white">FAQ</a></li>
           <li><a href="/about" class="hover:text-white">API</a></li> -->
         </ul>
       </div>

@@ -2,11 +2,6 @@
 
 Neue Texte nur auf Deutsch, Übersetzung später mit `/translate`.
 
-## Dringend
-
-- [ ] **Datenschutz und Impressum** fehlen auf der Live-Seite (`/privacy-policy` liefert 404). Im neuen Frontend gebaut, online erst mit dem Umschalten
-- [ ] **Google Analytics** lädt ohne Einwilligung. Vorschlag: entfernen wie bei GoMosque, sonst braucht es ein Cookie-Banner
-
 ## Neue Seiten
 
 - [ ] Startseite statt Weiterleitung auf `/duas`: Suche, passend zu heute (Wochentag, Hidschri-Monat), beliebte Duas, Live-Lesung beitreten, Themen, App. In der App eine schlankere Fassung ohne Werbetext
