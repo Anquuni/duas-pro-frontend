@@ -4,8 +4,8 @@ Entschieden am 02.01.2027, kommt zuerst. Das alte Frontend bleibt live, bis das 
 
 ## Schritte
 
-- [ ] Grundgerüst nach Vorbild `gomosque-app/apps/web`: Nuxt 4, PrimeVue mit eigenem Theme, i18n mit `de.json` als Quelle, Tests und CI von Anfang an. Von Beginn an auch als App baubar (Daten direkt von der API, kein reiner Server-Code)
-- [ ] Startseite, Menü, Footer, Infoseiten, Impressum, Datenschutz
+- [ ] Gestaltung von Startseite, Menü und Footer in `web/` durch den User freigeben (gebaut am 02.01.2027, Hinweise in `web/README.md`), erst danach weitere Seiten
+- [ ] Infoseiten, Impressum, Datenschutz
 - [ ] Liste mit Suche und Filter, Ziyarat, Sahifa, Sammlungen
 - [ ] Dua-Seite: drei Ansichten, Audio mit Vers-Sprung, Schriftgrößen, zweite Übersetzung, Teilen, Fehler melden
 - [ ] Gespeichert mit Offline, Login-Seite, Profil
@@ -20,12 +20,13 @@ Entschieden am 02.01.2027, kommt zuerst. Das alte Frontend bleibt live, bis das 
 - [ ] Gedruckte QR-Codes der Live-Räume (`/…/live/CODE`)
 - [ ] Angemeldete Nutzer, gemerkte Duas und Einstellungen (liegen im Browser) übernehmen
 - [ ] Alter Service Worker wird sauber ersetzt, sonst sehen Stammnutzer weiter die alte Seite
+- [ ] Platzhalterseite `web/app/pages/[...path].vue` löschen
 
 ## Entschieden
 
 - Es darf sich alles auf einmal ändern (02.01.2027), die Seite wird bisher kaum genutzt. Kein fester Termin, Ramadan ist keine Sperre
 - Hosting: Hetzner statt Vercel, eigener kleiner Server (ca. 4–6 € im Monat), Aufbau wie GoMosque (`gomosque-app/deploy/` und `docs/DEPLOY.md`: Docker, Caddy, CI, Monitoring). Liefert auch die Live-Updates der App aus. Vercel bleibt, bis umgeschaltet ist
-- Das neue Frontend kommt in einen neuen Ordner im bestehenden Frontend-Repo
+- Das neue Frontend liegt im Ordner `web/` im bestehenden Frontend-Repo (eigenes pnpm-Projekt)
 
 ## Reihenfolge der Sessions
 

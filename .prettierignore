@@ -3,3 +3,6 @@ package-lock.json
 pnpm-lock.yaml
 yarn.lock
 src/lib/components/ui
+
+# New Nuxt frontend with its own tooling
+web/

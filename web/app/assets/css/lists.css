@@ -1,0 +1,66 @@
+.dua-list {
+  border-block-start: 1px solid var(--line);
+}
+
+.dua-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 84px;
+  padding-block: 12px;
+  border-block-end: 1px solid var(--line);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.dua-row:hover b {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.dua-row__text {
+  display: grid;
+  min-width: 0;
+}
+
+.dua-row__text b {
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.dua-row__meaning {
+  line-height: 1.35;
+}
+
+.dua-row__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  margin-block-start: 3px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.dua-row__meta .pi {
+  font-size: 0.85rem;
+}
+
+.dua-row__arabic {
+  flex: none;
+  max-width: 45%;
+  color: var(--link);
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
+  line-height: 1.5;
+}
+
+@media (min-width: 860px) {
+  .dua-list--two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 56px;
+  }
+}

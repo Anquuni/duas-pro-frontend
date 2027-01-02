@@ -1,0 +1,9 @@
+node_modules
+.nuxt
+.nuxt-app
+.output
+.output-app
+dist
+.env
+.env.*
+!.env.example

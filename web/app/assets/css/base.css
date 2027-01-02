@@ -1,0 +1,166 @@
+@font-face {
+  font-family: "Uthman";
+  src: url("/fonts/UthmanTN_v2-0.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Uthman";
+  src: url("/fonts/UthmanTNB_v2-0.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* "Türkisglasur": black script under turquoise glaze, pomegranate for the live reading */
+:root {
+  --tabbar-height: calc(60px + env(safe-area-inset-bottom));
+  --glaze: #2cc4bd;
+  --on-glaze: #06262b;
+  --bg: #fbfdfd;
+  --surface: #ffffff;
+  --tint: #e3f6f4;
+  --text: #06262b;
+  --muted: #4c676b;
+  --line: #d3e2e2;
+  --link: #0a6a6a;
+  --garnet: #740240;
+  --deep: #06262b;
+  --radius: 10px;
+  --display: "Readex Pro Variable", system-ui, sans-serif;
+  --sans: "Source Sans 3 Variable", system-ui, "Noto Sans Arabic", sans-serif;
+  color-scheme: light;
+}
+
+.app-dark {
+  --glaze: #0b5254;
+  --on-glaze: #e6f7f5;
+  --bg: #07171b;
+  --surface: #0c2126;
+  --tint: #10343a;
+  --text: #e4efef;
+  --muted: #9db4b6;
+  --line: #213b40;
+  --link: #5fd5ce;
+  --garnet: #5c0a37;
+  --deep: #041013;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(1.45rem, 3vw, 2rem);
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+}
+
+main:focus {
+  outline: none;
+}
+
+.arabic {
+  font-family: "Uthman", "Noto Naskh Arabic", serif;
+  letter-spacing: 0;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.wrap {
+  width: min(1160px, 100% - 40px);
+  margin-inline: auto;
+}
+
+.section {
+  margin-block-start: clamp(56px, 8vw, 96px);
+}
+
+.notice {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  padding-block: clamp(56px, 10vw, 120px);
+}
+
+.notice p {
+  margin: 0;
+}
+
+/* Input with its button, 48px high for thumbs */
+.field {
+  display: flex;
+  gap: 8px;
+}
+
+.field .p-inputtext {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  font-size: 1.0625rem;
+}
+
+.field .p-button {
+  flex: none;
+  height: 48px;
+}
+
+.p-button {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

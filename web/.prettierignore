@@ -1,0 +1,8 @@
+pnpm-lock.yaml
+.nuxt
+.nuxt-app
+.output
+.output-app
+dist
+public
+*.md

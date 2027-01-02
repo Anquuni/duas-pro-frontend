@@ -1,0 +1,262 @@
+.hero {
+  padding-block: clamp(20px, 4vw, 48px) clamp(36px, 5vw, 64px);
+  background: var(--glaze);
+  color: var(--on-glaze);
+}
+
+.hero :focus-visible {
+  outline-color: var(--on-glaze);
+}
+
+.hero__verse {
+  margin: 0;
+  font-size: clamp(2.5rem, 6.6vw, 5.6rem);
+  line-height: 1.65;
+  text-wrap: balance;
+}
+
+.hero__inner {
+  display: grid;
+  gap: 24px;
+}
+
+.hero__meaning p {
+  max-width: 24em;
+  margin: 0 0 6px;
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  line-height: 1.4;
+}
+
+.hero__meaning a {
+  color: inherit;
+  font-weight: 600;
+}
+
+.hero__search h1 {
+  margin-block-end: 16px;
+  font-size: clamp(1.35rem, 2.6vw, 1.8rem);
+}
+
+.hero .p-inputtext {
+  border-color: transparent;
+}
+
+@media (min-width: 860px) {
+  /* Like a bilingual book: German on one page, Arabic facing it */
+  .hero__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    grid-template-rows: auto 1fr;
+    gap: 40px 56px;
+  }
+
+  .hero__verse {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+
+  .hero__meaning {
+    padding-block-start: 28px;
+  }
+
+  .hero__search {
+    align-self: end;
+  }
+}
+
+/* Today */
+.today__head p {
+  margin: 4px 0 0;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-block: 18px;
+}
+
+.days button {
+  position: relative;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--tint);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.days button:hover {
+  box-shadow: inset 0 0 0 2px var(--glaze);
+}
+
+.days button[aria-pressed="true"] {
+  background: var(--glaze);
+  color: var(--on-glaze);
+}
+
+/* Today stays marked while another day is open */
+.days .is-today::after {
+  content: "";
+  position: absolute;
+  inset-block-end: 5px;
+  inset-inline: calc(50% - 8px);
+  height: 2px;
+  background: currentColor;
+}
+
+@media (min-width: 860px) {
+  .today {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    align-items: start;
+    gap: 72px;
+  }
+}
+
+.section > h2 {
+  margin-block-end: 20px;
+}
+
+.section__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 20px 0 0;
+  font-weight: 600;
+}
+
+/* Live reading */
+.live {
+  margin-block-start: clamp(56px, 8vw, 96px);
+  padding-block: clamp(44px, 6vw, 76px);
+  background: var(--garnet);
+  color: #fff;
+}
+
+.live :focus-visible {
+  outline-color: #fff;
+}
+
+.live__inner {
+  display: grid;
+  /* minmax(0): the code field must not widen the column on phones */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+
+.live p {
+  max-width: 34em;
+  margin: 12px 0;
+}
+
+.live a {
+  color: inherit;
+  font-weight: 600;
+}
+
+.live label {
+  display: block;
+  margin-block-end: 8px;
+  font-weight: 600;
+}
+
+.live .p-inputtext {
+  height: 60px;
+  border-color: transparent;
+  font-family: var(--display);
+  font-size: 1.5rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.live .p-button {
+  height: 60px;
+  border-color: #2cc4bd;
+  background: #2cc4bd;
+  color: #06262b;
+}
+
+.live .p-button:not(:disabled):hover {
+  border-color: #5fd5ce;
+  background: #5fd5ce;
+  color: #06262b;
+}
+
+@media (min-width: 860px) {
+  .live__inner {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 72px;
+  }
+}
+
+/* Sahifa and narrators */
+.browse {
+  display: grid;
+  gap: 48px;
+}
+
+.browse__sahifa {
+  padding: clamp(24px, 4vw, 44px);
+  border-radius: var(--radius);
+  background: var(--tint);
+}
+
+.browse__sahifa p {
+  max-width: 32em;
+  margin: 10px 0 22px;
+}
+
+.browse__sahifa .arabic {
+  margin: 0 0 12px;
+  color: var(--link);
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  line-height: 1.4;
+}
+
+.narrators {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 24px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.narrators a {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  border-block-end: 1px solid var(--line);
+  color: var(--text);
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.narrators a:hover {
+  color: var(--link);
+}
+
+@media (min-width: 860px) {
+  .browse {
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+    gap: 72px;
+  }
+}
+
+.app-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 48px;
+}
+
+.app-note p {
+  max-width: 34em;
+  margin: 8px 0 0;
+}

@@ -1,0 +1,106 @@
+{
+  "site": {
+    "tagline": "Duas und Ziyarat lesen, hören und verstehen",
+    "description": "Duas und Ziyarat der Ahl al-Bayt mit arabischem Text, Umschrift, deutscher Übersetzung und Audio. Allein lesen oder gemeinsam in der Live-Lesung.",
+    "claim": "Worte der Ahl al-Bayt, Vers für Vers."
+  },
+  "nav": {
+    "main": "Hauptmenü",
+    "home": "Start",
+    "duas": "Duas",
+    "ziyarat": "Ziyarat",
+    "books": "Bücher",
+    "sahifa": "Sahifa Sadschadiyya",
+    "live": "Live-Lesung",
+    "liveShort": "Live",
+    "saved": "Gespeichert",
+    "more": "Mehr",
+    "search": "Suchen",
+    "account": "Konto",
+    "close": "Schließen",
+    "skip": "Zum Inhalt springen"
+  },
+  "theme": {
+    "dark": "Dunkel",
+    "light": "Hell",
+    "toDark": "Zu dunkler Ansicht wechseln",
+    "toLight": "Zu heller Ansicht wechseln"
+  },
+  "language": {
+    "label": "Sprache",
+    "soon": "bald"
+  },
+  "footer": {
+    "discover": "Entdecken",
+    "legal": "Rechtliches",
+    "how": "So funktioniert's",
+    "about": "Über uns",
+    "contact": "Kontakt",
+    "imprint": "Impressum",
+    "privacy": "Datenschutz",
+    "studio": "Ein Projekt von Kawthar Studio"
+  },
+  "stores": {
+    "apple": "Laden im",
+    "google": "Jetzt bei",
+    "soon": "Bald"
+  },
+  "home": {
+    "title": "Duas und Ziyarat lesen, hören und verstehen",
+    "verse": "O Gott, ich bitte Dich bei Deiner Barmherzigkeit, die alles umfasst.",
+    "verseSource": "Dua Kumayl, Imam Ali (a.)",
+    "verseLink": "Dua Kumayl lesen",
+    "search": "Dua oder Ziyarat suchen",
+    "searchButton": "Suchen",
+    "today": "Passend zu heute",
+    "forDay": "Für {day}",
+    "days": "Wochentag wählen",
+    "popular": "Oft gelesen",
+    "allDuas": "Alle Duas",
+    "allZiyarat": "Alle Ziyarat",
+    "liveTitle": "Gemeinsam lesen, jeder auf seinem Handy",
+    "liveText": "Einer führt durch die Dua, alle anderen sehen denselben Vers in ihrer Sprache. Den Code bekommst du vor Ort oder vom Gastgeber.",
+    "liveCode": "Code der Lesung",
+    "liveJoin": "Beitreten",
+    "liveInvalid": "Gib den Code ein: bis zu 5 Buchstaben und Ziffern.",
+    "liveHow": "So funktioniert die Live-Lesung",
+    "sahifaTitle": "Die Sahifa Sadschadiyya",
+    "sahifaText": "Die Bittgebete von Imam Zayn al-Abidin: für die Eltern, bei Krankheit, in Sorge, am Morgen und am Abend.",
+    "sahifaLink": "Zur Sahifa",
+    "narrators": "Nach Überlieferer",
+    "appTitle": "duas.pro als App",
+    "appText": "Für iPhone und Android, mit gemerkten Duas auch ohne Internet. Die App ist in Arbeit.",
+    "loadError": "Die Duas konnten nicht geladen werden.",
+    "retry": "Erneut versuchen"
+  },
+  "dua": {
+    "minutes": "ca. {n} Min.",
+    "audio": "Mit Audio"
+  },
+  "narrator": {
+    "prophet-muhammad": "Prophet Muhammad",
+    "lady-fatimah": "Sayyida Fatima",
+    "imam-ali": "Imam Ali",
+    "imam-hasan": "Imam Hasan",
+    "imam-hussain": "Imam Husayn",
+    "imam-sajjad": "Imam Zayn al-Abidin",
+    "imam-baqir": "Imam al-Baqir",
+    "imam-sadiq": "Imam al-Sadiq",
+    "imam-kadhim": "Imam al-Kadhim",
+    "imam-ridha": "Imam al-Ridha",
+    "imam-jawad": "Imam al-Jawad",
+    "imam-hadi": "Imam al-Hadi",
+    "imam-askari": "Imam al-Askari",
+    "imam-mahdi": "Imam al-Mahdi"
+  },
+  "soon": {
+    "title": "Diese Seite wird noch gebaut",
+    "text": "Das neue duas.pro entsteht gerade Seite für Seite.",
+    "old": "Auf der bisherigen Seite öffnen"
+  },
+  "error": {
+    "notFound": "Diese Seite gibt es nicht",
+    "generic": "Etwas ist schiefgelaufen",
+    "home": "Zur Startseite"
+  }
+}

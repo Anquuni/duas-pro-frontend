@@ -8,6 +8,8 @@ Offene Aufgaben, Entscheidungen und Messwerte stehen in **`docs/BACKLOG.md`** (�
 
 Kommunikation und Doku auf Deutsch, Code und Commits auf Englisch.
 
+Das neue Frontend (Nuxt) entsteht in `web/`, siehe `web/README.md`. Alles Folgende beschreibt das alte SvelteKit-Frontend.
+
 ## Texte und Übersetzungen
 
 - **Oberflächentexte beim Entwickeln nur auf Deutsch:** Neue oder geänderte Texte kommen als Schlüssel in `src/lib/translations/de.ts` und per `$t("…")` in die Komponente, nicht fest in den Code. Die anderen Sprachdateien dabei nicht anfassen; bis zur Übersetzung erscheint dort Deutsch (Rückfall in `i18n.ts`).

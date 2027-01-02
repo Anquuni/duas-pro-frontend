@@ -1,0 +1,8 @@
+# Own workspace root: the old frontend one level up uses npm
+packages:
+  - .
+allowBuilds:
+  esbuild: true
+permissions:
+  vue-router:
+    skills: false

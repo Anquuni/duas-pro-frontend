@@ -50,6 +50,6 @@ export default [
     rules: { "no-useless-assignment": "off" },
   },
   {
-    ignores: [".svelte-kit/", "build/", "dist/", ".vercel/", "node_modules/", "static/"],
+    ignores: [".svelte-kit/", "build/", "dist/", ".vercel/", "node_modules/", "static/", "web/"],
   },
 ];
