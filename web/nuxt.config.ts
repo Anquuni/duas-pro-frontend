@@ -56,7 +56,7 @@ export default defineNuxtConfig({
   primevue: {
     importTheme: { from: "~/theme.ts" },
     // Whitelist: add a component here before using it
-    components: { include: ["Button", "InputText", "Drawer", "Menu"] },
+    components: { include: ["Button", "InputText", "Drawer", "Menu", "Select", "SelectButton", "ToggleSwitch"] },
   },
 
   i18n: {

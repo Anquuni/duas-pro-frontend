@@ -1,13 +1,5 @@
 <script setup lang="ts">
-/** Languages of the old site. One that is not in nuxt.config (i18n.locales) yet is shown as "bald". */
-const LANGUAGES = [
-  { code: "de", name: "Deutsch" },
-  { code: "en", name: "English" },
-  { code: "ar", name: "العربية" },
-  { code: "fa", name: "فارسی" },
-  { code: "tr", name: "Türkçe" },
-  { code: "ur", name: "اردو" },
-];
+/** Languages without an interface yet are shown as "bald". */
 const { locale, locales, t } = useI18n();
 const switchLocalePath = useSwitchLocalePath();
 const menu = useTemplateRef<{ toggle: (e: Event) => void }>("menu");

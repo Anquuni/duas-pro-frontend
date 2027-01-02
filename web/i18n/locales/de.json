@@ -10,7 +10,6 @@
     "duas": "Duas",
     "ziyarat": "Ziyarat",
     "books": "Bücher",
-    "sahifa": "Sahifa Sadschadiyya",
     "live": "Live-Lesung",
     "liveShort": "Live",
     "saved": "Gespeichert",
@@ -19,12 +18,6 @@
     "account": "Konto",
     "close": "Schließen",
     "skip": "Zum Inhalt springen"
-  },
-  "theme": {
-    "dark": "Dunkel",
-    "light": "Hell",
-    "toDark": "Zu dunkler Ansicht wechseln",
-    "toLight": "Zu heller Ansicht wechseln"
   },
   "language": {
     "label": "Sprache",
@@ -58,23 +51,21 @@
     "popular": "Oft gelesen",
     "allDuas": "Alle Duas",
     "allZiyarat": "Alle Ziyarat",
-    "liveTitle": "Gemeinsam lesen, jeder auf seinem Handy",
-    "liveText": "Einer führt durch die Dua, alle anderen sehen denselben Vers in ihrer Sprache. Den Code bekommst du vor Ort oder vom Gastgeber.",
+    "liveTitle": "Gemeinsam lesen",
+    "liveText": "Ein Vers, alle Handys, jeder in seiner Sprache.",
     "liveCode": "Code der Lesung",
     "liveJoin": "Beitreten",
     "liveInvalid": "Gib den Code ein: bis zu 5 Buchstaben und Ziffern.",
-    "liveHow": "So funktioniert die Live-Lesung",
-    "sahifaTitle": "Die Sahifa Sadschadiyya",
-    "sahifaText": "Die Bittgebete von Imam Zayn al-Abidin: für die Eltern, bei Krankheit, in Sorge, am Morgen und am Abend.",
-    "sahifaLink": "Zur Sahifa",
-    "narrators": "Nach Überlieferer",
+    "liveHow": "So funktioniert's",
+    "narrators": "Überliefert von",
     "appTitle": "duas.pro als App",
-    "appText": "Für iPhone und Android, mit gemerkten Duas auch ohne Internet. Die App ist in Arbeit.",
+    "appText": "Bald für iPhone und Android.",
     "loadError": "Die Duas konnten nicht geladen werden.",
-    "retry": "Erneut versuchen"
+    "retry": "Erneut versuchen",
+    "books": "Bücher"
   },
   "dua": {
-    "minutes": "ca. {n} Min.",
+    "minutes": "{n} Min.",
     "audio": "Mit Audio"
   },
   "narrator": {
@@ -102,5 +93,24 @@
     "notFound": "Diese Seite gibt es nicht",
     "generic": "Etwas ist schiefgelaufen",
     "home": "Zur Startseite"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "reading": "Lesen",
+    "arabic": "Arabisch",
+    "translit": "Umschrift",
+    "translation": "Übersetzung",
+    "showTranslit": "Umschrift anzeigen",
+    "second": "Zweite Übersetzung",
+    "none": "Keine",
+    "display": "Darstellung",
+    "theme": "Ansicht",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "sample": "die alles umfasst"
+  },
+  "book": {
+    "sahifa": "Sahifa Sadschadiyya",
+    "sahifaBy": "Imam Zayn al-Abidin"
   }
 }

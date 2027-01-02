@@ -4,7 +4,7 @@ Entschieden am 02.01.2027, kommt zuerst. Das alte Frontend bleibt live, bis das 
 
 ## Schritte
 
-- [ ] Gestaltung von Startseite, Menü und Footer in `web/` durch den User freigeben (gebaut am 02.01.2027, Hinweise in `web/README.md`), erst danach weitere Seiten
+- [ ] Gestaltung von Startseite, Menü und Footer in `web/` durch den User freigeben (Richtung, Vers und Liste ohne Bilder am 02.01.2027 bestätigt; offen: überarbeitete Fassung mit Symbolen, Kachelband und Einstellungen), erst danach weitere Seiten
 - [ ] Infoseiten, Impressum, Datenschutz
 - [ ] Liste mit Suche und Filter, Ziyarat, Sahifa, Sammlungen
 - [ ] Dua-Seite: drei Ansichten, Audio mit Vers-Sprung, Schriftgrößen, zweite Übersetzung, Teilen, Fehler melden

@@ -2,7 +2,7 @@
 export const DISCOVER_LINKS = [
   { to: "/duas", label: "nav.duas" },
   { to: "/ziyarat", label: "nav.ziyarat" },
-  { to: "/sahifa-sajjadia", label: "nav.sahifa" },
+  { to: "/collections", label: "nav.books" },
   { to: "/live", label: "nav.live" },
 ];
 export const ABOUT_LINKS = [

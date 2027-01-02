@@ -13,5 +13,7 @@ pnpm build:app         # statische Fassung für die App (.output-app/public)
 - **Daten** kommen direkt von der Supabase-API (`app/composables/useDuas.ts`), nie über Server-Routen: Die App hat keinen Server.
 - **Texte** nur in `i18n/locales/de.json`, per `t("…")`. Ein Test meldet fehlende Schlüssel.
 - **Gestaltung „Türkisglasur“**: schwarze Schrift auf Türkis, Granatrot nur für die Live-Lesung. Farben in `app/assets/css/base.css` (Seite) und `app/theme.ts` (PrimeVue). Arabisch in Uthman, Überschriften Readex Pro, Text Source Sans 3.
+- **Symbole** je Textart in `app/components/TypeIcon.vue`, das Kachelband in `TileFrieze.vue`. Möglichst wenig Text, lieber Symbol oder Bewegung.
+- **Einstellungen** in `useSettings` nutzen denselben `localStorage`-Eintrag wie das alte Frontend.
 - **PrimeVue-Komponenten** vor der Nutzung in `nuxt.config.ts` unter `components.include` eintragen.
 - `app/pages/[...path].vue` ist der Platzhalter für noch fehlende Seiten; vor dem Umschalten löschen.

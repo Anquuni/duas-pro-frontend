@@ -170,20 +170,58 @@
   }
 }
 
-/* "Mehr" */
-.p-drawer.more-sheet {
-  height: auto;
-  max-height: 85vh;
+/* Star and cross tiles */
+.frieze {
+  display: block;
+  width: 100%;
+  height: 64px;
+  background: var(--tile-cross);
+}
+
+.frieze__cross {
+  fill: var(--tile-cross);
+}
+
+.frieze__light {
+  fill: var(--tile-light);
+}
+
+.frieze__glaze {
+  fill: var(--tile-glaze);
+}
+
+.frieze__garnet {
+  fill: var(--garnet);
+}
+
+.frieze__heart {
+  fill: var(--tile-cross);
+  opacity: 0.85;
+}
+
+/* Sheets: "Mehr" and settings */
+.p-drawer.sheet {
   border: 0;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.p-drawer-bottom .p-drawer.sheet {
+  height: auto;
+  max-height: 88vh;
   padding-block-end: env(safe-area-inset-bottom);
   border-start-start-radius: 18px;
   border-start-end-radius: 18px;
 }
 
+.p-drawer-right .p-drawer.settings {
+  width: 400px;
+}
+
 .more-sheet ul {
   margin: 0;
   padding: 8px 0;
-  border-block-end: 1px solid var(--line);
+  border-block-start: 1px solid var(--line);
   list-style: none;
 }
 
@@ -205,11 +243,56 @@
   transform: scaleX(-1);
 }
 
-.more-sheet__end {
+.more-sheet__settings {
   display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  margin-block-end: 14px;
+  padding-inline: 16px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--tint);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.settings__sample {
+  display: grid;
+  gap: 4px;
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  background: var(--glaze);
+  color: var(--on-glaze);
+  overflow: hidden;
+}
+
+.settings__sample p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.settings h3 {
+  margin-block: 26px 8px;
+  font-size: 1.05rem;
+}
+
+.settings__size,
+.settings__row {
+  display: flex;
+  align-items: center;
   justify-content: space-between;
-  margin-inline: -10px;
-  padding-block-start: 10px;
+  gap: 16px;
+  min-height: 52px;
+}
+
+.settings__size input {
+  width: 55%;
+  height: 32px;
+  accent-color: var(--link);
 }
 
 /* Footer */

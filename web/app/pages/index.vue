@@ -15,7 +15,7 @@ useSeoMeta({
 
 const { data, error, refresh } = await useAsyncData("home", async () => {
   const [popular, scheduled] = await Promise.all([
-    list({ order: "page_views.desc,slug", limit: 8 }),
+    list({ order: "page_views.desc,slug", limit: 6 }),
     // The column is plain json, so the API cannot filter by weekday. The Sahifa has no days at all.
     list({ book: "is.null" }),
   ]);
@@ -70,6 +70,17 @@ const hijri = computed(() => {
   return d ? `${d.hijriDay}. ${HIJRI_MONTHS[d.hijriMonth - 1]} ${d.hijriYear}` : "";
 });
 
+// Lights up word by word, like a verse read along with the audio
+const VERSE = "اللَّهُمَّ إِنِّي أَسْأَلُكَ بِرَحْمَتِكَ الَّتِي وَسِعَتْ كُلَّ شَيْءٍ".split(" ");
+
+// A'mal get a tile here (icon "amal") and a place in the menu once there are texts
+const tiles = [
+  { to: "/duas", label: "nav.duas", icon: "dua" },
+  { to: "/ziyarat", label: "nav.ziyarat", icon: "ziyarat" },
+  { to: "/collections", label: "nav.books", icon: "book" },
+  { to: "/live", label: "nav.live", icon: "live" },
+];
+
 const query = ref("");
 // Same parameter as on the old site
 const search = () =>
@@ -100,7 +111,12 @@ const narrators = [
   <div>
     <section class="hero">
       <div class="wrap hero__inner">
-        <p class="hero__verse arabic" lang="ar" dir="rtl">اللَّهُمَّ إِنِّي أَسْأَلُكَ بِرَحْمَتِكَ الَّتِي وَسِعَتْ كُلَّ شَيْءٍ</p>
+        <p class="hero__verse arabic" lang="ar" dir="rtl">
+          <template v-for="(word, i) in VERSE" :key="i"
+            ><span :style="{ '--i': i }">{{ word }}</span
+            >{{ " " }}</template
+          >
+        </p>
         <div class="hero__meaning">
           <p>{{ t("home.verse") }}</p>
           <NuxtLinkLocale to="/duas/dua-kumayl" :aria-label="t('home.verseLink')">
@@ -122,6 +138,14 @@ const narrators = [
         </div>
       </div>
     </section>
+    <TileFrieze />
+
+    <nav class="wrap tiles" :aria-label="t('footer.discover')">
+      <NuxtLinkLocale v-for="tile in tiles" :key="tile.to" :to="tile.to" :class="`tile tile--${tile.icon}`">
+        <TypeIcon :name="tile.icon" />
+        <b>{{ t(tile.label) }}</b>
+      </NuxtLinkLocale>
+    </nav>
 
     <div v-if="error" class="wrap notice">
       <p>{{ t("home.loadError") }}</p>
@@ -171,6 +195,7 @@ const narrators = [
           <p>{{ t("home.liveText") }}</p>
           <NuxtLinkLocale to="/how-it-works">{{ t("home.liveHow") }}</NuxtLinkLocale>
         </div>
+        <LiveScene />
         <form novalidate @submit.prevent="join">
           <label for="live-code">{{ t("home.liveCode") }}</label>
           <div class="field">
@@ -193,11 +218,20 @@ const narrators = [
     </section>
 
     <section class="wrap section browse">
-      <div class="browse__sahifa">
-        <p class="arabic" lang="ar" dir="rtl">الصحيفة السجادية</p>
-        <h2>{{ t("home.sahifaTitle") }}</h2>
-        <p>{{ t("home.sahifaText") }}</p>
-        <Button :as="'a'" :href="localePath('/sahifa-sajjadia')" :label="t('home.sahifaLink')" />
+      <div>
+        <h2>{{ t("home.books") }}</h2>
+        <ul class="shelf">
+          <li v-for="(book, i) in BOOKS" :key="book.to">
+            <NuxtLinkLocale :to="book.to" class="book" :class="`book--${i % 3}`">
+              <span class="book__cover">
+                <LogoMark />
+                <span class="arabic" lang="ar" dir="rtl">{{ book.arabic }}</span>
+              </span>
+              <b>{{ t(book.label) }}</b>
+              <span class="muted">{{ t(book.by) }}</span>
+            </NuxtLinkLocale>
+          </li>
+        </ul>
       </div>
       <div>
         <h2>{{ t("home.narrators") }}</h2>

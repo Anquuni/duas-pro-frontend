@@ -25,6 +25,9 @@
   --line: #d3e2e2;
   --link: #0a6a6a;
   --garnet: #740240;
+  --tile-cross: #0a6a6a;
+  --tile-light: #a9ebe5;
+  --tile-glaze: #12a9a5;
   --deep: #06262b;
   --radius: 10px;
   --display: "Readex Pro Variable", system-ui, sans-serif;
@@ -42,7 +45,10 @@
   --muted: #9db4b6;
   --line: #213b40;
   --link: #5fd5ce;
-  --garnet: #5c0a37;
+  --garnet: #7d1a4e;
+  --tile-cross: #062f33;
+  --tile-light: #2a9692;
+  --tile-glaze: #0f6c6c;
   --deep: #041013;
   color-scheme: dark;
 }
@@ -162,5 +168,7 @@ main:focus {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
   }
 }

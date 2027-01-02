@@ -5,8 +5,7 @@
 .dua-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+  gap: 14px;
   min-height: 84px;
   padding-block: 12px;
   border-block-end: 1px solid var(--line);
@@ -14,14 +13,55 @@
   text-decoration: none;
 }
 
-.dua-row:hover b {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.2em;
+/* The star of the logo, one colour per kind of text */
+.dua-row__badge {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  color: var(--on-badge);
+  --badge: var(--glaze);
+  --on-badge: var(--on-glaze);
+}
+
+.dua-row--ziyarat .dua-row__badge {
+  --badge: #0a6a6a;
+  --on-badge: #fff;
+}
+
+.dua-row__badge::before,
+.dua-row__badge::after {
+  content: "";
+  position: absolute;
+  inset: 7.6px;
+  border-radius: 3px;
+  background: var(--badge);
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.dua-row__badge::after {
+  transform: rotate(45deg);
+}
+
+.dua-row:hover .dua-row__badge::before {
+  transform: rotate(45deg);
+}
+
+.dua-row:hover .dua-row__badge::after {
+  transform: rotate(90deg);
+}
+
+.dua-row__badge .type-icon {
+  z-index: 1;
+  width: 27px;
+  height: 27px;
 }
 
 .dua-row__text {
   display: grid;
+  flex: 1;
   min-width: 0;
 }
 
@@ -33,28 +73,33 @@
 }
 
 .dua-row__meaning {
+  color: var(--muted);
   line-height: 1.35;
+}
+
+.dua-row__end {
+  display: grid;
+  flex: none;
+  justify-items: end;
+  max-width: 36%;
+}
+
+.dua-row__arabic {
+  color: var(--link);
+  font-size: clamp(1.45rem, 3vw, 1.85rem);
+  line-height: 1.4;
 }
 
 .dua-row__meta {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0 14px;
-  margin-block-start: 3px;
+  align-items: center;
+  gap: 8px;
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: 0.88rem;
 }
 
 .dua-row__meta .pi {
-  font-size: 0.85rem;
-}
-
-.dua-row__arabic {
-  flex: none;
-  max-width: 45%;
-  color: var(--link);
-  font-size: clamp(1.5rem, 3vw, 1.9rem);
-  line-height: 1.5;
+  font-size: 0.9rem;
 }
 
 @media (min-width: 860px) {

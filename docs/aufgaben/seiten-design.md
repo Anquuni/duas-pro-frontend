@@ -24,6 +24,12 @@ Im alten Header auskommentiert: Startseite (`/`), Mafatihul-Jinan (`/mafatih-ul-
 
 - [ ] Mafatih und Sammlungen aufnehmen, sobald Inhalte da sind. Shop weglassen
 
+- **Einstellungen** (Schriftgrößen, Umschrift, zweite Übersetzung, hell/dunkel, Sprache) in einem Blatt: am Desktop über das Regler-Symbol oben, am Handy unter „Mehr“
+- [ ] Auf der Dua-Seite dasselbe Blatt direkt öffnen, dazu Vollbild in der Präsentation und `lang2` in der Adresse
+- **Weitere Bücher:** Der Menüpunkt heißt „Bücher“ und führt zur Übersicht (`/collections`). Ein neues Buch ist ein Eintrag in `web/app/utils/books.ts`
+- [ ] Große Bücher wie Mafatih brauchen eine eigene Buchseite mit Kapiteln und Suche im Buch. Eine Dua darf in mehreren Büchern stehen, ohne doppelt angelegt zu sein
+- [ ] **A'mal** (Taten) als eigene Kategorie neben Duas und Ziyarat, sobald Inhalte da sind. Vorschlag: eigener Seitenaufbau als Schritte zum Abhaken, mit Zähler und Links zu den Duas. Symbol ist fertig (`TypeIcon`, `amal`)
+
 ## Footer
 
 Kurzer Leitsatz, Social Media als Icon-Reihe (Instagram, TikTok, YouTube, Facebook, X), Store-Badges. Spalten: **Entdecken** (Duas, Ziyarat, Sahifa, Live-Lesung), **duas.pro** (So funktioniert's, Über uns, Kontakt), **Rechtliches** (Impressum, Datenschutz). Darunter Sprachwahl, großer Schriftzug und „Ein Projekt von Kawthar Studio“. In der App kein Footer, die Links stehen unter „Mehr“.

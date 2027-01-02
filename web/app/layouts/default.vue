@@ -3,6 +3,7 @@ const { t } = useI18n();
 const isApp = useRuntimeConfig().public.app;
 const route = useRoute();
 const moreOpen = ref(false);
+const { open: settingsOpen } = useSettings();
 watch(
   () => route.fullPath,
   () => (moreOpen.value = false),
@@ -11,8 +12,7 @@ watch(
 const nav = [
   { to: "/duas", label: "nav.duas" },
   { to: "/ziyarat", label: "nav.ziyarat" },
-  // Only one book so far; becomes a menu once Mafatih is there
-  { to: "/sahifa-sajjadia", label: "nav.sahifa" },
+  { to: "/collections", label: "nav.books" },
   { to: "/live", label: "nav.live" },
 ];
 // Bottom bar on phones; the fifth entry "Mehr" opens MoreSheet
@@ -42,7 +42,16 @@ const tabs = [
           <NuxtLinkLocale to="/duas" class="icon-btn" :aria-label="t('nav.search')" :title="t('nav.search')">
             <i class="pi pi-search" aria-hidden="true" />
           </NuxtLinkLocale>
-          <ThemeToggle class="hide-mobile" />
+          <button
+            type="button"
+            class="icon-btn hide-mobile"
+            aria-haspopup="dialog"
+            :aria-label="t('settings.title')"
+            :title="t('settings.title')"
+            @click="settingsOpen = true"
+          >
+            <i class="pi pi-sliders-h" aria-hidden="true" />
+          </button>
           <NuxtLinkLocale to="/saved" class="icon-btn hide-mobile" :aria-label="t('nav.saved')" :title="t('nav.saved')">
             <i class="pi pi-bookmark" aria-hidden="true" />
           </NuxtLinkLocale>
@@ -77,5 +86,6 @@ const tabs = [
       </button>
     </nav>
     <MoreSheet v-model:visible="moreOpen" />
+    <SettingsPanel />
   </div>
 </template>

@@ -4,6 +4,7 @@
 - [ ] Schaban und Ramadan: fehlende Duas finden
 - [ ] Mafatih al-Jinan vollständig: zuerst eine Liste der Lücken
 - [ ] **Tags vergeben:** Alle 135 Duas haben keine. Vorschlag: Anlass (Ramadan, Donnerstagabend, Morgen …) und Thema (Vergebung, Schutz, Dankbarkeit …). Davon hängen Filter, Sammlungen und Startseite ab
+- [ ] Vokalzeichen bei „شيء“ sitzen falsch (`شَيٍْء` statt `شَيْءٍ`): Dschauschan Kabir 46 Zeilen, `dua-tawba` 1, `20-makaerumul-akhlaq-noble-traits` 1. In Dua Kumayl am 02.01.2027 korrigiert
 - [ ] Übersetzungen durchgehen und korrigieren, danach weitere Sprachen
 - [ ] Menüstruktur aus `duas.pro-notes.md` mit Tags und Sammlungen abgleichen
 - [ ] Ramadan-Tage: einzelne Links behalten, Tagesauswahl ergänzen
