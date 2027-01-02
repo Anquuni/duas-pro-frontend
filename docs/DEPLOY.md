@@ -2,12 +2,11 @@
 
 Das neue Frontend läuft als Docker-Container auf einem eigenen kleinen Server bei Hetzner (Projekt „duas.pro“), davor Caddy für HTTPS. Der Server speichert nichts Wichtiges und lässt sich jederzeit neu aufsetzen. Ein Push auf `main` prüft, baut das Image und spielt es ein (`.github/workflows/web.yml`). Die alte Seite läuft bis zum Umschalten weiter bei Vercel.
 
-## 1. Server anlegen (User)
+## 1. Server
 
-1. Hetzner Cloud, Projekt „duas.pro“. **Firewall** anlegen: eingehend TCP 22, 80, 443 und UDP 443.
-2. **Server** anlegen: Standort Nürnberg oder Falkenstein, **Ubuntu 24.04**, kleinster Shared-Server mit **x86**, IPv4 und IPv6 an, Firewall zuweisen, keine Backups.
-3. Unter **Cloud config** den ganzen Inhalt von `deploy/cloud-init.yml` einfügen, unverändert.
-4. Die IPv4-Adresse weitergeben.
+Angelegt am 02.01.2027 über die Hetzner-API: `duaspro-1` (cx23, Nürnberg, Ubuntu 24.04), IPv4 `2.28.70.61`, IPv6 `2a01:4f8:1c1c:b4e7::1`, Firewall `duaspro-web` (TCP 22, 80, 443, UDP 443). Der API-Token liegt als `HCLOUD_TOKEN` in `duas-pro/.env` (außerhalb der Repos).
+
+Neu aufsetzen: gleicher Servertyp, `deploy/cloud-init.yml` unverändert als Cloud config, danach Schritt 2.
 
 ## 2. Einrichten
 

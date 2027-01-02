@@ -18,7 +18,7 @@ Laufend: [seo.md](aufgaben/seo.md), [technik.md](aufgaben/technik.md)
 
 ## Nur der User
 
-- [ ] Hetzner: Server im Projekt „duas.pro“ anlegen, [DEPLOY.md](DEPLOY.md) Schritt 1
+- [ ] DNS bei Strato umstellen, [DEPLOY.md](DEPLOY.md) Schritt 3. Der Server läuft, die neue Seite ist unter http://2.28.70.61/de zu sehen
 - [ ] Ganz zum Schluss, wenn das Backlog abgearbeitet ist (entschieden 02.01.2027): Zugangsdaten aus `duas.pro-notes.md` in den Passwortmanager, Passwort ändern
 - [ ] Anfragen aus dem Kontaktformular beantworten (Google Form, im Footer verlinkt)
 - [ ] Supabase-Logs: Abfrage aus [technik.md](aufgaben/technik.md#api-schützen) ausführen und Ergebnis an Claude geben (wer nutzt die API?)
