@@ -14,6 +14,31 @@ Gebaut (02.01.2027) unter `/de/admin`: Übersicht mit Lücken, Bearbeiten (Texte
 
 Läuft seit dem 02.01.2027 per Trigger in der Datenbank, unabhängig davon, woher eine Änderung kommt. Erfasst alle Inhalte und die Bearbeitungsrechte. Bewusst nicht: Zähler, Live-Räume und der Inhalt von Fehlermeldungen (persönliche Daten der Besucher).
 
+## API schützen
+
+Beschlossen am 02.01.2027, zusammen mit dem Umzug auf Hetzner. Ziel: Nutzung sehen, begrenzen und sperren können. Kopieren ganz verhindern geht nicht, die Texte stehen öffentlich auf der Website.
+
+- [ ] Website und App lesen Duas über `duas.pro/api` (Nuxt-Server, mit Zwischenspeicher und Anfragelimit pro IP). Derzeit liest `web/` direkt aus der Datenbank
+- [ ] Andere Anbieter: eigener Schlüssel je Anbieter mit eigenem Limit, einzeln sperrbar, nur für deren Server
+- [ ] Bestehende Nutzer finden (siehe unten) und vor dem Sperren informieren
+- [ ] README von `shia-duas-api` und Postman-Seite anpassen: Dort steht, dass jeder die API frei nutzen darf
+- [ ] Erst danach das direkte Lesen der Dua-Tabellen für `anon` sperren und die alten Edge Functions abschalten. Login und Live-Lesung bleiben direkt an Supabase
+- [ ] `count_dua_view` bremsen, der Zähler hat kein Limit
+
+**Wer nutzt die API?** Die Zähler sagen es nicht: `api_calls` stand am 02.01.2027 bei rund 283.000, enthält aber auch die eigene Website, Suchmaschinen und Tests. Herkunft steht nur in den Supabase-Logs (Dashboard → Logs, nur wenige Tage zurück). Abfrage, noch nicht ausprobiert:
+
+```sql
+select h.referer, h.user_agent, h.x_client_info, count(*) as n
+from edge_logs
+cross join unnest(metadata) as m
+cross join unnest(m.request) as r
+cross join unnest(r.headers) as h
+where r.path like '/functions/v1/%' or r.path like '/rest/v1/%'
+group by 1, 2, 3
+order by n desc
+limit 100
+```
+
 ## Datenbank
 
 - [ ] **Blog entfernen** (`posts` und `post_translations` sind leer). Reihenfolge: Frontend (Seiten, Footer, Sprachwechsel), dann die Funktionen `posts` und `routes`, zuletzt die Tabellen. Andersherum fällt die Sitemap aus

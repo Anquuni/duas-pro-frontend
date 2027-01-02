@@ -9,6 +9,7 @@ Gestaltung am 02.01.2027 freigegeben. Gebaut (02.01.2027): alle Seiten, auf Deut
 - [ ] User: Seiten ansehen und im Admin (Konto admin@kawtharstudio.com) einmal einen Text ändern. Live-Lesung mit echtem Konto klappt (02.01.2027)
 - [ ] Andere Sprachen mit `/translate`. Bis dahin leiten `/en/…`, `/ar/…` usw. auf Deutsch um (`web/server/middleware/language.ts`). Neue Sprache auch dort und in `web/server/routes/sitemap.xml.ts` eintragen
 - [ ] Server bei Hetzner, dann umschalten
+- [ ] API schützen: Duas über den eigenen Server, Schlüssel für andere Anbieter → [technik.md](technik.md#api-schützen)
 
 ## Darf beim Umschalten nicht kaputtgehen
 
