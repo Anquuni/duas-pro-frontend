@@ -117,7 +117,7 @@ const changes = computed(() => {
     repetitions_number,
   });
   const lines = d.lines.map(structure).filter((l, i) => !same(l, structure(o.lines[i]!)));
-  const meta = d.narrator === o.narrator ? null : { narrator: d.narrator, tags: o.tags };
+  const meta = d.narrator === o.narrator && same(d.tags, o.tags) ? null : { narrator: d.narrator, tags: d.tags };
   return { texts, infos, lines, meta, count: texts.length + infos.length + lines.length + (meta ? 1 : 0) };
 });
 const count = computed(() => changes.value?.count ?? 0);
@@ -160,7 +160,8 @@ async function structure(name: string, args: Record<string, unknown>) {
   busy.value = true;
   try {
     await rpc(name, args);
-    await refresh();
+    // Start times move along with the verses
+    await Promise.all([refresh(), refreshRecording()]);
   } catch (e) {
     show(explain(e));
   }
@@ -179,6 +180,37 @@ const narrators = computed(() => [
     name: te(`narrator.${value}`) ? t(`narrator.${value}`) : value,
   })),
 ]);
+
+/** Tags of all texts, as suggestions */
+const { data: knownTags } = useAdminData(async () => {
+  const rows = await get<{ tags: string[] | null }[]>("duas", { select: "tags" });
+  return [...new Set(rows.flatMap((row) => row.tags ?? []))].sort();
+});
+const newTag = ref("");
+function addTag() {
+  const tag = toTag(newTag.value);
+  newTag.value = "";
+  if (tag && draft.value && !draft.value.tags.includes(tag)) draft.value.tags.push(tag);
+}
+
+/** Listening to single verses in the first recording */
+const { detail, startTimes } = useDuas();
+const clip = useVerseClip();
+const { data: recording, refresh: refreshRecording } = useAdminData(async () => {
+  const first = (await detail(slug))?.recitations[0];
+  return first ? { ...first, times: await startTimes(first.uuid) } : null;
+});
+function listen(i: number) {
+  const r = recording.value;
+  const d = draft.value;
+  if (!r || !d) return;
+  const id = d.lines[i]!.id;
+  if (clip.current.value === id) return clip.stop();
+  const times = d.lines.map((l) => (l.id in r.times ? r.times[l.id]! * 1000 : null));
+  const end = endOf(times, i);
+  void clip.play(id, r.url, r.times[id]!, end === null ? r.end : end / 1000);
+}
+watch(clip.failed, (failed) => failed && show(t("admin.audioFailed")));
 
 const title = computed(() => draft.value?.infos.translit?.title || draft.value?.infos.de?.title || slug);
 useHead({ title });
@@ -207,6 +239,9 @@ onBeforeRouteLeave(() => !count.value || confirm(t("admin.leave")));
           </button>
         </div>
         <NuxtLinkLocale :to="`/duas/${slug}`" target="_blank" class="link">{{ t("admin.view") }}</NuxtLinkLocale>
+        <NuxtLinkLocale v-if="isFullEditor && recording" :to="`/admin/times/${slug}`" class="link">{{
+          t("admin.times")
+        }}</NuxtLinkLocale>
       </div>
 
       <div class="form editor__info" :dir="rtl ? 'rtl' : 'ltr'">
@@ -238,10 +273,49 @@ onBeforeRouteLeave(() => !count.value || confirm(t("admin.leave")));
         <Select v-model="draft.narrator" :options="narrators" option-value="value" option-label="name" />
       </label>
 
+      <div v-if="isFullEditor" class="editor__tags">
+        <b id="tags-label">{{ t("admin.tags") }}</b>
+        <div class="chips" role="group" aria-labelledby="tags-label">
+          <button
+            v-for="tag in draft.tags"
+            :key="tag"
+            type="button"
+            class="chip"
+            :aria-label="t('admin.removeTag', { tag })"
+            @click="draft.tags = draft.tags.filter((x) => x !== tag)"
+          >
+            {{ tag }} <i class="pi pi-times" aria-hidden="true" />
+          </button>
+        </div>
+        <form class="field" @submit.prevent="addTag">
+          <InputText
+            v-model="newTag"
+            list="known-tags"
+            maxlength="40"
+            autocapitalize="none"
+            :placeholder="t('admin.addTag')"
+            :aria-label="t('admin.addTag')"
+          />
+          <Button type="submit" severity="secondary" icon="pi pi-plus" :aria-label="t('admin.addTag')" />
+          <datalist id="known-tags">
+            <option v-for="tag in knownTags" :key="tag" :value="tag" />
+          </datalist>
+        </form>
+      </div>
+
       <ol class="editor">
         <li v-for="(l, i) in draft.lines" :id="`line-${i + 1}`" :key="l.id">
           <div class="editor__head">
             <b>{{ i + 1 }}</b>
+            <button
+              v-if="recording && l.id in recording.times"
+              type="button"
+              class="icon-btn"
+              :aria-label="t(clip.current.value === l.id ? 'admin.stopVerse' : 'admin.playVerse', { n: i + 1 })"
+              @click="listen(i)"
+            >
+              <i class="pi" :class="clip.current.value === l.id ? 'pi-stop' : 'pi-play'" aria-hidden="true" />
+            </button>
             <template v-if="isFullEditor">
               <button
                 type="button"

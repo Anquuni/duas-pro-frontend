@@ -4,11 +4,11 @@
 
 Entschieden am 02.01.2027: **Bearbeitet wird nur im Admin**, nicht mehr in der Dua selbst. So lassen sich andere zum Korrigieren einladen und ganze Duas in einem Zug bearbeiten. In der Dua sehen Berechtigte nur einen Link „Bearbeiten“, der genau diese Zeile im Admin öffnet.
 
-Gebaut (02.01.2027) unter `/de/admin`: Übersicht mit Lücken, Bearbeiten (Texte, Titel, Beschreibung, Überlieferer, Verse einfügen, verschieben, löschen), Meldungen, Verlauf mit Wiederherstellen, Bearbeiter. Die Rechte prüft die Datenbank in jeder Funktion selbst. Eingeladen wird mit einem geheimen Link statt per E-Mail-Adresse, weil neue Konten ohne Bestätigung gelten.
+Gebaut (02.01.2027) unter `/de/admin`: Übersicht mit Lücken, Bearbeiten (Texte, Titel, Beschreibung, Überlieferer, Verse einfügen, verschieben, löschen), Meldungen, Verlauf mit Wiederherstellen, Bearbeiter. Die Rechte prüft die Datenbank in jeder Funktion selbst. Dazu Startzeiten je Aufnahme (`/de/admin/times/…`: Aufnahme läuft, ein Tipp pro Vers), jeden Vers einzeln anhören und Tags. Tags sind Schlüssel ohne Umlaute und Leerzeichen, für alle Sprachen gleich. Eingeladen wird mit einem geheimen Link statt per E-Mail-Adresse, weil neue Konten ohne Bestätigung gelten.
 
 - [ ] Verse teilen
-- [ ] Startzeiten setzen, Aufnahme je Vers anhören
-- [ ] Tags und Sammlungen bearbeiten
+- [ ] Sammlungen bearbeiten
+- [ ] Eine Startzeit in der Produktion ist falsch gereiht (Vers beginnt vor einem früheren). Die Seite „Startzeiten“ der Dua zeigt sie rot
 
 ### Änderungsverlauf (`audit_log`)
 
