@@ -1,0 +1,47 @@
+# Seiten und Design
+
+Neue Texte nur auf Deutsch, Übersetzung später mit `/translate`.
+
+## Dringend
+
+- [ ] **Datenschutz:** `/privacy-policy` ist im Footer verlinkt, liefert aber 404
+- [ ] **Impressum** fehlt (Angaben: `../../../../brain/GEWERBE.md`)
+- [ ] **Google Analytics** lädt ohne Einwilligung. Vorschlag: entfernen wie bei GoMosque, sonst braucht es ein Cookie-Banner
+
+## Neue Seiten
+
+- [ ] Startseite statt Weiterleitung auf `/duas`: Suche, passend zu heute (Wochentag, Hidschri-Monat), beliebte Duas, Live-Lesung beitreten, Themen, App. In der App eine schlankere Fassung ohne Werbetext
+- [ ] So funktioniert's (inkl. Live-Lesung; `/how-to-live-reading` ist verlinkt, liefert aber 404)
+- [ ] Über uns, Kontakt (eigenes Formular statt Google Form)
+- [ ] Gespeichert: eigene Seite. Erklären, dass Text, Bild und Audio offline verfügbar sind, je Dua den Zustand zeigen (wird geladen, offline bereit, fehlgeschlagen) und den belegten Speicher
+- [ ] Login als eigene Seite: E-Mail-Code, Apple, Google. In der iOS-App verlangt Apple neben Google eine gleichwertige datensparsame Anmeldung, „Mit Apple anmelden“ erfüllt das. Dazu Konto löschen (Pflicht im App Store)
+
+## Menü
+
+Mobil eine Leiste unten wie bei GoMosque: **Start · Duas · Live · Gespeichert · Mehr**. Am Desktop oben: Duas, Ziyarat, Bücher, Live-Lesung, dazu Suche und Konto.
+
+Im alten Header auskommentiert: Startseite (`/`), Mafatihul-Jinan (`/mafatih-ul-jinan`), Sammlungen mit „Monat Ramadan“ und „Imam Mahdi“ sowie Shop (die letzten alle nur mit Platzhalter `/collections`). Im Footer: `/duas`, `/tags`, `/blog`, dazu Impressum, FAQ und API (alle Platzhalter `/about`).
+
+- [ ] Mafatih und Sammlungen aufnehmen, sobald Inhalte da sind. Shop weglassen
+
+## Footer
+
+Kurzer Leitsatz, Social Media als Icon-Reihe (Instagram, TikTok, YouTube, Facebook, X), Store-Badges. Spalten: **Entdecken** (Duas, Ziyarat, Sahifa, Live-Lesung), **duas.pro** (So funktioniert's, Über uns, Kontakt), **Rechtliches** (Impressum, Datenschutz). Darunter Sprachwahl, großer Schriftzug und „Ein Projekt von Kawthar Studio“. In der App kein Footer, die Links stehen unter „Mehr“.
+
+- [ ] „No Copyright“ klären: Was genau ist frei nutzbar? Gilt das auch für Übersetzungen und Audio?
+
+## Filter
+
+Wie bei GoMosque: am Handy ein Blatt von unten, jeder Tipp wirkt sofort, der Knopf zeigt die Trefferzahl. Am Desktop eine Reihe Chips.
+
+- [ ] Filter: Art, Überlieferer, Buch, mit Audio, Vortragender, Länge, Thema/Anlass. Die API kann alles außer Länge. Heute gibt es nur „Art“
+- [ ] Sortierung anbieten (Beliebtheit, Name); die API sortiert seit 02.01.2027 richtig nach Name
+- [ ] Thema/Anlass braucht zuerst Tags, siehe [inhalte.md](inhalte.md)
+
+## Gestaltung
+
+- [ ] Eigene Gestaltung statt Standard-Look: Farben, Schriften, Abstände, Karten, Dark Mode. Karten kompakter, am Handy passen keine zwei ganz auf den Bildschirm
+- [ ] Lange Beschreibung über der Dua einklappen, damit der Text früher kommt
+- [ ] Zoomen erlauben (`user-scalable=no` in `app.html` entfernen)
+- [ ] Rechts-nach-links richtig setzen: `dir="rtl"` fehlt am `<html>` für ar, fa, ur
+- [ ] Feste deutsche Texte in die Sprachdateien (Menü, Login, Filter, Audio-Player)

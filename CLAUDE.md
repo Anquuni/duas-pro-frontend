@@ -4,9 +4,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Wo wir weitermachen
 
-Offene Aufgaben, Entscheidungen und Messwerte stehen in **`docs/BACKLOG.md`**. Zu Beginn einer Sitzung dort anfangen, neue Wünsche dort eintragen und Erledigtes abhaken (mit Datum).
+Offene Aufgaben, Entscheidungen und Messwerte stehen in **`docs/BACKLOG.md`** (Übersicht und Reihenfolge), Details je Thema in `docs/aufgaben/`. Zu Beginn einer Sitzung dort anfangen, neue Wünsche dort eintragen und Erledigtes streichen (Git kennt die Geschichte).
 
 Kommunikation und Doku auf Deutsch, Code und Commits auf Englisch.
+
+## Texte und Übersetzungen
+
+- **Oberflächentexte beim Entwickeln nur auf Deutsch:** Neue oder geänderte Texte kommen als Schlüssel in `src/lib/translations/de.ts` und per `$t("…")` in die Komponente, nicht fest in den Code. Die anderen Sprachdateien dabei nicht anfassen; bis zur Übersetzung erscheint dort Deutsch (Rückfall in `i18n.ts`).
+- **Übersetzt wird getrennt**, nur auf Anweisung des Users mit `/translate`, wie bei GoMosque (`../../gomosque-app/.claude/skills/translate/SKILL.md`). Den Skill gibt es hier noch nicht, siehe `docs/aufgaben/inhalte.md`. Fehlen nach einer Änderung Übersetzungen, am Ende in einem Satz darauf hinweisen.
+- **Auch Duas werden in der Claude-Session übersetzt**, nicht mehr mit den OpenAI-Skripten.
 
 ## Commands
 
@@ -43,7 +49,7 @@ For local testing against production data (read-only): `npx vite dev --mode prod
 
 ### Routing & i18n
 
-All user-facing pages live under `src/routes/[[lang]]/`. The optional `[lang]` segment supports `en`, `ar`, `de`, `fa`, `tr`, and `translit`. Language detection happens in `src/hooks.server.ts` via the `Accept-Language` header, which redirects users to the appropriate language prefix.
+All user-facing pages live under `src/routes/[[lang]]/`. The optional `[lang]` segment supports `en`, `ar`, `de`, `fa`, `tr`, and `translit`. Language detection happens in `src/hooks.server.ts` via the `Accept-Language` header, which redirects users to the appropriate language prefix. The root layout sets `settingsStore.systemLanguage` from the URL before rendering, on the server too; never rely on `onMount` for the language, or pages get server-rendered in English.
 
 The server hook chain uses `sequence()`: language redirect → HTML `lang`/`dir` attribute injection → Supabase client setup → auth guard for protected routes.
 
