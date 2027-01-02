@@ -12,7 +12,7 @@ watch(
 const nav = [
   { to: "/duas", label: "nav.duas" },
   { to: "/ziyarat", label: "nav.ziyarat" },
-  { to: "/collections", label: "nav.books" },
+  { to: "/collections", label: "nav.collections" },
   { to: "/live", label: "nav.live" },
 ];
 // Bottom bar on phones; the fifth entry "Mehr" opens MoreSheet

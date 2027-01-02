@@ -1,0 +1,288 @@
+.page-head {
+  padding-block: clamp(24px, 4vw, 52px) clamp(28px, 4vw, 52px);
+  background: var(--glaze);
+  color: var(--on-glaze);
+}
+
+.page-head__inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 28px);
+}
+
+.page-head .type-icon {
+  flex: none;
+  width: clamp(56px, 9vw, 92px);
+}
+
+.page-head h1 {
+  font-size: clamp(1.8rem, 5vw, 3.1rem);
+}
+
+.page-head p {
+  max-width: 36em;
+  margin: 6px 0 0;
+  font-size: 1.15rem;
+}
+
+.section--first {
+  margin-block-start: clamp(36px, 5vw, 60px);
+}
+
+/* Collections: arched doorways. Phones swipe through them */
+.arches {
+  display: grid;
+  grid-auto-columns: 148px;
+  grid-auto-flow: column;
+  gap: 14px;
+  margin: 0 -20px;
+  padding: 0 20px 6px;
+  overflow-x: auto;
+  scroll-padding-inline: 20px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  list-style: none;
+}
+
+.arches li {
+  scroll-snap-align: start;
+}
+
+.arch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 224px;
+  padding: 44px 12px 16px;
+  border-radius: 130px 130px var(--radius) var(--radius);
+  background: #0a6a6a;
+  color: #fff;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+}
+
+.arch .type-icon {
+  width: 60px;
+  margin-block-end: auto;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.arch:hover .type-icon {
+  transform: translateY(-5px) scale(1.07);
+}
+
+.arch b {
+  font-family: var(--display);
+  font-weight: 600;
+}
+
+.arch span {
+  margin-block-start: 4px;
+  font-size: 0.95rem;
+}
+
+.arch--crescent {
+  background: #0b3f5c;
+}
+
+.arch--stars {
+  background: #06262b;
+}
+
+.app-dark .arch--stars {
+  background: #17464d;
+}
+
+.arch--week {
+  background: var(--glaze);
+  color: var(--on-glaze);
+}
+
+.arch--flag {
+  background: var(--garnet);
+}
+
+.arch--lantern {
+  background: #a9ebe5;
+  color: #06262b;
+}
+
+@media (min-width: 860px) {
+  .arches {
+    grid-auto-columns: auto;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+    gap: 18px;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .arch {
+    height: 256px;
+    padding-block-start: 52px;
+  }
+
+  .arch .type-icon {
+    width: 72px;
+  }
+}
+
+/* Thirty days of Ramadan */
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.calendar a {
+  display: grid;
+  place-items: center;
+  height: 56px;
+  border-radius: var(--radius);
+  background: var(--tint);
+  color: var(--text);
+  font-family: var(--display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.calendar a:hover,
+.calendar a.is-today {
+  background: var(--glaze);
+  color: var(--on-glaze);
+}
+
+/* How it works, about, contact */
+.features,
+.topics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 32px 40px;
+  padding: 0;
+  list-style: none;
+}
+
+.features .type-icon,
+.topics .type-icon {
+  width: 54px;
+  color: var(--link);
+}
+
+.features h2,
+.features h3 {
+  margin-block: 10px 4px;
+  font-size: 1.25rem;
+}
+
+.features p {
+  margin: 0;
+}
+
+.topics {
+  gap: 16px;
+}
+
+.topics a {
+  display: grid;
+  height: 100%;
+  padding: 24px;
+  border-radius: var(--radius);
+  background: var(--tint);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.topics a:hover {
+  box-shadow: inset 0 0 0 2px var(--glaze);
+}
+
+.topics b {
+  margin-block-start: 14px;
+  font-family: var(--display);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.contact-mail {
+  margin-block-start: 28px;
+}
+
+.steps {
+  display: grid;
+  gap: 16px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 1.15rem;
+  counter-increment: step;
+}
+
+.steps li::before {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  background: #2cc4bd;
+  color: #06262b;
+  content: counter(step);
+  font-family: var(--display);
+  font-weight: 650;
+}
+
+@media (min-width: 860px) {
+  .live__inner--steps {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+}
+
+.faq {
+  max-width: 760px;
+  margin-inline: max(20px, calc((100% - 1160px) / 2));
+}
+
+.faq details {
+  border-block-end: 1px solid var(--line);
+}
+
+.faq summary {
+  padding-block: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.faq p {
+  margin: 0 0 18px;
+  color: var(--muted);
+}
+
+.prose > * {
+  max-width: 44em;
+}
+
+.prose h2 {
+  margin-block: 36px 8px;
+  font-size: 1.3rem;
+}
+
+.prose > h2:first-child {
+  margin-block-start: 0;
+}
+
+.prose address {
+  font-style: normal;
+}

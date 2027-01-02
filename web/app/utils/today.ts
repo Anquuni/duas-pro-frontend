@@ -43,3 +43,10 @@ export const isForWeekday = (times: RecitationTime[], weekday: number) => times.
 /** Recommended on exactly this Hijri day, or throughout the month */
 export const isForHijriDate = (times: RecitationTime[], today: Today) =>
   times.some((t) => t.on === 70 + today.hijriMonth && (t.day === undefined || t.day === today.hijriDay));
+
+/** Days until a Hijri month begins (calculated, so a day more or less); 0 while it lasts. */
+export function daysUntilMonth(month: number, timeZone: string, now = new Date()): number {
+  for (let days = 0; days < 360; days++)
+    if (todayIn(timeZone, new Date(now.getTime() + days * 86_400_000)).hijriMonth === month) return days;
+  return 360;
+}

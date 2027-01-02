@@ -9,7 +9,6 @@
     "home": "Start",
     "duas": "Duas",
     "ziyarat": "Ziyarat",
-    "books": "Bücher",
     "live": "Live-Lesung",
     "liveShort": "Live",
     "saved": "Gespeichert",
@@ -17,7 +16,8 @@
     "search": "Suchen",
     "account": "Konto",
     "close": "Schließen",
-    "skip": "Zum Inhalt springen"
+    "skip": "Zum Inhalt springen",
+    "collections": "Sammlungen"
   },
   "language": {
     "label": "Sprache",
@@ -40,9 +40,7 @@
   },
   "home": {
     "title": "Duas und Ziyarat lesen, hören und verstehen",
-    "verse": "O Gott, ich bitte Dich bei Deiner Barmherzigkeit, die alles umfasst.",
-    "verseSource": "Dua Kumayl, Imam Ali (a.)",
-    "verseLink": "Dua Kumayl lesen",
+    "verseSource": "Dua Kumayl lesen",
     "search": "Dua oder Ziyarat suchen",
     "searchButton": "Suchen",
     "today": "Passend zu heute",
@@ -62,7 +60,11 @@
     "appText": "Bald für iPhone und Android.",
     "loadError": "Die Duas konnten nicht geladen werden.",
     "retry": "Erneut versuchen",
-    "books": "Bücher"
+    "books": "Bücher",
+    "verseLanguages": "Sprache des Verses",
+    "listen": "Anhören",
+    "stop": "Anhalten",
+    "audioError": "Die Aufnahme lässt sich gerade nicht abspielen."
   },
   "dua": {
     "minutes": "{n} Min.",
@@ -112,5 +114,126 @@
   "book": {
     "sahifa": "Sahifa Sadschadiyya",
     "sahifaBy": "Imam Zayn al-Abidin"
+  },
+  "collection": {
+    "title": "Sammlungen",
+    "occasions": "Nach Anlass",
+    "seo": "Duas und Ziyarat nach Anlass: Ramadan, Nächte der Bestimmung, Wochentage, Imam Mahdi und mehr.",
+    "count": "{n} Text | {n} Texte",
+    "inDays": "in {n} Tag | in {n} Tagen",
+    "now": "Jetzt",
+    "empty": "Hier gibt es noch keine Texte.",
+    "group": {
+      "days": "Tag für Tag",
+      "qadr": "Nächte der Bestimmung",
+      "suhoor": "Vor der Morgendämmerung",
+      "iftar": "Zum Fastenbrechen",
+      "prayers": "Nach den Gebeten",
+      "dates": "An bestimmten Tagen",
+      "more": "Im ganzen Monat"
+    },
+    "shaban": {
+      "title": "Schaban",
+      "text": "Duas und Ziyarat für den Monat Schaban."
+    },
+    "ramadan": {
+      "title": "Ramadan",
+      "text": "Für jeden Tag, für die Nächte und zum Fastenbrechen."
+    },
+    "laylat-al-qadr": {
+      "title": "Nächte der Bestimmung",
+      "text": "Für die 19., 21. und 23. Nacht im Ramadan."
+    },
+    "weekdays": {
+      "title": "Jeder Wochentag",
+      "text": "Dua und Ziyarat für jeden Tag der Woche."
+    },
+    "imam-mahdi": {
+      "title": "Imam Mahdi",
+      "text": "Duas und Ziyarat für den Imam unserer Zeit."
+    },
+    "imam-husayn": {
+      "title": "Imam Husayn",
+      "text": "Ziyarat für Imam Husayn (a.)."
+    },
+    "eid-al-fitr": {
+      "title": "Eid al-Fitr",
+      "text": "Für die Nacht und den Tag des Festes."
+    }
+  },
+  "how": {
+    "title": "So funktioniert's",
+    "text": "Lesen, hören, verstehen. Allein oder gemeinsam.",
+    "read": {
+      "title": "Lesen",
+      "text": "Vers für Vers mit Umschrift und Übersetzung, oder nur der arabische Text."
+    },
+    "listen": {
+      "title": "Hören",
+      "text": "Tippe auf einen Vers, und die Aufnahme springt genau dorthin."
+    },
+    "languages": {
+      "title": "Verstehen",
+      "text": "Wähle deine Sprache, auf Wunsch eine zweite dazu."
+    },
+    "save": {
+      "title": "Merken",
+      "text": "Gemerkte Duas findest du unter „Gespeichert“."
+    },
+    "live": {
+      "step1": "Scanne den QR-Code oder gib den Code ein.",
+      "step2": "Warte, bis der Gastgeber die Lesung startet.",
+      "step3": "Lies mit. Dein Handy springt immer zum richtigen Vers."
+    },
+    "faq": "Häufige Fragen",
+    "q1": "Was ist eine Live-Lesung?",
+    "a1": "Eine Gruppe liest eine Dua gemeinsam. Der Gastgeber bestimmt den Vers, alle anderen sehen ihn in Echtzeit auf dem eigenen Handy.",
+    "q2": "Kann ich in meiner Sprache mitlesen?",
+    "a2": "Ja. Nur der Vers ist für alle gleich. Sprache, Umschrift und Schriftgröße stellt jeder für sich ein.",
+    "q3": "Kann ich selbst blättern?",
+    "a3": "Ja. Schalte „Dem Gastgeber folgen“ aus, dann bewegst du dich frei. Schaltest du es wieder ein, bist du zurück beim aktuellen Vers.",
+    "q4": "Wie lade ich andere ein?",
+    "a4": "Melde dich an und lege einen Raum an. Du bekommst einen festen Code und einen QR-Code zum Ausdrucken."
+  },
+  "about": {
+    "lead": "duas.pro bringt die Duas und Ziyarat der Ahl al-Bayt auf jedes Handy.",
+    "goals": "Woran wir arbeiten",
+    "live": {
+      "title": "Gemeinsam lesen",
+      "text": "Eine ganze Gemeinde beim selben Vers."
+    },
+    "audio": {
+      "title": "Jeder Vers zum Hören",
+      "text": "Aufnahmen, die Zeile für Zeile mitlaufen."
+    },
+    "languages": {
+      "title": "In jeder Sprache",
+      "text": "Jede Zeile soll in allen Sprachen verständlich sein."
+    },
+    "complete": {
+      "title": "Vollständig",
+      "text": "Nach und nach kommen alle wichtigen Duas und Bücher dazu."
+    },
+    "whoTitle": "Wer dahintersteht",
+    "who": "duas.pro ist ein Projekt von Kawthar Studio.",
+    "helpTitle": "Hilf mit",
+    "help": "Du hast einen Fehler gefunden, oder dir fehlt eine Dua? Sag uns Bescheid.",
+    "helpLink": "Schreib uns"
+  },
+  "contact": {
+    "text": "Wir freuen uns über jeden Hinweis.",
+    "direct": "Oder direkt per E-Mail:",
+    "mistake": {
+      "title": "Fehler gefunden",
+      "text": "Im Text, in der Übersetzung oder im Ton"
+    },
+    "missing": {
+      "title": "Dua fehlt",
+      "text": "Welche sollen wir aufnehmen?"
+    },
+    "other": {
+      "title": "Etwas anderes",
+      "text": "Fragen, Ideen, Zusammenarbeit"
+    }
   }
 }

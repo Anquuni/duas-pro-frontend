@@ -8,9 +8,7 @@ if (event) setResponseStatus(event, 404);
 
 // These exist on the old site under the same address
 const old = computed(() =>
-  /^\/de\/(duas|ziyarat|sahifa-sajjadia|collections|live\/.+)/.test(route.path)
-    ? `https://www.duas.pro${route.fullPath}`
-    : null,
+  /^\/de\/(duas|ziyarat|sahifa-sajjadia|live\/.+)/.test(route.path) ? `https://www.duas.pro${route.fullPath}` : null,
 );
 useHead({ title: t("soon.title") });
 </script>

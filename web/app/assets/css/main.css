@@ -3,3 +3,4 @@
 @import "./shell.css"; /* Header, tab bar, "Mehr" sheet, footer */
 @import "./lists.css"; /* Dua rows */
 @import "./home.css"; /* Landing page */
+@import "./pages.css"; /* Page head, collections, info and legal pages */

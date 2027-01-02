@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { isForHijriDate, isForWeekday, todayIn } from "../app/utils/today.ts";
+import { daysUntilMonth, isForHijriDate, isForWeekday, todayIn } from "../app/utils/today.ts";
 
 test("weekday and Hijri date in the given time zone", () => {
   const today = todayIn("Europe/Berlin", new Date("2027-01-02T09:00:00Z"));
@@ -24,4 +24,11 @@ test("recommended by Hijri date: a single day or the whole month", () => {
   assert.equal(isForHijriDate([{ on: 79, day: 21 }], ramadan19), false);
   assert.equal(isForHijriDate([{ on: 79 }], ramadan19), true);
   assert.equal(isForHijriDate([{ on: 82, day: 19 }], ramadan19), false);
+});
+
+test("days until a Hijri month", () => {
+  const now = new Date("2027-01-02T09:00:00Z");
+  assert.equal(daysUntilMonth(7, "Europe/Berlin", now), 0);
+  const days = daysUntilMonth(9, "Europe/Berlin", now);
+  assert.ok(days >= 36 && days <= 38, String(days));
 });

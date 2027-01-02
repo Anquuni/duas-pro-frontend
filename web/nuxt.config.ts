@@ -30,6 +30,10 @@ export default defineNuxtConfig({
       // NUXT_PUBLIC_APP_STORE_URL / NUXT_PUBLIC_PLAY_STORE_URL; empty = badge shown as "Bald"
       appStoreUrl: "",
       playStoreUrl: "",
+      // NUXT_PUBLIC_LEGAL_NAME / NUXT_PUBLIC_LEGAL_ADDRESS (lines separated by ";") for the Impressum
+      legalName: "",
+      legalAddress: "",
+      contactEmail: "hello@kawtharstudio.com",
     },
   },
 

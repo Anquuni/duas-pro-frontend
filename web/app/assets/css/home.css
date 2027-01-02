@@ -38,9 +38,72 @@
   line-height: 1.4;
 }
 
-.hero__meaning a {
+/* Room for the longest translation, so switching does not move the page */
+.hero__meaning p {
+  min-height: 2.8em;
+}
+
+.hero__languages {
+  margin-block-start: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hero__languages button {
+  min-height: 38px;
+  padding-inline: 13px;
+  border: 1.5px solid rgb(from var(--on-glaze) r g b / 0.35);
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hero__languages button:hover {
+  border-color: var(--on-glaze);
+}
+
+.hero__languages button[aria-pressed="true"] {
+  border-color: var(--on-glaze);
+  background: var(--on-glaze);
+  color: var(--glaze);
+}
+
+.hero__player {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-block-start: 10px;
+}
+
+.hero__player a {
   color: inherit;
   font-weight: 600;
+}
+
+.hero__player .p-button {
+  flex: none;
+  min-width: 128px;
+  height: 46px;
+}
+
+.hero__progress {
+  flex: 1;
+  height: 4px;
+  border-radius: 99px;
+  background: rgb(from var(--on-glaze) r g b / 0.2);
+  overflow: hidden;
+}
+
+.hero__progress span {
+  display: block;
+  height: 100%;
+  background: var(--on-glaze);
+  transform-origin: left;
 }
 
 .hero__search h1 {
@@ -60,7 +123,7 @@
     gap: 40px 56px;
   }
 
-  .hero__verse {
+  .hero__arabic {
     grid-area: 1 / 2 / 3 / 3;
   }
 
@@ -118,7 +181,7 @@
   color: #fff;
 }
 
-.tile--book,
+.tile--shelf,
 .tile--amal {
   background: var(--tint);
   color: var(--text);

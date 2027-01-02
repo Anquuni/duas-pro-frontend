@@ -26,6 +26,8 @@ const { data, error, refresh } = await useAsyncData("home", async () => {
     today,
     dated: scheduled.filter((d) => isForHijriDate(d.times, today)),
     weekly: scheduled.filter((d) => d.times.some((time) => time.on <= 7)),
+    // Enough to sort them into collections
+    entries: scheduled.map(({ slug, times }) => ({ slug, times })),
   };
 });
 
@@ -70,14 +72,11 @@ const hijri = computed(() => {
   return d ? `${d.hijriDay}. ${HIJRI_MONTHS[d.hijriMonth - 1]} ${d.hijriYear}` : "";
 });
 
-// Lights up word by word, like a verse read along with the audio
-const VERSE = "اللَّهُمَّ إِنِّي أَسْأَلُكَ بِرَحْمَتِكَ الَّتِي وَسِعَتْ كُلَّ شَيْءٍ".split(" ");
-
 // A'mal get a tile here (icon "amal") and a place in the menu once there are texts
 const tiles = [
   { to: "/duas", label: "nav.duas", icon: "dua" },
   { to: "/ziyarat", label: "nav.ziyarat", icon: "ziyarat" },
-  { to: "/collections", label: "nav.books", icon: "book" },
+  { to: "/collections", label: "nav.collections", icon: "shelf" },
   { to: "/live", label: "nav.live", icon: "live" },
 ];
 
@@ -111,18 +110,7 @@ const narrators = [
   <div>
     <section class="hero">
       <div class="wrap hero__inner">
-        <p class="hero__verse arabic" lang="ar" dir="rtl">
-          <template v-for="(word, i) in VERSE" :key="i"
-            ><span :style="{ '--i': i }">{{ word }}</span
-            >{{ " " }}</template
-          >
-        </p>
-        <div class="hero__meaning">
-          <p>{{ t("home.verse") }}</p>
-          <NuxtLinkLocale to="/duas/dua-kumayl" :aria-label="t('home.verseLink')">
-            {{ t("home.verseSource") }}
-          </NuxtLinkLocale>
-        </div>
+        <HeroVerse />
         <div class="hero__search">
           <h1>{{ t("home.title") }}</h1>
           <form class="field" role="search" @submit.prevent="search">
@@ -176,6 +164,40 @@ const narrators = [
         </div>
       </section>
 
+      <section class="live">
+        <div class="wrap live__inner">
+          <div>
+            <h2>{{ t("home.liveTitle") }}</h2>
+            <p>{{ t("home.liveText") }}</p>
+            <NuxtLinkLocale to="/how-it-works#live">{{ t("home.liveHow") }}</NuxtLinkLocale>
+          </div>
+          <LiveScene />
+          <form novalidate @submit.prevent="join">
+            <label for="live-code">{{ t("home.liveCode") }}</label>
+            <div class="field">
+              <InputText
+                id="live-code"
+                v-model="code"
+                maxlength="5"
+                autocomplete="off"
+                autocapitalize="characters"
+                spellcheck="false"
+                :invalid="codeInvalid"
+                :aria-describedby="codeInvalid ? 'live-code-error' : undefined"
+                @update:model-value="codeInvalid = false"
+              />
+              <Button type="submit" :label="t('home.liveJoin')" />
+            </div>
+            <p v-if="codeInvalid" id="live-code-error" role="alert">{{ t("home.liveInvalid") }}</p>
+          </form>
+        </div>
+      </section>
+
+      <section class="wrap section">
+        <h2>{{ t("nav.collections") }}</h2>
+        <CollectionArches :duas="data.entries" />
+      </section>
+
       <section class="wrap section">
         <h2>{{ t("home.popular") }}</h2>
         <div class="dua-list dua-list--two">
@@ -188,50 +210,10 @@ const narrators = [
       </section>
     </template>
 
-    <section class="live">
-      <div class="wrap live__inner">
-        <div>
-          <h2>{{ t("home.liveTitle") }}</h2>
-          <p>{{ t("home.liveText") }}</p>
-          <NuxtLinkLocale to="/how-it-works">{{ t("home.liveHow") }}</NuxtLinkLocale>
-        </div>
-        <LiveScene />
-        <form novalidate @submit.prevent="join">
-          <label for="live-code">{{ t("home.liveCode") }}</label>
-          <div class="field">
-            <InputText
-              id="live-code"
-              v-model="code"
-              maxlength="5"
-              autocomplete="off"
-              autocapitalize="characters"
-              spellcheck="false"
-              :invalid="codeInvalid"
-              :aria-describedby="codeInvalid ? 'live-code-error' : undefined"
-              @update:model-value="codeInvalid = false"
-            />
-            <Button type="submit" :label="t('home.liveJoin')" />
-          </div>
-          <p v-if="codeInvalid" id="live-code-error" role="alert">{{ t("home.liveInvalid") }}</p>
-        </form>
-      </div>
-    </section>
-
     <section class="wrap section browse">
       <div>
         <h2>{{ t("home.books") }}</h2>
-        <ul class="shelf">
-          <li v-for="(book, i) in BOOKS" :key="book.to">
-            <NuxtLinkLocale :to="book.to" class="book" :class="`book--${i % 3}`">
-              <span class="book__cover">
-                <LogoMark />
-                <span class="arabic" lang="ar" dir="rtl">{{ book.arabic }}</span>
-              </span>
-              <b>{{ t(book.label) }}</b>
-              <span class="muted">{{ t(book.by) }}</span>
-            </NuxtLinkLocale>
-          </li>
-        </ul>
+        <BookShelf />
       </div>
       <div>
         <h2>{{ t("home.narrators") }}</h2>
