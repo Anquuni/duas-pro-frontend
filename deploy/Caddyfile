@@ -1,0 +1,15 @@
+# HTTPS certificates are obtained automatically (Let's Encrypt) once DNS points to this server.
+# Until then docker-compose.yml sets WEB_DOMAIN to ":80": the site answers on the plain IP for testing.
+{$WEB_DOMAIN} {
+	encode zstd gzip
+	header X-Content-Type-Options nosniff
+	header Referrer-Policy strict-origin-when-cross-origin
+	@https protocol https
+	header @https Strict-Transport-Security "max-age=31536000; includeSubDomains"
+	reverse_proxy web:3000
+}
+
+# duas.pro → www.duas.pro
+{$REDIRECT_DOMAIN} {
+	redir https://{$WEB_DOMAIN}{uri} permanent
+}

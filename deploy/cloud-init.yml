@@ -1,0 +1,50 @@
+#cloud-config
+# Hetzner Cloud → "Cloud config" when creating the server (Ubuntu 24.04).
+# Paste it as it is: the two keys are public ones (Mac and GitHub Actions), see docs/DEPLOY.md.
+# Result: user "deploy" (SSH key only, docker group), Docker + Compose, swap, automatic security
+# updates, root login and password login disabled, /opt/duaspro ready for the deploy workflow.
+
+users:
+  - name: deploy
+    groups: [sudo, docker]
+    shell: /bin/bash
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    lock_passwd: true
+    ssh_authorized_keys:
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAwdT9zuLDBqfl1as4KQtKsSi0uId7kK/Za9OJCpzIKn duaspro-mac
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIN3MWnMdXp1bdgUoC40esAPb36I54tkTDA2qEKBoeZIF duaspro-deploy-ci
+
+package_update: true
+package_upgrade: true
+packages:
+  - ca-certificates
+  - curl
+  - unattended-upgrades
+  - fail2ban
+
+write_files:
+  - path: /etc/ssh/sshd_config.d/90-hardening.conf
+    content: |
+      PermitRootLogin no
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+  - path: /etc/apt/apt.conf.d/20auto-upgrades
+    content: |
+      APT::Periodic::Update-Package-Lists "1";
+      APT::Periodic::Unattended-Upgrade "1";
+
+runcmd:
+  # Docker Engine + Compose plugin from Docker's repository
+  - install -m 0755 -d /etc/apt/keyrings
+  - curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+  - chmod a+r /etc/apt/keyrings/docker.asc
+  - echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo $VERSION_CODENAME) stable" > /etc/apt/sources.list.d/docker.list
+  - apt-get update
+  - apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+  - usermod -aG docker deploy
+  # 2 GB swap: headroom for small servers
+  - fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
+  - echo '/swapfile none swap sw 0 0' >> /etc/fstab
+  # App directory
+  - mkdir -p /opt/duaspro && chown -R deploy:deploy /opt/duaspro
+  - systemctl restart ssh

@@ -7,8 +7,8 @@ Entschieden am 02.01.2027, kommt zuerst. Das alte Frontend bleibt live, bis das 
 Gestaltung am 02.01.2027 freigegeben. Gebaut (02.01.2027): alle Seiten, auf Deutsch. Startseite, Listen mit Suche und Filter, Dua-Seite, Gespeichert mit Offline, Login, Profil, Live-Lesung, Admin, Infoseiten, Sitemap. Der Blog wird nicht übernommen.
 
 - [ ] User: Seiten ansehen und im Admin (Konto admin@kawtharstudio.com) einmal einen Text ändern. Live-Lesung mit echtem Konto klappt (02.01.2027)
-- [ ] Andere Sprachen mit `/translate`. Bis dahin leiten `/en/…`, `/ar/…` usw. auf Deutsch um (`web/server/middleware/language.ts`). Neue Sprache auch dort und in `web/server/routes/sitemap.xml.ts` eintragen
-- [ ] Server bei Hetzner, dann umschalten
+- [ ] Nach dem Umschalten: andere Sprachen mit `/translate`. Bis dahin leiten `/en/…`, `/ar/…` usw. auf Deutsch um (`web/server/middleware/language.ts`). Neue Sprache auch dort und in `web/server/routes/sitemap.xml.ts` eintragen
+- [ ] Server bei Hetzner, dann umschalten: [DEPLOY.md](../DEPLOY.md). Umgeschaltet wird nur mit Deutsch, die anderen Sprachen werden kaum genutzt und folgen später (User, 02.01.2027)
 - [ ] API schützen: Duas über den eigenen Server, Schlüssel für andere Anbieter → [technik.md](technik.md#api-schützen)
 
 ## Darf beim Umschalten nicht kaputtgehen

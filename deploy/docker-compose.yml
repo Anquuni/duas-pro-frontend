@@ -1,0 +1,30 @@
+# Production stack on the server (/opt/duaspro). IMAGE_TAG and WEB_DOMAIN come from .env next to this
+# file (written by the deploy job), the settings of the site from app.env. See docs/DEPLOY.md.
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "10m", max-file: "5" }
+
+services:
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      WEB_DOMAIN: ${WEB_DOMAIN:-:80}
+      REDIRECT_DOMAIN: ${REDIRECT_DOMAIN:-http://redirect.localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [web]
+    logging: *logging
+
+  web:
+    image: ghcr.io/duas-pro/duas-pro-web:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    env_file: app.env
+    logging: *logging
+
+volumes:
+  caddy_data:
+  caddy_config:

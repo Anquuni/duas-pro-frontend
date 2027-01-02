@@ -1,11 +1,12 @@
-# Checks for the new Nuxt frontend in web/ (docs/aufgaben/umzug-nuxt.md). Deploying comes later.
+# Checks the Nuxt frontend in web/, builds its image and deploys it to the server (docs/DEPLOY.md).
 name: Web
 on:
   push:
     branches: [main]
-    paths: ["web/**", ".github/workflows/web.yml"]
+    paths: ["web/**", "deploy/**", ".github/workflows/web.yml"]
+  workflow_dispatch:
   pull_request:
-    paths: ["web/**", ".github/workflows/web.yml"]
+    paths: ["web/**", "deploy/**", ".github/workflows/web.yml"]
 
 permissions:
   contents: read
@@ -34,3 +35,101 @@ jobs:
       - run: pnpm test
       - run: pnpm build
       - run: pnpm build:app
+
+  image:
+    name: Build image
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/duas-pro/duas-pro-web
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/build-push-action@v7
+        with:
+          context: web
+          load: true
+          tags: ${{ env.IMAGE }}:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Try the stack
+        # The real compose file on port 80, like the server before DNS points to it
+        env:
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          cd deploy
+          touch app.env
+          docker compose up -d
+          for i in $(seq 1 20); do curl -fs -o /dev/null http://localhost/de/about && break; sleep 1; done
+          curl -fsS http://localhost/de/about | grep -q "duas.pro"
+          curl -fsS http://localhost/robots.txt
+          docker run --rm -e WEB_DOMAIN=www.duas.pro -e REDIRECT_DOMAIN=duas.pro -v "$PWD/Caddyfile:/etc/caddy/Caddyfile:ro" caddy:2 caddy validate --config /etc/caddy/Caddyfile
+          docker compose down
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - run: docker push "$IMAGE:${{ github.sha }}" && docker tag "$IMAGE:${{ github.sha }}" "$IMAGE:latest" && docker push "$IMAGE:latest"
+
+  deploy:
+    name: Deploy to server
+    needs: [check, image]
+    # Runs once the server is set up: repository variable DEPLOY_HOST (docs/DEPLOY.md)
+    if: github.ref == 'refs/heads/main' && vars.DEPLOY_HOST != ''
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      packages: read
+    env:
+      HOST: ${{ vars.DEPLOY_HOST }}
+      # www.duas.pro, set when DNS points to the server. Empty: plain HTTP on the IP
+      WEB_DOMAIN: ${{ vars.WEB_DOMAIN }}
+      REDIRECT_DOMAIN: ${{ vars.REDIRECT_DOMAIN }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: deploy
+      - name: SSH setup
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+      - run: scp deploy/docker-compose.yml deploy/Caddyfile "deploy@$HOST:/opt/duaspro/"
+      - name: Pull and restart
+        # Via stdin, so the short-lived registry token never shows up in a process list. Commands that
+        # read stdin need </dev/null, otherwise they swallow the rest of the script.
+        run: |
+          ssh "deploy@$HOST" bash -s <<EOF
+          set -euo pipefail
+          cd /opt/duaspro
+          test -f app.env || { echo "app.env missing on the server"; exit 1; }
+          { echo 'IMAGE_TAG=${{ github.sha }}'
+            if [ -n '$WEB_DOMAIN' ]; then echo 'WEB_DOMAIN=$WEB_DOMAIN'; fi
+            if [ -n '$REDIRECT_DOMAIN' ]; then echo 'REDIRECT_DOMAIN=$REDIRECT_DOMAIN'; fi; } > .env
+          echo '${{ secrets.GITHUB_TOKEN }}' | docker login ghcr.io -u '${{ github.actor }}' --password-stdin
+          docker compose pull --quiet </dev/null
+          docker compose up -d --remove-orphans </dev/null
+          docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile </dev/null
+          docker logout ghcr.io
+          docker image prune -af --filter until=72h </dev/null
+          EOF
+      - name: Health check
+        run: |
+          url="http://$HOST/de/duas/dua-kumayl"
+          if [ -n "$WEB_DOMAIN" ]; then url="https://$WEB_DOMAIN/de/duas/dua-kumayl"; fi
+          for i in $(seq 1 20); do
+            if curl -fsS "$url" | grep -q verse__translation; then echo "web ok"; exit 0; fi
+            sleep 6
+          done
+          echo "health check failed" && exit 1

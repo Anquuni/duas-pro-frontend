@@ -18,7 +18,7 @@ Laufend: [seo.md](aufgaben/seo.md), [technik.md](aufgaben/technik.md)
 
 ## Nur der User
 
-- [ ] Hetzner: Projekt „duas.pro“ unter admin@kawtharstudio.com anlegen (erst zum Umschalten nötig, Anleitung `gomosque-app/docs/DEPLOY.md`)
+- [ ] Hetzner: Server im Projekt „duas.pro“ anlegen, [DEPLOY.md](DEPLOY.md) Schritt 1
 - [ ] Ganz zum Schluss, wenn das Backlog abgearbeitet ist (entschieden 02.01.2027): Zugangsdaten aus `duas.pro-notes.md` in den Passwortmanager, Passwort ändern
 - [ ] Anfragen aus dem Kontaktformular beantworten (Google Form, im Footer verlinkt)
 - [ ] Supabase-Logs: Abfrage aus [technik.md](aufgaben/technik.md#api-schützen) ausführen und Ergebnis an Claude geben (wer nutzt die API?)
