@@ -25,16 +25,19 @@ Beschlossen am 02.01.2027, zusammen mit dem Umzug auf Hetzner. Ziel: Nutzung seh
 - [ ] Erst danach das direkte Lesen der Dua-Tabellen für `anon` sperren und die alten Edge Functions abschalten. Login und Live-Lesung bleiben direkt an Supabase
 - [ ] `count_dua_view` bremsen, der Zähler hat kein Limit
 
-**Wer nutzt die API?** Die Zähler sagen es nicht: `api_calls` stand am 02.01.2027 bei rund 283.000, enthält aber auch die eigene Website, Suchmaschinen und Tests. Herkunft steht nur in den Supabase-Logs (Dashboard → Logs, nur wenige Tage zurück). Abfrage, noch nicht ausprobiert:
+**Wer nutzt die API?** Die Zähler sagen es nicht: `api_calls` stand am 02.01.2027 bei rund 283.000, enthält aber auch die eigene Website, Suchmaschinen und Tests. Herkunft steht nur in den Supabase-Logs (Dashboard → Logs, nur wenige Tage zurück). Abfrage (ClickHouse-SQL, Quelle „Logs“, Zeitraum oben wählen; noch nicht ausprobiert):
 
 ```sql
-select h.referer, h.user_agent, h.x_client_info, count(*) as n
-from edge_logs
-cross join unnest(metadata) as m
-cross join unnest(m.request) as r
-cross join unnest(r.headers) as h
-where r.path like '/functions/v1/%' or r.path like '/rest/v1/%'
-group by 1, 2, 3
+select
+  log_attributes['request.headers.referer'] as referer,
+  log_attributes['request.headers.user_agent'] as user_agent,
+  log_attributes['request.headers.x_client_info'] as client,
+  count() as n
+from logs
+where source = 'edge_logs'
+  and (log_attributes['request.path'] like '/functions/v1/%'
+    or log_attributes['request.path'] like '/rest/v1/%')
+group by referer, user_agent, client
 order by n desc
 limit 100
 ```
