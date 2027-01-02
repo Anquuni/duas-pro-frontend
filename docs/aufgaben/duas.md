@@ -27,10 +27,9 @@ Zum Abgleichen: Mafatih al-Jinan als Text, Seite für Seite: `https://books.rafe
 
 ## Zu korrigieren
 
-| Was                     | Details                                                                                                                                                                                                                                                                                                                                                                                               | In Arbeit                                           |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| Lücken in Übersetzungen | Zeilen ohne Text: `dua-abu-hamza-thumali` (tr 4, fa 2), `dua-iftitah` (fa 5, ur 1), `dua-ya-uddati` (fa 2, tr 1), `ziyarat-imam-hussayn-eid` (fa 3), Sahifa 44 (fa 2, ur 1), `dua-mujeer` (fa 1), `dua-jawshan-kabir` (fa 1). Geprüft wurden nur die Ramadan-Texte. Vor jeder leeren Zeile sind die Übersetzungen um eine Zeile verrutscht, also nicht nur die Lücke füllen. Vorschau liegt beim User | „Fehlende Duas für Schaban und Ramadan“, 02.01.2027 |
-| Sahifa 43 (Neumond)     | Weicht an vielen Stellen von bayynat und Abtahi ab, vermutlich eine andere Überlieferung. Bewusst nicht geändert und als einzige Sahifa-Dua ohne Quelle; zuerst die Herkunft des Textes klären                                                                                                                                                                                                        |                                                     |
+| Was                 | Details                                                                                                                                                                                        | In Arbeit |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| Sahifa 43 (Neumond) | Weicht an vielen Stellen von bayynat und Abtahi ab, vermutlich eine andere Überlieferung. Bewusst nicht geändert und als einzige Sahifa-Dua ohne Quelle; zuerst die Herkunft des Textes klären |           |
 
 Entschieden: Doppelte Duas (`dua-tawba`/Sahifa 31, `dua-makaramakhlaq`/Sahifa 20) bleiben beide als eigene Seite.
 
@@ -53,3 +52,5 @@ Paket B (Duas 181–190): je eine Dua für die Nächte 21–30.
 Paket D: Sahifa-Anhang 56–61, damit 1–61 vollständig in der Sammlung. Arabisch abgeglichen mit `https://www.bayynat.org.lb/article/x/26228/x/ar` (Nr. 56, weitere bis 26235).
 
 Abgleich Sahifa 1–55 mit bis zu drei Ausgaben (bayynat.org.lb, Abtahi, eine weitere): fehlende Sätze in 3, 12, 23, 31, 34 und 35 ergänzt, Wörter und Tippfehler in 5, 6, 7, 17, 19, 20, 29, 45, 47, 49, 51, `dua-tawba` und `dua-makaramakhlaq` korrigiert, Quelle bei allen 19 eingetragen.
+
+Übersetzungen in Türkisch, Persisch und Urdu: Beim früheren Übersetzen in Blöcken zu 14 Zeilen fehlte oft eine Zeile, der Rest des Blocks war dadurch verrutscht. Alle 180 Duas geprüft und 968 Zeilen in 38 Duas korrigiert, danach keine leere Zeile mehr (außer bei Duas, deren Zeilen noch gar nicht übersetzt sind, siehe „Später“). Beim Übersetzen in Blöcken immer prüfen, dass gleich viele Zeilen zurückkommen.
