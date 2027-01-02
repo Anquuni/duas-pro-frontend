@@ -20,7 +20,7 @@ Beschlossen am 02.01.2027, zusammen mit dem Umzug auf Hetzner. Ziel: Nutzung seh
 
 - [ ] Website und App lesen Duas über `duas.pro/api` (Nuxt-Server, mit Zwischenspeicher und Anfragelimit pro IP). Derzeit liest `web/` direkt aus der Datenbank
 - [ ] Andere Anbieter: eigener Schlüssel je Anbieter mit eigenem Limit, einzeln sperrbar, nur für deren Server
-- [ ] Bestehende Nutzer finden (siehe unten) und vor dem Sperren informieren
+- [ ] Bestehende Nutzer finden (siehe unten) und vor dem Sperren informieren, auch die Anfragen aus dem Kontaktformular
 - [ ] README von `shia-duas-api` und Postman-Seite anpassen: Dort steht, dass jeder die API frei nutzen darf
 - [ ] Erst danach das direkte Lesen der Dua-Tabellen für `anon` sperren und die alten Edge Functions abschalten. Login und Live-Lesung bleiben direkt an Supabase
 - [ ] `count_dua_view` bremsen, der Zähler hat kein Limit
@@ -40,6 +40,20 @@ where source = 'edge_logs'
 group by referer, user_agent, client
 order by n desc
 limit 100
+```
+
+Ausgewertet am 02.01.2027: Mindestens eine fremde Website lädt direkt aus dem Browser. Rund 48.800 Datenbankabfragen kamen von den eigenen Edge Functions. Wer diese aufruft, steht nicht in `edge_logs`, sondern in `function_edge_logs` (noch nicht ausprobiert):
+
+```sql
+select
+  log_attributes['request.headers.user_agent'] as user_agent,
+  log_attributes['request.pathname'] as path,
+  count() as n
+from logs
+where source = 'function_edge_logs'
+group by user_agent, path
+order by n desc
+limit 300
 ```
 
 ## Datenbank
