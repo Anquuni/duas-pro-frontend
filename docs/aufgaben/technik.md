@@ -2,12 +2,18 @@
 
 ## Bearbeiten und Admin
 
-Bewertung (02.01.2027): **Bearbeitet wird an einer Stelle, direkt in der Dua.** Dort sieht man Zusammenhang, Umschrift und Audio. Massenarbeit läuft in der Claude-Session. Eine zweite Bearbeitung als Tabelle lohnt sich erst, wenn mehrere Übersetzer regelmäßig ganze Duas durcharbeiten. Was fehlt, ist der Überblick.
+Entschieden am 02.01.2027: **Bearbeitet wird nur im Admin**, nicht mehr in der Dua selbst. So lassen sich andere zum Korrigieren einladen und ganze Duas in einem Zug bearbeiten. In der Dua sehen Berechtigte nur einen Link „Bearbeiten“, der genau diese Zeile im Admin öffnet.
 
-- [ ] Admin-Übersicht, nur lesen und verlinken: je Dua Sprachen vollständig?, Audio, Startzeiten, Tags, zuletzt geändert; Klick öffnet die Dua im Bearbeiten-Modus
-- [ ] Fehlermeldungen der Nutzer (`error_reports`) als Liste mit Link zur Zeile; heute gibt es dafür keine Ansicht
-- [ ] Änderungsverlauf mit alter Fassung wie `audit_log` bei GoMosque, **bevor** weitere Übersetzer dazukommen; heute steht nur da, wer zuletzt geändert hat
-- [ ] Später, bei Bedarf: Zeilen-Tabelle mit Sprachen nebeneinander
+- [ ] **Übersicht:** je Dua Lücken bei Sprachen, Audio, Startzeiten, Tags, Beschreibung; dazu offene Fehlermeldungen
+- [ ] **Dua bearbeiten:** Zeilen untereinander, Arabisch und Umschrift immer sichtbar, daneben die gewählte Sprache, Audio je Zeile abspielbar. Alles zusammen speichern, mit optionaler Begründung
+- [ ] Zeilen einfügen, löschen, verschieben, teilen; Startzeiten; Titel, Beschreibung, Tags, Sammlungen (nur Voll-Editoren)
+- [ ] **Fehlermeldungen** (`error_reports`) mit Link zur Zeile; brauchen einen Status (offen, erledigt, abgelehnt)
+- [ ] **Einladen** per E-Mail mit Rechten je Sprache (`translation_editors`). Eingeladene sehen nur ihre Sprachen
+- [ ] **Verlauf** anzeigen: je Dua und gesamt, gruppiert nach `tx_id` (ein Speichern = ein Eintrag), alte Fassung wiederherstellen. Eingeladene sollen auch den Verlauf ihrer Sprachen sehen (heute nur Voll-Editoren)
+
+### Änderungsverlauf (`audit_log`)
+
+Läuft seit dem 02.01.2027 per Trigger in der Datenbank, unabhängig davon, woher eine Änderung kommt. Erfasst alle Inhalte und die Bearbeitungsrechte. Bewusst nicht: Zähler, Live-Räume und der Inhalt von Fehlermeldungen (persönliche Daten der Besucher).
 
 ## Datenbank
 

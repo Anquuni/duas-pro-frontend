@@ -9,7 +9,7 @@ Entschieden am 02.01.2027, kommt zuerst. Das alte Frontend bleibt live, bis das 
 - [ ] Liste mit Suche und Filter, Ziyarat, Sahifa, Sammlungen
 - [ ] Dua-Seite: drei Ansichten, Audio mit Vers-Sprung, Schriftgrößen, zweite Übersetzung, Teilen, Fehler melden
 - [ ] Gespeichert mit Offline, Login-Seite, Profil
-- [ ] Bearbeiten direkt in der Dua (Rechte aus `translation_editors`)
+- [ ] Admin zum Bearbeiten ([technik.md](technik.md)); in der Dua nur ein Link dorthin
 - [ ] Live-Lesung gleich nach dem neuen Modell, nicht das alte nachbauen ([live-lesung.md](live-lesung.md))
 - [ ] Blog nicht übernehmen
 
@@ -21,8 +21,11 @@ Entschieden am 02.01.2027, kommt zuerst. Das alte Frontend bleibt live, bis das 
 - [ ] Angemeldete Nutzer, gemerkte Duas und Einstellungen (liegen im Browser) übernehmen
 - [ ] Alter Service Worker wird sauber ersetzt, sonst sehen Stammnutzer weiter die alte Seite
 
-## Zu klären
+## Entschieden
 
-- [ ] Umschalten vor oder nach Ramadan (ca. 08.02.). Vorschlag: spätestens Ende Januar, sonst erst danach
-- [ ] Hosting: Vercel behalten oder Hetzner wie GoMosque
-- [ ] Neues Repo oder neuer Ordner im bestehenden
+- Es darf sich alles auf einmal ändern (02.01.2027), die Seite wird bisher kaum genutzt. Kein fester Termin, Ramadan ist keine Sperre
+
+## Vorschlag, noch zu bestätigen
+
+- Hosting: Hetzner statt Vercel, eigener kleiner Server (ca. 4–6 € im Monat) mit demselben Aufbau wie GoMosque (`deploy/`: Docker, Caddy, CI). Liefert auch die Live-Updates der App aus
+- Neuer Ordner im bestehenden Frontend-Repo
