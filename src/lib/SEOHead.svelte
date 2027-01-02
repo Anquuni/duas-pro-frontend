@@ -16,7 +16,7 @@
   const domain = new URL(page.url).hostname;
   const schemaType = $derived(type === SeoSchemaType.ORGANIZATION ? "Organization" : "WebPage");
   const imageKey = $derived(type === SeoSchemaType.ORGANIZATION ? "logo" : "image");
-  const currentUrl = PUBLIC_BASE_URL + page.url.pathname.toString();
+  const currentUrl = $derived(PUBLIC_BASE_URL + page.url.pathname);
   // Absolute PNG: social previews (WhatsApp, Facebook, X) ignore SVG and data URLs.
   const image = `${PUBLIC_BASE_URL}/og.png`;
   const jsonLd = $derived(
@@ -33,7 +33,7 @@
 <svelte:head>
   <title>{title} | {domain}</title>
   <meta name="description" content={description} />
-  <meta property="og_site_name" content={domain} />
+  <meta property="og:site_name" content={domain} />
   <meta property="og:url" content={currentUrl} />
   <meta property="og:type" content="website" />
   <meta property="og:title" content={title} />

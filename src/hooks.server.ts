@@ -50,7 +50,11 @@ export const languageRedirect: Handle = async ({ event, resolve }) => {
 
   // Redirect to the URL with the appropriate language prefix
   const redirectUrl = new URL(`/${language}${pathname}${event.url.search}`, event.url);
-  return Response.redirect(redirectUrl, 301);
+  // Temporary: the target depends on the visitor's language, browsers and search engines must not pin it
+  return new Response(null, {
+    status: 302,
+    headers: { location: redirectUrl.toString(), vary: "Accept-Language" },
+  });
 };
 
 export const replaceLangInHtmlTag: Handle = async ({ event, resolve }) => {

@@ -10,7 +10,8 @@ export async function GET() {
     { path: "", priority: 1.0 },
     { path: "duas", priority: 0.9 },
     { path: "collections", priority: 0.9 },
-    { path: "blog", priority: 0.9 },
+    { path: "ziyarat", priority: 0.9 },
+    { path: "sahifa-sajjadia", priority: 0.9 },
   ];
 
   const { data: response, error: fetchError } = await supabase.functions.invoke(`routes`);
@@ -90,7 +91,7 @@ export async function GET() {
       >
         ${pages.map((p) => buildUrlEntries(p.path, p.priority)).join("")}
         ${buildPageEntries("duas", duas)}
-        ${buildPageEntries("collection", collections)}
+        ${buildPageEntries("collections", collections)}
         ${buildBlogEntries(posts)}
       </urlset>`.trim(),
     {
