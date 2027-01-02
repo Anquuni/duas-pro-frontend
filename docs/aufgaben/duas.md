@@ -13,17 +13,16 @@ Gemeinsame Arbeitsliste für alle Sitzungen. Stand 02.01.2027. Was hier nicht st
 
 ## Fehlt
 
-| Paket                          | Inhalt                                                                           | Quelle auf duas.org                                                                                 | Umfang           | In Arbeit                                           |
-| ------------------------------ | -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | ---------------- | --------------------------------------------------- |
-| **B** vor Ramadan (ca. 08.02.) | Eigene Dua je Nacht 21–30                                                        | Mafatih al-Jinan (vollständig, s. u.), Zeilen mit Umschrift/Englisch aus `ramadan-day-21` bis `-30` | ca. 250 Zeilen   | „Fehlende Duas für Schaban und Ramadan“, 02.01.2027 |
-| **C** zurückgestellt           | Lange Tagesduas, Salawat, Tasbih                                                 | `ramadan-dua-daytime-daily`                                                                         | ca. 1.200 Zeilen |                                                     |
-| **C**                          | Erster Ramadan-Tag: nach Fadschr, Dua von Imam al-Kazim                          | `ramadan-amaal-dua-first-day`                                                                       | 119 Zeilen       |                                                     |
-| **D**                          | Sahifa-Anhang 56–61, siehe „Zu korrigieren“                                      | Dateien liegen vor                                                                                  | ca. 195 Zeilen   |                                                     |
-| **E**                          | 15 Munajat von Imam Zain al-Abidin: nur die erste ist da (`dua-munajat-taibeen`) | noch suchen                                                                                         | offen            |                                                     |
-| **E**                          | Taqibat (nach den Pflichtgebeten)                                                | `regular-after-salaat-taqibat` (Inhalt noch nicht geprüft)                                          | offen            |                                                     |
-| **F**                          | Mafatih al-Jinan: zuerst eine Liste der Lücken                                   |                                                                                                     | offen            |                                                     |
+| Paket                | Inhalt                                                                           | Quelle auf duas.org                                        | Umfang           | In Arbeit                                           |
+| -------------------- | -------------------------------------------------------------------------------- | ---------------------------------------------------------- | ---------------- | --------------------------------------------------- |
+| **C** zurückgestellt | Lange Tagesduas, Salawat, Tasbih                                                 | `ramadan-dua-daytime-daily`                                | ca. 1.200 Zeilen |                                                     |
+| **C**                | Erster Ramadan-Tag: nach Fadschr, Dua von Imam al-Kazim                          | `ramadan-amaal-dua-first-day`                              | 119 Zeilen       |                                                     |
+| **D**                | Sahifa-Anhang 56–61, siehe „Zu korrigieren“                                      | Dateien liegen vor                                         | ca. 195 Zeilen   | „Fehlende Duas für Schaban und Ramadan“, 02.01.2027 |
+| **E**                | 15 Munajat von Imam Zain al-Abidin: nur die erste ist da (`dua-munajat-taibeen`) | noch suchen                                                | offen            |                                                     |
+| **E**                | Taqibat (nach den Pflichtgebeten)                                                | `regular-after-salaat-taqibat` (Inhalt noch nicht geprüft) | offen            |                                                     |
+| **F**                | Mafatih al-Jinan: zuerst eine Liste der Lücken                                   |                                                            | offen            |                                                     |
 
-Achtung Paket B: Die Nachtdua bei `ramadan-day-29` beginnt wie die von Tag 28, und bei `ramadan-day-27` steht an dieser Stelle ein anderer Text ohne Übersetzung. Nicht ungeprüft übernehmen.
+Achtung bei duas.org: Auf den Seiten `ramadan-day-27` und `-29` stehen teils falsche Texte unter „Night Dua“.
 
 Zum Abgleichen: Mafatih al-Jinan als Text, Seite für Seite: `https://books.rafed.net/view.php?b_id=1731&page=305&type=c_fbook` (Ramadan ab Seite 236, Nachtduas 305–310). Nennt auch Anlass und Quellen.
 
@@ -45,10 +44,12 @@ Nicht importieren: `input-todo/20-alternative.json`, enthält offenbar fremde Te
 
 - Zeilen der Duas 152–163 auf Türkisch, Persisch und Urdu (vom User am 02.01.2027 zurückgestellt)
 - Ebenso die Duas 164–166 (Adeela, Sabaasab, Yastasheer): Titel und Beschreibung sind da, die Zeilen fehlen
-- Ebenso die Duas 167–180 (Paket A)
+- Ebenso die Duas 167–190 (Pakete A und B)
 
 ## Erledigt (02.01.2027)
 
 Schaban: Salawat, Munadschat, 3. Schaban, letztes Bittgebet von Imam Husain, Nacht des 15. Schaban mit Ziyarat, letzte Nacht. Ramadan: Tage 19, 21, 23, damit alle 30. Sahifa 37 und 45, damit 1–55 vollständig in der Sammlung. Yastasheer, Sabaasab, Adeela.
 
 Paket A (Duas 167–180): vier Duas zur Mondsichtung, fünf für jede Nacht bzw. die letzten zehn Nächte, drei weitere für die letzten zehn Nächte, „Waqsim li Hilman“ (21. Nacht), letzter Freitag.
+
+Paket B (Duas 181–190): je eine Dua für die Nächte 21–30.
