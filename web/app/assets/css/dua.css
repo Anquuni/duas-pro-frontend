@@ -264,6 +264,7 @@
 }
 
 .verse {
+  position: relative;
   border-block-end: 1px solid var(--line);
   scroll-margin-block: 90px 120px;
 }
@@ -351,14 +352,44 @@
   font-weight: 600;
 }
 
-.verse-actions {
-  padding-block-end: 16px;
+.verse-actions__more {
+  position: absolute;
+  inset-block-start: 64px;
+  inset-inline-start: 6px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.verse-actions__more:hover,
+.verse-actions__more[aria-expanded="true"] {
+  color: var(--link);
+}
+
+.verse-actions .chip--count {
+  margin-block-end: 16px;
+}
+
+/* Room for the number and the "…" below it, whether current or not: nothing moves while reading */
+.verse__body {
+  min-height: 112px;
+}
+
+.is-current .verse__repeat {
+  display: none;
 }
 
 .verse-actions__row {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  padding-block-end: 16px;
 }
 
 .chip--count {
@@ -428,8 +459,14 @@
   background: var(--surface);
 }
 
+.flow-meaning .verse-actions__more {
+  inset-block-start: 4px;
+  inset-inline: auto 6px;
+}
+
 .flow-meaning > p {
-  margin: 0 0 12px;
+  margin: 0 0 14px;
+  padding-inline-end: 44px;
   font-size: var(--size-text);
   line-height: 1.4;
 }

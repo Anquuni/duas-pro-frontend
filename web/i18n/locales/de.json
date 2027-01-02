@@ -113,7 +113,8 @@
     "close": "Schließen",
     "readingIn": "Sprache",
     "exit": "Vollbild verlassen",
-    "about": "Über diesen Text"
+    "about": "Über diesen Text",
+    "moreFor": "Mehr zu Vers {n}"
   },
   "narrator": {
     "prophet-muhammad": "Prophet Muhammad",

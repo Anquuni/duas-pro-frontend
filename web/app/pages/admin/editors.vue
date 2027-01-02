@@ -35,7 +35,7 @@ const label = ref("");
 const codes = ref<string[]>([]);
 const link = (token: string) => `${location.origin}${localePath(`/admin/invite/${token}`)}`;
 async function copy(token: string) {
-  await navigator.clipboard.writeText(link(token)).then(
+  await copyText(link(token)).then(
     () => show(t("dua.copied")),
     () => show(link(token)),
   );

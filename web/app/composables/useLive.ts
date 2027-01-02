@@ -62,7 +62,8 @@ export function useLive() {
     await client.realtime.setAuth();
     if (channel) await client.removeChannel(channel);
     const { role, code } = live.value;
-    const key = crypto.randomUUID();
+    // Not randomUUID(): browsers only have it on https, and we test over http in the local network
+    const key = Array.from(crypto.getRandomValues(new Uint8Array(12)), (n) => n.toString(16)).join("");
     const opened = client.channel(`room:${code}`, { config: { private: true, presence: { key } } });
     channel = opened;
     opened

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Dua, Line } from "~/composables/useDuas";
 
-/** What can be done with the current verse. */
+/** What can be done with the current verse, behind a small "…". */
 const props = defineProps<{ dua: Dua; line: Line; number: number; playing: boolean }>();
 const emit = defineEmits<{ play: []; report: [] }>();
 const { t, locale } = useI18n();
@@ -10,6 +10,8 @@ const { show } = useNotice();
 const localePath = useLocalePath();
 const { siteUrl } = useRuntimeConfig().public;
 
+/** Hidden behind "…": nothing but the text while reading */
+const open = ref(false);
 const count = ref(0);
 const all = ref<{ code: string; name: string; text: string }[] | null>(null);
 const loading = ref(false);
@@ -41,16 +43,25 @@ async function share() {
 
 <template>
   <div class="verse-actions">
-    <div class="verse-actions__row">
-      <button
-        v-if="line.repeat && line.repeat > 1"
-        type="button"
-        class="chip chip--count"
-        @click="count = count >= line.repeat ? 0 : count + 1"
-      >
-        <i class="pi" :class="count >= line.repeat ? 'pi-check' : 'pi-plus'" aria-hidden="true" />
-        {{ t("dua.counted", { n: count, total: line.repeat }) }}
-      </button>
+    <button
+      type="button"
+      class="verse-actions__more"
+      :aria-expanded="open"
+      :aria-label="t('dua.moreFor', { n: number })"
+      @click="open = !open"
+    >
+      <i class="pi pi-ellipsis-h" aria-hidden="true" />
+    </button>
+    <button
+      v-if="line.repeat && line.repeat > 1"
+      type="button"
+      class="chip chip--count"
+      @click="count = count >= line.repeat ? 0 : count + 1"
+    >
+      <i class="pi" :class="count >= line.repeat ? 'pi-check' : 'pi-plus'" aria-hidden="true" />
+      {{ t("dua.counted", { n: count, total: line.repeat }) }}
+    </button>
+    <div v-if="open" class="verse-actions__row">
       <button v-if="dua.recitations.length && !playing" type="button" class="chip" @click="emit('play')">
         <i class="pi pi-play" aria-hidden="true" />{{ t("dua.playHere") }}
       </button>
@@ -66,7 +77,7 @@ async function share() {
         <i class="pi pi-flag" aria-hidden="true" />{{ t("dua.report") }}
       </button>
     </div>
-    <dl v-if="all" class="verse-languages">
+    <dl v-if="open && all" class="verse-languages">
       <div v-for="l in all" :key="l.code">
         <dt>{{ l.name }}</dt>
         <dd :lang="l.code" dir="auto">{{ l.text }}</dd>
