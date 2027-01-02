@@ -1,14 +1,13 @@
 # Technik
 
-## Admin-Bereich
+## Bearbeiten und Admin
 
-Entscheidung (Vorschlag 02.01.2027): **beides**. Direkt in der Dua bleibt das Korrigieren einzelner Zeilen, weil man den Zusammenhang sieht. Die Admin-Seite ist für Überblick und Massenarbeit.
+Bewertung (02.01.2027): **Bearbeitet wird an einer Stelle, direkt in der Dua.** Dort sieht man Zusammenhang, Umschrift und Audio. Massenarbeit läuft in der Claude-Session. Eine zweite Bearbeitung als Tabelle lohnt sich erst, wenn mehrere Übersetzer regelmäßig ganze Duas durcharbeiten. Was fehlt, ist der Überblick.
 
-- [ ] Tabelle aller Duas: Sprachen vollständig?, Audio, Startzeiten, Tags, Beschreibung, zuletzt geändert
-- [ ] Je Dua eine Tabelle: Zeilen untereinander, Sprachen nebeneinander, bearbeiten wie in einer Tabellenkalkulation
-- [ ] Zeilen einfügen, löschen, verschieben, teilen; Tags und Sammlungen pflegen
-- [ ] Fehlermeldungen der Nutzer (`error_reports`) abarbeiten; heute gibt es dafür keine Ansicht
-- [ ] Änderungsverlauf mit alter Fassung wie `audit_log` bei GoMosque; heute steht nur da, wer zuletzt geändert hat
+- [ ] Admin-Übersicht, nur lesen und verlinken: je Dua Sprachen vollständig?, Audio, Startzeiten, Tags, zuletzt geändert; Klick öffnet die Dua im Bearbeiten-Modus
+- [ ] Fehlermeldungen der Nutzer (`error_reports`) als Liste mit Link zur Zeile; heute gibt es dafür keine Ansicht
+- [ ] Änderungsverlauf mit alter Fassung wie `audit_log` bei GoMosque, **bevor** weitere Übersetzer dazukommen; heute steht nur da, wer zuletzt geändert hat
+- [ ] Später, bei Bedarf: Zeilen-Tabelle mit Sprachen nebeneinander
 
 ## Datenbank
 
@@ -22,6 +21,6 @@ Entscheidung (Vorschlag 02.01.2027): **beides**. Direkt in der Dua bleibt das Ko
 - [ ] Hydration-Warnung auf allen geprüften Seiten (Server- und Browser-Ausgabe weichen ab), bestand schon vor dem 02.01.2027
 - [ ] Seiten für Dua und Ziyarat zusammenlegen
 - [ ] 64 Lint-Warnungen
-- [ ] SvelteKit 3 nur, falls wir nicht auf Nuxt umziehen (braucht Vite 7, adapter-vercel 7; Svelte ist bis dahin auf `~5.55.10` festgelegt)
+- SvelteKit 3 entfällt durch den Umzug auf Nuxt
 - [ ] Edge Functions behalten; die Seiten sind seit dem 28.12.2026 schnell genug
 - [ ] Nicht committete Daten in `duas-pro-scripts` sichten (`input-*`, `output-*`, `registrations_*`)

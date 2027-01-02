@@ -30,7 +30,7 @@ For local testing against production data (read-only): `npx vite dev --mode prod
 
 ## Git & Deploy
 
-- Commit directly on `main`, small topical commits (`feat(dua): …`, `fix: …`, `perf: …`). Push only when the user asks.
+- Commit directly on `main`, small topical commits (`feat(dua): …`, `fix: …`, `perf: …`). Pushing is allowed any time without asking (2027-01-02) once check, lint and build are green; verify live afterwards.
 - Push to `main` = production deploy on Vercel (project `duas-pro/duas-pro-frontend`).
 - If a change needs new DB migrations or RPCs, push `../shia-duas-api` first and wait for its GitHub Action, then the frontend.
 - Vercel: functions run in `fra1` next to Supabase (eu-central-1), runtime Node 24 (`svelte.config.js`, `engines` in `package.json`). Env vars via `npx vercel env …` (the CLI is linked; `vercel link` appends a token to `.env.local`, remove it).
