@@ -11,15 +11,20 @@ const translations: Record<string, Record<string, unknown>> = { ar, de, en, fa, 
 
 export const locales = Object.keys(translations);
 
+function lookup(locale: string, key: string): unknown {
+  let value: unknown = translations[locale];
+  for (const part of key.split(".")) {
+    value = (value as Record<string, unknown>)?.[part];
+  }
+  return value;
+}
+
 function translate(locale: string, key: string, vars: Record<string, string | number | null | undefined>): string {
   if (!key) throw new Error("no key provided to $t()");
   if (!locale) throw new Error(`no locale provided for key "${key}"`);
 
-  const parts = key.split(".");
-  let value: unknown = translations[locale];
-  for (const part of parts) {
-    value = (value as Record<string, unknown>)?.[part];
-  }
+  // New texts are written in German first and translated later
+  let value = lookup(locale, key) ?? lookup("de", key);
 
   if (typeof value !== "string") throw new Error(`no translation found for ${locale}.${key}`);
 
