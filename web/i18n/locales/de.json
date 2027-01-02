@@ -172,7 +172,14 @@
       "iftar": "Zum Fastenbrechen",
       "prayers": "Nach den Gebeten",
       "dates": "An bestimmten Tagen",
-      "more": "Im ganzen Monat"
+      "more": "Im ganzen Monat",
+      "beforePrayer": "Vor dem Gebet",
+      "afterPrayer": "Nach jedem Pflichtgebet",
+      "byPrayer": "Nach einem bestimmten Gebet"
+    },
+    "daily-prayers": {
+      "title": "Tägliche Gebete",
+      "text": "Duas vor und nach den Pflichtgebeten, für jeden Tag."
     },
     "shaban": {
       "title": "Schaban",

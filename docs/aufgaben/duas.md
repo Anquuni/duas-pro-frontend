@@ -18,7 +18,6 @@ Gemeinsame Arbeitsliste für alle Sitzungen. Stand 02.01.2027. Was hier nicht st
 | **C** zurückgestellt | Lange Tagesduas, Salawat, Tasbih                                                 | `ramadan-dua-daytime-daily`                                | ca. 1.200 Zeilen |           |
 | **C**                | Erster Ramadan-Tag: nach Fadschr, Dua von Imam al-Kazim                          | `ramadan-amaal-dua-first-day`                              | 119 Zeilen       |           |
 | **E**                | 15 Munajat von Imam Zain al-Abidin: nur die erste ist da (`dua-munajat-taibeen`) | noch suchen                                                | offen            |           |
-| **E**                | Tägliche Duas vor und nach den Pflichtgebeten (Wudu, Adhan/Iqama, Taqibat je Gebet) | `common-taqeebat-after-obligatory-salaat`, `101-dua`; Mafatih S. 53–64 und 723–724 | 16 Duas | Claude, 02.01.2027 |
 | **F**                | Mafatih al-Jinan: zuerst eine Liste der Lücken                                   |                                                            | offen            |           |
 
 Achtung bei duas.org: Auf den Seiten `ramadan-day-27` und `-29` stehen teils falsche Texte unter „Night Dua“.
@@ -42,6 +41,8 @@ Nicht importieren: `input-todo/20-alternative.json`, enthält offenbar fremde Te
 - Ebenso alle danach angelegten Duas (Pakete A, B, D)
 
 ## Erledigt (02.01.2027)
+
+Tägliche Gebete (197–211): Wudu, vor dem Gebet, Adhan/Iqama, Tasbih, Taqibat allgemein und je Gebetszeit. `dua-wahda` ist die Tahlil nach jedem Gebet, deshalb nicht doppelt angelegt. Nicht übernommen: Koranverse, Ghufaila, die 100-mal-Formeln nach Fadschr.
 
 Schaban: Salawat, Munadschat, 3. Schaban, letztes Bittgebet von Imam Husain, Nacht des 15. Schaban mit Ziyarat, letzte Nacht. Ramadan: Tage 19, 21, 23, damit alle 30. Sahifa 37 und 45, damit 1–55 vollständig in der Sammlung. Yastasheer, Sabaasab, Adeela.
 

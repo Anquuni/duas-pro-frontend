@@ -38,6 +38,38 @@ const isQadr = on(79, (t) => QADR.includes(t.day ?? 0));
 export const ramadanDay = (slug: string) => Number(/^dua-ramadan-(\d+)$/.exec(slug)?.[1] ?? 0);
 
 export const COLLECTIONS: Collection[] = [
+  {
+    slug: "daily-prayers",
+    icon: "sunrise",
+    groups: [
+      {
+        label: "beforePrayer",
+        match: slugs(["dua-wudu", "dua-before-prayer", "dua-between-adhan-iqamah", "dua-after-iqamah"]),
+      },
+      {
+        label: "afterPrayer",
+        match: slugs([
+          "tasbih-fatima-zahra",
+          "dua-wahda",
+          "dua-allahumma-anta-as-salam",
+          "dua-allahumma-ihdini-min-indik",
+          "dua-ilahi-hadhihi-salati",
+          "dua-allahumma-inna-maghfirataka",
+        ]),
+      },
+      {
+        label: "byPrayer",
+        match: slugs([
+          "dua-after-fajr",
+          "dua-after-fajr-maghrib",
+          "dua-after-dhuhr",
+          "dua-after-asr",
+          "dua-after-maghrib",
+          "dua-after-isha",
+        ]),
+      },
+    ],
+  },
   { slug: "shaban", icon: "crescent", month: 8, groups: [{ match: on(78) }] },
   {
     slug: "ramadan",
