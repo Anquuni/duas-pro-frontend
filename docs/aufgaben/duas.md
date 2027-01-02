@@ -25,7 +25,6 @@ Gemeinsame Arbeitsliste für alle Sitzungen. Stand 02.01.2027. Was hier nicht st
 | **E**                          | 15 Munajat von Imam Zain al-Abidin: nur die erste ist da (`dua-munajat-taibeen`) | noch suchen                                                            | offen                                      |                                                     |
 | **E**                          | Taqibat (nach den Pflichtgebeten)                                                | `regular-after-salaat-taqibat` (Inhalt noch nicht geprüft)             | offen                                      |                                                     |
 | **F**                          | Mafatih al-Jinan: zuerst eine Liste der Lücken                                   |                                                                        | offen                                      |                                                     |
-| **G**                          | Dua Yastasheer, Dua Sabaasab, Dua Adeela                                         | `dua-yastasheer`, `sabaasab.htm`, `mobile/dua-adeelah.html`            | noch offen                                 | „Yastasheer, Sabaasab, Adeela“, 02.01.2027          |
 
 Achtung Paket B: Die Nachtdua bei `ramadan-day-29` beginnt wie die von Tag 28, und bei `ramadan-day-27` steht an dieser Stelle ein anderer Text ohne Übersetzung. Nicht ungeprüft übernehmen.
 
@@ -46,7 +45,8 @@ Nicht importieren: `input-todo/20-alternative.json`, enthält offenbar fremde Te
 ## Später
 
 - Zeilen der Duas 152–163 auf Türkisch, Persisch und Urdu (vom User am 02.01.2027 zurückgestellt)
+- Ebenso die Duas 164–166 (Adeela, Sabaasab, Yastasheer): Titel und Beschreibung sind da, die Zeilen fehlen
 
 ## Erledigt (02.01.2027)
 
-Schaban: Salawat, Munadschat, 3. Schaban, letztes Bittgebet von Imam Husain, Nacht des 15. Schaban mit Ziyarat, letzte Nacht. Ramadan: Tage 19, 21, 23, damit alle 30. Sahifa 37 und 45, damit 1–55 vollständig in der Sammlung.
+Schaban: Salawat, Munadschat, 3. Schaban, letztes Bittgebet von Imam Husain, Nacht des 15. Schaban mit Ziyarat, letzte Nacht. Ramadan: Tage 19, 21, 23, damit alle 30. Sahifa 37 und 45, damit 1–55 vollständig in der Sammlung. Yastasheer, Sabaasab, Adeela.
