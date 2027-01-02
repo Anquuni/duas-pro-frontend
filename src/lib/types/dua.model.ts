@@ -10,7 +10,7 @@ export type DuaLine = {
 
 export type Dua = {
   slug: string;
-  image_url: string;
+  image_url: string | null;
   languages: string[];
   title: { [key: string]: string };
   description: { [key: string]: string | null };

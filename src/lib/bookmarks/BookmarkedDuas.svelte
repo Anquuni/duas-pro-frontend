@@ -12,7 +12,9 @@
         <a
           href="/{$settingsStore.systemLanguage}/duas/{dua.slug}"
           class="relative h-20 w-32 flex-shrink-0 overflow-hidden rounded-lg shadow transition-transform active:scale-95">
-          <img src={dua.image_url} alt={dua.title["translit"]} class="absolute inset-0 h-full w-full object-cover" />
+          {#if dua.image_url}
+            <img src={dua.image_url} alt={dua.title["translit"]} class="absolute inset-0 h-full w-full object-cover" />
+          {/if}
           <div class="absolute inset-0 bg-black/50"></div>
           <div class="relative z-10 flex h-full flex-col justify-end p-2">
             <span class="line-clamp-2 text-xs font-semibold leading-tight text-white">

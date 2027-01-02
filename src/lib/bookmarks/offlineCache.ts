@@ -5,7 +5,7 @@ import { settingsStore } from "$lib/settings/settings.store";
 export const BOOKMARK_CACHE = "duas-pro-bookmarks";
 const MANIFEST_PREFIX = "/_bookmark_manifest/";
 
-export async function cacheBookmarkContent(slug: string, imageUrl: string, audioUrls: string[] = []) {
+export async function cacheBookmarkContent(slug: string, imageUrl: string | null, audioUrls: string[] = []) {
   if (!browser || !("caches" in window)) return;
 
   const lang = get(settingsStore).systemLanguage;

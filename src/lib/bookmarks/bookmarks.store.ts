@@ -5,7 +5,7 @@ import { cacheBookmarkContent, uncacheBookmarkContent } from "./offlineCache";
 export interface BookmarkedDua {
   slug: string;
   title: { [key: string]: string };
-  image_url: string;
+  image_url: string | null;
 }
 
 function loadBookmarks(): BookmarkedDua[] {

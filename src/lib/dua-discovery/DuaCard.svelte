@@ -55,10 +55,10 @@
     {/if}
     <CardHeader
       class={cn(
-        "h-30 relative bg-cover bg-center py-8",
+        "h-30 relative bg-slate-700 bg-cover bg-center py-8",
         "before:absolute before:inset-0 before:z-10 before:bg-black/50 before:content-['']",
       )}
-      style="background-image: url({dua.image_url});">
+      style={dua.image_url ? `background-image: url(${dua.image_url});` : undefined}>
       <div class="relative z-20 flex items-start justify-between">
         <div>
           <CardTitle class="text-xl font-semibold text-white">{dua.title["translit"]}</CardTitle>
