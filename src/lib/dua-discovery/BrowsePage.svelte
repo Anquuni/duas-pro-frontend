@@ -3,6 +3,7 @@
   import FilterPanel from "$lib/dua-discovery/FilterPanel.svelte";
   import SeoHead from "$lib/SEOHead.svelte";
   import { t } from "$lib/translations/i18n";
+  import { onDestroy, untrack } from "svelte";
   import * as Sheet from "$lib/components/ui/sheet/index.js";
   import { page } from "$app/state";
   import { goto } from "$app/navigation";
@@ -25,18 +26,32 @@
 
   let selectedTypes = $derived(page.url.searchParams.getAll("types"));
   let filterPanelOpen = $state(false);
-  // follows the URL, but the input may overwrite it while typing
-  let searchTerm = $derived(page.url.searchParams.get("search-word") ?? "");
+  const urlSearchTerm = $derived(page.url.searchParams.get("search-word") ?? "");
+  let searchTerm = $state(untrack(() => urlSearchTerm));
+  // The term we navigated to ourselves: results arriving for it must not reset
+  // what has been typed in the meantime.
+  let submittedTerm = untrack(() => urlSearchTerm);
 
   let debounceTimer: ReturnType<typeof setTimeout>;
+
+  // Follow changes from outside the input (back button, links)
+  $effect(() => {
+    if (urlSearchTerm === submittedTerm) return;
+    clearTimeout(debounceTimer);
+    submittedTerm = urlSearchTerm;
+    searchTerm = urlSearchTerm;
+  });
+
+  onDestroy(() => clearTimeout(debounceTimer));
 
   function handleSearchInput() {
     clearTimeout(debounceTimer);
     debounceTimer = setTimeout(() => {
       // eslint-disable-next-line svelte/prefer-svelte-reactivity -- local temporary, not state
       const params = new URLSearchParams(page.url.searchParams);
-      if (searchTerm.trim()) {
-        params.set("search-word", searchTerm.trim());
+      submittedTerm = searchTerm.trim();
+      if (submittedTerm) {
+        params.set("search-word", submittedTerm);
       } else {
         params.delete("search-word");
       }
