@@ -24,8 +24,11 @@ Entschieden am 02.01.2027, kommt zuerst. Das alte Frontend bleibt live, bis das 
 ## Entschieden
 
 - Es darf sich alles auf einmal ändern (02.01.2027), die Seite wird bisher kaum genutzt. Kein fester Termin, Ramadan ist keine Sperre
+- Hosting: Hetzner statt Vercel, eigener kleiner Server (ca. 4–6 € im Monat), Aufbau wie GoMosque (`gomosque-app/deploy/` und `docs/DEPLOY.md`: Docker, Caddy, CI, Monitoring). Liefert auch die Live-Updates der App aus. Vercel bleibt, bis umgeschaltet ist
+- Das neue Frontend kommt in einen neuen Ordner im bestehenden Frontend-Repo
 
-## Vorschlag, noch zu bestätigen
+## Reihenfolge der Sessions
 
-- Hosting: Hetzner statt Vercel, eigener kleiner Server (ca. 4–6 € im Monat) mit demselben Aufbau wie GoMosque (`deploy/`: Docker, Caddy, CI). Liefert auch die Live-Updates der App aus
-- Neuer Ordner im bestehenden Frontend-Repo
+1. **Eine** Session baut zuerst Grundgerüst, Theme, Startseite, Menü und Footer. Der User schaut sich die Gestaltung an, bevor weitere Seiten folgen
+2. Danach lassen sich Dua-Seite, Admin und Live-Lesung getrennt bauen
+3. Inhalte ([inhalte.md](inhalte.md)) sind unabhängig vom Umzug und können jederzeit in einer eigenen Session laufen
