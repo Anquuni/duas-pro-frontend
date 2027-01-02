@@ -6,8 +6,7 @@ Entschieden am 02.01.2027, kommt zuerst. Das alte Frontend bleibt live, bis das 
 
 Gestaltung am 02.01.2027 freigegeben. Gebaut (02.01.2027): alle Seiten, auf Deutsch. Startseite, Listen mit Suche und Filter, Dua-Seite, Gespeichert mit Offline, Login, Profil, Live-Lesung, Admin, Infoseiten, Sitemap. Der Blog wird nicht übernommen.
 
-- [ ] User: Seiten ansehen und einmal mit echtem Konto durchspielen: anmelden, Raum starten, mit zweitem Handy mitlesen, im Admin einen Text ändern. Automatisch geprüft ist das nur mit nachgestelltem Konto, damit keine Testdaten in der Produktion landen
-- [ ] Erstes Admin-Konto freischalten: `translation_editors` ist leer, bisher darf niemand bearbeiten. Danach lädt dieses Konto weitere im Admin ein
+- [ ] User: Seiten ansehen und im Admin (Konto admin@kawtharstudio.com) einmal einen Text ändern. Live-Lesung mit echtem Konto klappt (02.01.2027)
 - [ ] Andere Sprachen mit `/translate`. Bis dahin leiten `/en/…`, `/ar/…` usw. auf Deutsch um (`web/server/middleware/language.ts`). Neue Sprache auch dort und in `web/server/routes/sitemap.xml.ts` eintragen
 - [ ] Server bei Hetzner, dann umschalten
 
