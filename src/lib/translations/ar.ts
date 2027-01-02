@@ -216,6 +216,7 @@ export default {
     save: "حفظ",
   },
   audio: {
+    "load-error": "تعذّر تحميل الصوت. يرجى المحاولة مرة أخرى.",
     speed: "سرعة التشغيل",
     "back-to-settings": "العودة إلى الإعدادات",
     reciter: "القارئ",

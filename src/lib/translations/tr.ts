@@ -218,6 +218,7 @@ export default {
     save: "Kaydet",
   },
   audio: {
+    "load-error": "Ses yüklenemedi. Lütfen tekrar deneyin.",
     speed: "Hız",
     "back-to-settings": "Ayarlar sayfasına geri dön",
     reciter: "Okuyucu",

@@ -218,6 +218,7 @@ export default {
     save: "Save",
   },
   audio: {
+    "load-error": "The audio could not be loaded. Please try again.",
     speed: "Playback Speed",
     "back-to-settings": "Back to Settings",
     reciter: "Reciter",

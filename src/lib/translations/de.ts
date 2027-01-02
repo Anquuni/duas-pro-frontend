@@ -220,6 +220,7 @@ export default {
     save: "Speichern",
   },
   audio: {
+    "load-error": "Audio konnte nicht geladen werden. Bitte versuche es erneut.",
     speed: "Geschwindigkeit",
     "back-to-settings": "Zurück zu den Einstellungen",
     reciter: "Rezitator",

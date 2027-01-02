@@ -217,6 +217,7 @@ export default {
     save: "ذخیره",
   },
   audio: {
+    "load-error": "بارگذاری صوت ممکن نشد. لطفاً دوباره تلاش کنید.",
     speed: "سرعت پخش",
     "back-to-settings": "بازگشت به تنظیمات",
     reciter: "قاری",

@@ -18,10 +18,11 @@
     SkipForward,
   } from "@lucide/svelte";
   import { toast } from "svelte-sonner";
+  import { t } from "$lib/translations/i18n";
   import { settingsStore } from "$lib/settings/settings.store";
   import type { DuaRecitation, DuaRecitationDetail } from "$lib/types/dua.model";
   import AudioSettingsPopover from "./AudioSettingsPopover.svelte";
-  import { onMount, onDestroy, untrack } from "svelte";
+  import { onMount, untrack } from "svelte";
   import { requestWakeLock, releaseWakeLock } from "../wakeLock";
 
   // Input from parent component
@@ -59,7 +60,7 @@
   currentReciter = untrack(() => reciters[0]?.full_name_tl ?? null);
 
   onMount(() => {
-    duaStore.subscribe((duaSettings) => {
+    const unsubscribe = duaStore.subscribe((duaSettings) => {
       if (!isProgressUpdate) {
         seekToVerse(duaSettings.currentVerse);
       }
@@ -69,18 +70,22 @@
       // Nur wenn keine Eingabe aktiv ist
       const tag = (e.target as HTMLElement)?.tagName?.toLowerCase();
       const isTyping = tag === "input" || tag === "textarea" || (e.target as HTMLElement)?.isContentEditable;
-      if (isTyping) return;
-
-      e.preventDefault(); // Verhindert Scrollen
+      // Leave shortcuts (Cmd+F, Ctrl+R …) to the browser
+      if (isTyping || e.metaKey || e.ctrlKey || e.altKey) return;
+      // Space activates a focused button or link; do not also toggle playback
+      if (e.code === "Space" && (e.target as HTMLElement)?.closest?.("button, a, [role='button']")) return;
 
       switch (e.code) {
         case "Space":
+          e.preventDefault(); // no page scroll
           togglePlay();
           break;
         case "ArrowLeft":
+          e.preventDefault();
           previousVerse();
           break;
         case "ArrowRight":
+          e.preventDefault();
           nextVerse();
           break;
       }
@@ -88,9 +93,10 @@
 
     window.addEventListener("keydown", handleKeyDown);
 
-    onDestroy(() => {
+    return () => {
+      unsubscribe();
       window.removeEventListener("keydown", handleKeyDown);
-    });
+    };
   });
 
   function formatTime(timeInSeconds: number): string {
@@ -198,6 +204,7 @@
       isLoading = true;
       await fetchAudio();
       isLoading = false;
+      if (!audioData) return;
     }
     syncMode = !syncMode;
   }
@@ -254,6 +261,10 @@
         `Error while fetching audio ${selectedRecitation.uuid} with recitator ${currentReciter} for dua ${dua.slug}: ${error}`,
       );
     }
+    if (error || !data?.data) {
+      toast.error($t("audio.load-error"));
+      return;
+    }
 
     audioData = data.data;
     if (data.data.audio_high_quality_url) {
@@ -292,6 +303,10 @@
     isLoading = true;
     if (!audio) {
       await fetchAudio();
+      if (!audio) {
+        isLoading = false;
+        return;
+      }
     }
 
     if (isPlaying) {

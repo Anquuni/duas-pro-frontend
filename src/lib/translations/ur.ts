@@ -217,6 +217,7 @@ export default {
     save: "محفوظ کریں",
   },
   audio: {
+    "load-error": "آڈیو لوڈ نہیں ہو سکی۔ براہ کرم دوبارہ کوشش کریں۔",
     speed: "رفتار",
     "back-to-settings": "واپس سیٹنگز پر",
     reciter: "قاری",
