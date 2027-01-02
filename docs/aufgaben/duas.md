@@ -25,6 +25,7 @@ Gemeinsame Arbeitsliste für alle Sitzungen. Stand 02.01.2027. Was hier nicht st
 | **E**                          | 15 Munajat von Imam Zain al-Abidin: nur die erste ist da (`dua-munajat-taibeen`) | noch suchen                                                            | offen                                      |                                                     |
 | **E**                          | Taqibat (nach den Pflichtgebeten)                                                | `regular-after-salaat-taqibat` (Inhalt noch nicht geprüft)             | offen                                      |                                                     |
 | **F**                          | Mafatih al-Jinan: zuerst eine Liste der Lücken                                   |                                                                        | offen                                      |                                                     |
+| **G**                          | Dua Yastasheer, Dua Sabaasab, Dua Adeela                                         | `dua-yastasheer`, `sabaasab.htm`, `mobile/dua-adeelah.html`            | noch offen                                 | „Yastasheer, Sabaasab, Adeela“, 02.01.2027          |
 
 Achtung Paket B: Die Nachtdua bei `ramadan-day-29` beginnt wie die von Tag 28, und bei `ramadan-day-27` steht an dieser Stelle ein anderer Text ohne Übersetzung. Nicht ungeprüft übernehmen.
 
