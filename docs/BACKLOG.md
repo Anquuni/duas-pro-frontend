@@ -10,9 +10,9 @@ Startseite, Menü, Footer, Filter, Login, Infoseiten und App werden ohnehin neu 
 
 1. **Umzug auf Nuxt** → [umzug-nuxt.md](aufgaben/umzug-nuxt.md), Gestaltung und neue Seiten → [seiten-design.md](aufgaben/seiten-design.md)
 2. Parallel, weil nicht vom Umzug abhängig: Inhalte für Schaban (ca. 09./10.01.) und Ramadan (ca. 08.02.) → [inhalte.md](aufgaben/inhalte.md)
-3. Live-Lesung unabhängig von einer Dua → [live-lesung.md](aufgaben/live-lesung.md)
+3. Live-Lesung mit echtem Konto ausprobieren → [live-lesung.md](aufgaben/live-lesung.md)
 4. App mit Live-Updates → [app.md](aufgaben/app.md)
-5. Admin: Übersicht, Bearbeiten, Einladungen, Verlauf → [technik.md](aufgaben/technik.md)
+5. Admin: Rest (Startzeiten, Tags, Sammlungen) → [technik.md](aufgaben/technik.md)
 
 Laufend: [seo.md](aufgaben/seo.md), [technik.md](aufgaben/technik.md)
 

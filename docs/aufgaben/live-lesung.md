@@ -1,13 +1,8 @@
 # Live-Lesung unabhängig von einer Dua
 
-**Ziel:** Ein Raum gehört nicht mehr zu einer Dua. Der Host wechselt die Dua während der Lesung, und alle Teilnehmer landen automatisch auf der neuen Seite, jeder in seiner Sprache.
+Im neuen Frontend gebaut (02.01.2027), das alte nutzt bis zum Umschalten weiter seinen eigenen Kanal.
 
-**Heute:** Der Raum hat zwar einen festen Code, startet aber auf der Dua-Seite. `beforeNavigate` in `DuaDetailPage.svelte` verlässt ihn bei jedem Seitenwechsel. Übertragen wird nur der Vers.
+**So läuft es:** Ein Raum gehört zu keiner Dua. Der Vorleser startet ihn unter `/live`, blättert oder wechselt die Dua, alle anderen folgen. Senden geht nur über `set_live_state()`, das den Besitzer prüft; Teilnehmer hören auf dem privaten Kanal `room:CODE` zu und werden gezählt. Der letzte Stand liegt im Raum, damit Nachzügler richtig landen. Wer selbst blättert, folgt nicht mehr und kommt mit „Zum Vorleser“ zurück. Code: `web/app/composables/useLive.ts`.
 
-- [ ] Eigene Seite „Live“: Raum erstellen, per Code beitreten, eigene Räume
-- [ ] Verbindung in das Root-Layout verlegen, damit sie Seitenwechsel übersteht; Leiste „Du bist im Raum …“ mit Verlassen
-- [ ] Ereignis `dua-changed` mit Slug und Vers, Teilnehmer wechseln per `goto`. Wer „Host folgen“ ausgeschaltet hat, bekommt nur einen Hinweis
-- [ ] Aktuelle Dua im Raum speichern, damit Nachzügler richtig landen. `dua_slug` und `dua_title` dürfen dann leer sein (Migration)
-- [ ] Ablauf vorbereiten: mehrere Duas in Reihenfolge, z. B. für einen Donnerstagabend
-- [ ] **Sicherheit:** Wer den Code kennt, kann sich mit `?isHost=true` selbst zum Host machen. Private Realtime-Kanäle mit Berechtigung, senden darf nur der Besitzer des Raums
-- [ ] Auch für Ziyarat (heute fehlt dort die Raumzuordnung)
+- [ ] Mit echtem Konto und zwei Geräten ausprobieren (User)
+- [ ] Nach dem Umschalten in Supabase unter Realtime öffentliche Kanäle abschalten, sonst bleibt der alte, ungeschützte Weg offen

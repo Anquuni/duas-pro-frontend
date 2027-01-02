@@ -34,8 +34,8 @@ useSeoMeta({ robots: "noindex" });
 
       <h2>4. Speicher auf deinem Gerät</h2>
       <p>
-        Ansicht, Schriftgrößen, Sprachen und gemerkte Duas speichert dein Browser auf deinem Gerät, damit sie beim
-        nächsten Besuch noch da sind. Du kannst sie in den Einstellungen deines Browsers jederzeit löschen.
+        Ansicht, Schriftgrößen, Sprachen und gemerkte Duas samt Aufnahme speichert dein Browser auf deinem Gerät, damit
+        sie beim nächsten Besuch noch da sind. Du kannst sie in den Einstellungen deines Browsers jederzeit löschen.
         Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG (von dir gewünschte Funktion).
       </p>
 
@@ -43,15 +43,16 @@ useSeoMeta({ robots: "noindex" });
       <p>
         Für eigene Räume der Live-Lesung kannst du dich mit deiner E-Mail-Adresse anmelden. Wir speichern sie bei
         Supabase und schicken dir einen Code zum Anmelden. Damit du angemeldet bleibst, setzen wir technisch nötige
-        Cookies. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Schreib uns, wenn wir dein Konto löschen sollen.
+        Cookies. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Im Profil kannst du dein Konto jederzeit samt deinen
+        Räumen löschen.
       </p>
 
       <h2>6. Live-Lesung</h2>
       <p>
         Nimmst du an einer Live-Lesung teil, hält dein Gerät während der Lesung eine Verbindung zu Supabase. Darüber
         erfährt es den aktuellen Vers, und der Raum sieht, wie viele Geräte verbunden sind, aber nicht, wer du bist.
-        Legst du einen Raum an, speichern wir dessen Namen, Code und Zeitplan. Name und Code sieht jeder, der den Raum
-        öffnet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.
+        Legst du einen Raum an, speichern wir dessen Namen, Code, Programm und den aktuellen Vers. Das sieht jeder, der
+        den Raum öffnet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.
       </p>
 
       <h2>7. Fehler melden und Kontakt</h2>

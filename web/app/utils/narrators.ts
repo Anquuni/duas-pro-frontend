@@ -1,0 +1,16 @@
+export const NARRATORS = [
+  "prophet-muhammad",
+  "lady-fatimah",
+  "imam-ali",
+  "imam-hasan",
+  "imam-hussain",
+  "imam-sajjad",
+  "imam-baqir",
+  "imam-sadiq",
+  "imam-kadhim",
+  "imam-ridha",
+  "imam-jawad",
+  "imam-hadi",
+  "imam-askari",
+  "imam-mahdi",
+];

@@ -18,4 +18,7 @@ pnpm build:app         # statische Fassung für die App (.output-app/public)
 - **Betreiber** im Impressum kommt aus `NUXT_PUBLIC_LEGAL_NAME` und `NUXT_PUBLIC_LEGAL_ADDRESS`, weil das Repo öffentlich ist.
 - **Einstellungen** in `useSettings` nutzen denselben `localStorage`-Eintrag wie das alte Frontend.
 - **PrimeVue-Komponenten** vor der Nutzung in `nuxt.config.ts` unter `components.include` eintragen.
-- `app/pages/[...path].vue` ist der Platzhalter für noch fehlende Seiten; vor dem Umschalten löschen.
+- **Lesen**: `useReader` hält Dua und Vers. Seite, Audio (`usePlayer`) und Live-Lesung (`useLive`) bewegen ihn und folgen einander.
+- **Offline**: `useSaved` legt Seite, Dateien und Aufnahme gemerkter Duas ab, `public/service-worker.js` antwortet daraus. Nur im Build aktiv, nicht mit `pnpm dev`.
+- **Anmeldung** nur im Browser (`useAuth`); der Supabase-Client wird erst geladen, wenn ihn jemand braucht.
+- **Neue Sprache**: `nuxt.config.ts`, `server/middleware/language.ts` und `server/routes/sitemap.xml.ts`.

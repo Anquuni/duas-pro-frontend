@@ -4,25 +4,20 @@ Entschieden am 02.01.2027, kommt zuerst. Das alte Frontend bleibt live, bis das 
 
 ## Schritte
 
-Gestaltung am 02.01.2027 freigegeben. Gebaut: Startseite, Menü, Footer, Einstellungen, Sammlungen, Infoseiten, Impressum, Datenschutz (Entwurf).
+Gestaltung am 02.01.2027 freigegeben. Gebaut (02.01.2027): alle Seiten, auf Deutsch. Startseite, Listen mit Suche und Filter, Dua-Seite, Gespeichert mit Offline, Login, Profil, Live-Lesung, Admin, Infoseiten, Sitemap. Der Blog wird nicht übernommen.
 
-- [ ] Liste mit Suche und Filter, Ziyarat, Sahifa
-- [ ] Dua-Seite: drei Ansichten, Audio mit Vers-Sprung, Schriftgrößen, zweite Übersetzung, Teilen, Fehler melden
-- [ ] Gespeichert mit Offline, Login-Seite, Profil
-- [ ] Admin zum Bearbeiten ([technik.md](technik.md)); in der Dua nur ein Link dorthin
-- [ ] Live-Lesung gleich nach dem neuen Modell, nicht das alte nachbauen ([live-lesung.md](live-lesung.md))
-- [ ] Blog nicht übernehmen
+- [ ] User: Seiten ansehen und einmal mit echtem Konto durchspielen: anmelden, Raum starten, mit zweitem Handy mitlesen, im Admin einen Text ändern. Automatisch geprüft ist das nur mit nachgestelltem Konto, damit keine Testdaten in der Produktion landen
+- [ ] Andere Sprachen mit `/translate`. Bis dahin leiten `/en/…`, `/ar/…` usw. auf Deutsch um (`web/server/middleware/language.ts`). Neue Sprache auch dort und in `web/server/routes/sitemap.xml.ts` eintragen
+- [ ] Server bei Hetzner, dann umschalten
 
 ## Darf beim Umschalten nicht kaputtgehen
 
-- [ ] Alle Adressen der Sitemap antworten gleich (automatischer Vergleich alt gegen neu: Status, Titel, Canonical, Übersetzung im HTML)
-- [ ] Parameter in geteilten Links: `verse`, `view`, `lang2`, `code`
-- [ ] Gedruckte QR-Codes der Live-Räume (`/…/live/CODE`)
-- [ ] Angemeldete Nutzer, gemerkte Duas und Einstellungen (liegen im Browser) übernehmen
-- [ ] Alter Service Worker wird sauber ersetzt, sonst sehen Stammnutzer weiter die alte Seite
+- [ ] Alle Adressen der Sitemap antworten gleich. Für Deutsch am 02.01.2027 verglichen (148 Adressen, alle in Ordnung), für die anderen Sprachen nach dem Übersetzen wiederholen
+- [ ] Gedruckte QR-Codes der Live-Räume (`/…/live/CODE`) mit einem echten Raum prüfen
+- [ ] Nach dem Umschalten im eigenen Browser prüfen: noch angemeldet, gemerkte Duas da, alter Service Worker ersetzt. Gemerkte Duas der alten Seite lädt „Gespeichert“ neu
+- [ ] Der Link in der Anmelde-Mail zeigt auf `/en/auth/confirm`; geht über die Umleitung, in Supabase auf `/de/…` ändern
 - [ ] Datenschutzerklärung (`web/app/pages/privacy-policy.vue`) mit dem tatsächlichen Betrieb abgleichen (Hetzner, keine Statistik) und rechtlich prüfen lassen
 - [ ] `NUXT_PUBLIC_LEGAL_NAME` und `NUXT_PUBLIC_LEGAL_ADDRESS` auf dem Server setzen, sonst fehlt im Impressum der Betreiber
-- [ ] Platzhalterseite `web/app/pages/[...path].vue` löschen
 
 ## Entschieden
 

@@ -1,0 +1,243 @@
+.admin {
+  padding-block: 32px 80px;
+}
+
+.admin h1 {
+  margin-block-end: 20px;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+}
+
+.admin h2 {
+  margin-block: 40px 12px;
+  font-size: 1.4rem;
+}
+
+.admin__tabs {
+  display: flex;
+  gap: 4px 20px;
+  margin-block-end: 24px;
+  overflow-x: auto;
+  border-block-end: 1px solid var(--line);
+}
+
+.admin__tabs a {
+  padding-block: 10px;
+  border-block-end: 3px solid transparent;
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.admin__tabs a.active {
+  border-color: var(--link);
+  color: var(--text);
+}
+
+.admin__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.admin__bar .p-inputtext {
+  flex: 1;
+  min-width: 200px;
+  height: 46px;
+}
+
+.admin__bar .p-select {
+  align-items: center;
+  min-width: 190px;
+  height: 46px;
+}
+
+.chips,
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--tint);
+  font-size: 0.92rem;
+}
+
+.tag--alert {
+  background: var(--garnet);
+  color: #fff;
+}
+
+.admin-list {
+  margin: 12px 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 20px;
+  padding-block: 12px;
+  border-block-end: 1px solid var(--line);
+}
+
+.admin-list li > a:first-child {
+  display: grid;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.admin-list--cards li {
+  display: grid;
+  justify-content: stretch;
+  justify-items: start;
+  gap: 8px;
+  padding-block: 18px;
+}
+
+.admin-list__text {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.admin-list details {
+  width: 100%;
+}
+
+.admin-list summary {
+  display: grid;
+  cursor: pointer;
+}
+
+.change {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  padding: 12px 0 12px 16px;
+}
+
+.change del,
+.change ins {
+  padding: 2px 8px;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.change del {
+  background: rgb(200 30 80 / 0.12);
+}
+
+.change ins {
+  background: rgb(44 196 189 / 0.2);
+}
+
+.editor__info {
+  max-width: none;
+  margin-block: 20px;
+}
+
+.editor__info label {
+  text-align: start;
+}
+
+.editor__narrator {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.editor {
+  margin: 28px 0 120px;
+  padding: 0;
+  list-style: none;
+}
+
+.editor > li {
+  padding-block: 18px;
+  border-block-start: 1px solid var(--line);
+  scroll-margin-block-start: 90px;
+}
+
+.editor > li:target {
+  box-shadow: inset 4px 0 0 var(--garnet);
+  padding-inline-start: 16px;
+}
+
+.editor__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.editor__head .chip {
+  min-height: 36px;
+  font-size: 0.95rem;
+}
+
+.editor__head b {
+  min-width: 32px;
+}
+
+.editor__repeat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.editor__repeat input {
+  width: 76px;
+  height: 36px;
+}
+
+.editor__tools {
+  display: flex;
+  margin-inline-start: auto;
+}
+
+.editor__tools .icon-btn:disabled {
+  opacity: 0.35;
+}
+
+.editor p {
+  margin: 8px 0;
+}
+
+.editor p.arabic {
+  font-size: 1.7rem;
+  line-height: 1.6;
+}
+
+.editor textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 1.0625rem;
+  field-sizing: content;
+}
+
+.editor textarea.arabic {
+  font-family: "Uthman", "Noto Naskh Arabic", serif;
+  font-size: 1.7rem;
+}
+
+.editor textarea.is-missing {
+  border-color: var(--garnet);
+}
+
+.editor__save {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 22;
+  padding-block: 12px calc(12px + env(safe-area-inset-bottom));
+  border-block-start: 1px solid var(--line);
+  background: var(--surface);
+}

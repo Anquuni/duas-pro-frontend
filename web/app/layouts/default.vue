@@ -3,7 +3,11 @@ const { t } = useI18n();
 const isApp = useRuntimeConfig().public.app;
 const route = useRoute();
 const moreOpen = ref(false);
+// Only visitors who signed in before; everyone else is spared the download
+const { load: loadAccount } = useAuth();
+onMounted(() => document.cookie.includes("sb-") && loadAccount());
 const { open: settingsOpen } = useSettings();
+const { text: notice } = useNotice();
 watch(
   () => route.fullPath,
   () => (moreOpen.value = false),
@@ -60,6 +64,7 @@ const tabs = [
           </NuxtLinkLocale>
         </div>
       </div>
+      <LiveBar />
     </header>
 
     <main id="main" class="main" tabindex="-1">
@@ -87,5 +92,6 @@ const tabs = [
     </nav>
     <MoreSheet v-model:visible="moreOpen" />
     <SettingsPanel />
+    <p v-if="notice" class="toast" role="status">{{ notice }}</p>
   </div>
 </template>

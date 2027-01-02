@@ -4,3 +4,6 @@
 @import "./lists.css"; /* Dua rows */
 @import "./home.css"; /* Landing page */
 @import "./pages.css"; /* Page head, collections, info and legal pages */
+@import "./dua.css"; /* Lists with filters, dua page, player, saved */
+@import "./live.css"; /* Live reading, flyer, account */
+@import "./admin.css"; /* Editing texts */

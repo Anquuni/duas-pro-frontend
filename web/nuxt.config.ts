@@ -42,6 +42,7 @@ export default defineNuxtConfig({
       link: [
         { rel: "icon", href: "/favicon.ico" },
         { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+        { rel: "manifest", href: "/manifest.webmanifest" },
       ],
       // Zooming stays allowed; viewport-fit=cover makes env(safe-area-inset-*) work
       viewport: "width=device-width, initial-scale=1, viewport-fit=cover",
@@ -61,6 +62,11 @@ export default defineNuxtConfig({
     importTheme: { from: "~/theme.ts" },
     // Whitelist: add a component here before using it
     components: { include: ["Button", "InputText", "Drawer", "Menu", "Select", "SelectButton", "ToggleSwitch"] },
+  },
+
+  routeRules: {
+    // Always the newest one, or a faulty version would stay
+    "/service-worker.js": { headers: { "Cache-Control": "no-cache" } },
   },
 
   i18n: {

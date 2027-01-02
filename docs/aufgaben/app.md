@@ -1,5 +1,7 @@
 # App (iOS und Android)
 
+- [ ] `.well-known/apple-app-site-association` und `assetlinks.json` im neuen Frontend anlegen (`web/public/.well-known/`); auf der alten Seite stehen nur Platzhalter
+
 Capacitor mit mitgelieferter Web-App und signierten Live-Updates, Vorbild `gomosque-app/apps/web` (`capacitor.config.ts`, `plugins/live-update.client.ts`, `scripts/build-app.ts`, `docs/APPSTORE.md`).
 
 - [ ] Im heutigen Frontend laden viele Seiten ihre Daten über Server-Code (`+page.server.ts`). In der App gibt es keinen Server, die Daten müssen direkt von der API kommen. Mit Nuxt entsteht das gleich richtig

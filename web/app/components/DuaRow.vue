@@ -18,7 +18,7 @@ const meaning = computed(() => (props.dua.title.translit ? props.dua.title[local
     <span class="dua-row__end">
       <span class="dua-row__arabic arabic" lang="ar" dir="rtl">{{ dua.title.ar }}</span>
       <span class="dua-row__meta">
-        <template v-if="dua.hasAudio">
+        <template v-if="dua.reciters.length">
           <i class="pi pi-volume-up" aria-hidden="true" /><span class="sr-only">{{ t("dua.audio") }}</span>
         </template>
         <span v-if="dua.minutes">{{ t("dua.minutes", { n: dua.minutes }) }}</span>
